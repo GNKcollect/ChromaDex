@@ -403,7 +403,7 @@ a.btn{color:var(--ink);text-decoration:none;display:inline-flex;align-items:cent
 /* Cartes « En cours » : plus d’air entre les éléments */
 .hu .hun{margin:22px 0 12px}.hu .hwait{margin:0 0 10px}.hu .huo{margin-top:18px;row-gap:14px;font-size:13.5px;line-height:1.55}.hu .huo.hrd{gap:14px}
 .hu .hbar{margin:16px 0 6px}.hu .hut{margin-top:18px}.hu .hdt{margin-top:18px}.hu .act{margin-top:20px;padding-top:18px}.hu .hnm span{margin-top:4px}
-.hug{align-items:stretch}.hug>.hu{display:flex;flex-direction:column}.hug>.hu>.act{margin-top:auto}.hug>.hu>:nth-last-child(2){margin-bottom:20px}
+.hug{align-items:stretch}.hug>.hu{display:flex;flex-direction:column}.hug>.hu>.act{margin-top:0}.hug>.hu>.hmd{margin:auto 0;padding:18px 0 20px}.hug>.hu>.hmd>.huo{margin-top:0}
 </style>
 </head>
 <body>
@@ -1933,11 +1933,11 @@ function huCard(h){
   return `<div class="hu${HUS===h.id?' sel':''}${h.run?'':' stop'}" data-hu="${h.id}"><div class="huh"><div class="spw">${hsp(h.sp,h.game,h.fm||undefined)}</div><div class="hnm"><b>${esc(p[1])}${FM[h.sp]&&h.fm?` <small style="font-weight:600;color:var(--mut)">${esc(fmLab(h.sp,h.fm))}</small>`:''}</b><span>${esc(h.hm||'Méthode non précisée')}</span></div>${cartsImg(hG(h))}</div>
   <div class="hun"><button class="btn hum" data-act="hdec" title="Retirer ${st} (touche −)" aria-label="Retirer ${st}">−</button><b data-hn>${fnum(h.n||0)}</b><button class="btn pri hup" data-act="hinc" title="Ajouter ${st} (touche Espace ou +) : chrono lancé obligatoire">+${st}</button></div>
   <p class="hwait">Lance le chrono <b>▶</b> pour compter tes rencontres.</p>
-  <div class="huo${radRate(h)?' hrd':''}" data-ho>${hRateHTML(h)}</div>
+  <div class="hmd"><div class="huo${radRate(h)?' hrd':''}" data-ho>${hRateHTML(h)}</div>
   <div class="hbar"><i data-hb style="width:${Math.min(100,pc)}%"></i></div>
   <div class="hut">${hPlayBtn(h)}<button class="btn hti" data-act="hrst" title="Remettre le chrono à zéro" aria-label="Remettre le chrono à zéro">${IC.rst}</button><span>Temps : <b data-ht>${hms(hTime(h))}</b></span></div>
   ${dtOn(h.id)?`<div class="hdt"><div class="dtr"><i class="dtdot" aria-hidden="true"></i><b class="dtt">Détection auto</b></div>${dtOf(h.id).filter(d=>d.on).map((d,_,A)=>`<div class="dtc" data-dtd="${d.id}"><div class="dtr">${A.length>1||d.nm?`<span class="dtnm">${esc(dtName(d))}${dtGL(d,h)?` <small>· ${esc(dtGL(d,h))}</small>`:''}</span>`:'<span class="dtnm">Ressemblance</span>'}<div class="dtm" data-dtm><i></i><em style="left:${d.t}%"></em></div><b data-dtp>–</b></div><small data-dts>${esc(dtStatus(d))}</small></div>`).join('')}<div class="dtr">${window.documentPictureInPicture?'<button class="btn" data-act="dtpip" title="Petite fenêtre qui reste par-dessus ton jeu">Mini-fenêtre</button>':''}<button class="btn" data-act="hdet">Réglages</button><button class="btn" data-act="dtoff">Arrêter</button></div></div>`:''}
-  <div class="act"><button class="btn pri" data-act="hfound">✨ Je l’ai trouvé !</button>${dtOn(h.id)?'':'<button class="btn" data-act="hdet" title="Compter les rencontres tout seul grâce à ta carte d’acquisition, ta webcam ou la fenêtre de ton émulateur">Détection auto</button>'}<button class="btn" data-act="hedit">Modifier</button><button class="btn del" data-act="hdel">Supprimer</button></div></div>`}
+  </div><div class="act"><button class="btn pri" data-act="hfound">✨ Je l’ai trouvé !</button>${dtOn(h.id)?'':'<button class="btn" data-act="hdet" title="Compter les rencontres tout seul grâce à ta carte d’acquisition, ta webcam ou la fenêtre de ton émulateur">Détection auto</button>'}<button class="btn" data-act="hedit">Modifier</button><button class="btn del" data-act="hdel">Supprimer</button></div></div>`}
 function huView(el){
   el.className='';
   el.innerHTML=`<div class="huhd"><h2>Shasses en cours</h2><p class="hint">Clique sur une shasse pour la sélectionner : la touche <b>Espace</b> (ou <b>+</b>) ajoute une rencontre, <b>−</b> en retire une.</p><button class="btn pri" data-act="hnew">＋ Nouvelle shasse</button></div>`+
