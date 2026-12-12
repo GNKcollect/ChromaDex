@@ -484,8 +484,8 @@ html.ns .nsp img,html.ns .nsp .fa{filter:var(--sil)!important}html.ns .nsp{--nsp
 /* ===== Halo de couleur autour des sprites : il suit la forme du Pokémon (drop-shadow sur l'image), couleur principale du shiny (--hc, comme le survol) ===== */
 .grid .card.off{--hc:var(--hcn)}
 :root{--hcn:120,120,120}:root[data-theme="dark"]{--hcn:235,235,235}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--hcn:235,235,235}}
-:root{--hsa:.55;--hsb:.3}:root[data-theme="dark"]{--hsa:.45;--hsb:.24}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--hsa:.45;--hsb:.24}}
-.grid .card.on .sw>img,.grid .card.on .sw>.fa,.vit .card.on .sw>img,.vit .card.on .sw>.fa,.hug .hu .spw img,.hug .hu .spw .fa,.ch .spw img,.ch .spw .fa{filter:drop-shadow(0 0 2px rgba(var(--hc,255,176,102),var(--hsa))) drop-shadow(0 0 7px rgba(var(--hc,255,176,102),var(--hsb)))}
+:root{--hsa:.7;--hsb:.42}:root[data-theme="dark"]{--hsa:.6;--hsb:.36}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--hsa:.6;--hsb:.36}}
+.grid .card.on .sw>img,.grid .card.on .sw>.fa,.vit .card.on .sw>img,.vit .card.on .sw>.fa,.hug .hu .spw img,.hug .hu .spw .fa,.ch .spw img,.ch .spw .fa{filter:drop-shadow(0 0 2px rgba(var(--hc,255,176,102),var(--hsa))) drop-shadow(0 0 9px rgba(var(--hc,255,176,102),var(--hsb)))}
 .hug .hu .spw,.ch .spw{background:none}
 html.ns .hug .hu:has(.spw.nsp){--hc:var(--hcn)}html.ns .hug .hu .spw.nsp{opacity:1}
 /* carte « En cours » choisie : contour de la couleur du shiny (plus d'orange fixe) */
