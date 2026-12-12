@@ -636,8 +636,10 @@ footer.cred{padding-top:32px;padding-bottom:32px;border-image:linear-gradient(va
 
 /* Halo des sprites des cartes « En cours » et des fiches : posé sur le cadre du sprite (.spw>*), pas sur l'image animée déplacée (translate) : Chrome y coupait le halo au bord de l'image (rectangle visible sur les sprites animés de 5e gén.). Silhouettes (no spoil) : pas de halo */
 html.ns .spw.nsp>*{filter:none!important}
-/* Sprites animés des cartes « En cours » et des fiches : marge transparente autour de l'image (Chrome affiche un GIF « nu » comme un calque découpé à sa taille, ce qui coupait le halo en rectangle). content-box : la taille du sprite ne change pas, il reste centré */
-.hug .hu .spw .hsp .an,.ch .spw .hsp .an{box-sizing:content-box;padding:18px}
+/* Halo des sprites ANIMÉS (cartes « En cours », fiches) : plus aucun filtre CSS sur l'animation (sur certaines cartes graphiques, Chrome coupait le halo en rectangle autour d'un GIF/APNG animé). Le halo est une image fixe dessinée par hgGlow() d'après la 1re image (pose de repos), posée derrière le sprite */
+.hug .hu .spw>.hsp:has(img.an),.ch .spw>.hsp:has(img.an){filter:none!important}
+.hsp .hgl{position:absolute;left:50%;bottom:50%;transform:translate(-50%,50%);max-width:none;max-height:none;pointer-events:none;image-rendering:auto}
+html.ns .spw.nsp .hgl,.ch .spw .hsp:hover .hgl,.ch .spw .hsp:focus .hgl{display:none}
 </style>
 </head>
 <body>
@@ -2707,13 +2709,30 @@ function hcOf(img){const k=img.currentSrc||img.src;if(HCC.has(k))return HCC.get(
     if(best){const m=[1,2,3].map(z=>best.q[z]/best.q[0]),mx=Math.max(...m),f=mx<215?215/mx:1;v=m.map(z=>Math.min(255,Math.round(z*f))).join(',')}}catch(e){}
   HCC.set(k,v);return v}
 const HCH='.grid .card.on,.vit .card.on,.hug .hu,.ch';
-function hcSet(c){if(!c||c.dataset.hc)return;const im=c.querySelector('.sw img,.spw .fr img,.spw img');if(!im)return;const src=im.getAttribute('src');if(!src||src===U[0]||(typeof TP!=='undefined'&&src===TP)||!im.complete||im.naturalWidth<8)return;
+function hcSet(c){if(!c||c.dataset.hc)return;const im=c.querySelector('.sw img:not(.hgl),.spw .fr img,.spw img:not(.hgl)');if(!im)return;const src=im.getAttribute('src');if(!src||src===U[0]||(typeof TP!=='undefined'&&src===TP)||!im.complete||im.naturalWidth<8)return;
   const v=hcOf(im);if(v){c.style.setProperty('--hc',v);c.dataset.hc='1'}}
 document.addEventListener('mouseover',e=>{hcSet(e.target.closest&&e.target.closest(HCH))});
 /* halo derrière les sprites : couleur calculée dès que le sprite est chargé (par petits paquets, sans bloquer la page) */
 const HCQ=new Set();let hcT=0;
 const hcRun=()=>{hcT=0;const t=performance.now();for(const c of HCQ){HCQ.delete(c);if(c.isConnected)hcSet(c);if(performance.now()-t>8)break}if(HCQ.size)hcT=setTimeout(hcRun,30)};
 document.addEventListener('load',e=>{const im=e.target;if(im.tagName!=='IMG')return;const c=im.closest&&im.closest(HCH);if(!c||c.dataset.hc)return;HCQ.add(c);if(!hcT)hcT=setTimeout(hcRun,30)},true);
+/* Halo des sprites animés : image fixe (canvas) = lueur de la couleur du shiny autour de la 1re image de l'animation, sans le corps du Pokémon.
+   Remplace drop-shadow sur l'image animée (Chrome le coupait parfois en rectangle). Même rendu : 2 lueurs (2 px et 9 px) aux forces --hsa/--hsb du thème */
+const HGL=new Map();
+function hgGlow(im){const h=im.closest('.hsp'),c=im.closest(HCH);if(!h||!c||!im.complete||im.naturalWidth<8)return;
+  const w=im.naturalWidth,ht=im.naturalHeight,cw=parseFloat(getComputedStyle(im).width)||w,sc=cw/w;if(!(sc>0))return;
+  const col=hcOf(im)||'255,176,102',cs=getComputedStyle(c),a1=parseFloat(cs.getPropertyValue('--hsa'))||.5,a2=parseFloat(cs.getPropertyValue('--hsb'))||.3;
+  const k=(im.currentSrc||im.src)+'|'+col+'|'+a1+'|'+a2+'|'+sc.toFixed(3);let u=HGL.get(k);
+  const p=Math.ceil(16/sc)+2;
+  if(!u){try{const cv=document.createElement('canvas');cv.width=w+2*p;cv.height=ht+2*p;const x=cv.getContext('2d'),O=w+2*p+50;
+      for(const [b,a] of [[2,a1],[9,a2]]){x.shadowColor=`rgba(${col},${a})`;x.shadowBlur=b*2/sc;x.shadowOffsetX=O;x.drawImage(im,p-O,p)}
+      x.shadowColor='transparent';x.globalCompositeOperation='destination-out';x.drawImage(im,p,p);u=cv.toDataURL('image/png');HGL.set(k,u)}catch(e){return}}
+  let g=h.querySelector(':scope>.hgl');if(!g){g=document.createElement('img');g.className='hgl';g.alt='';g.setAttribute('aria-hidden','true');h.prepend(g)}
+  if(g.getAttribute('src')!==u)g.src=u;g.style.width=(w+2*p)*sc+'px';g.style.height=(ht+2*p)*sc+'px';g.style.transform='';
+  /* recalage exact sur le sprite (les règles de centrage diffèrent selon le jeu) : écart mesuré, ramené en px de l'élément (zoom) */
+  const a=im.getBoundingClientRect(),b=g.getBoundingClientRect(),z=b.width/((w+2*p)*sc)||1,dx=(a.left+a.width/2-b.left-b.width/2)/z,dy=(a.top+a.height/2-b.top-b.height/2)/z;
+  if(Math.abs(dx)>.3||Math.abs(dy)>.3)g.style.transform=`translate(calc(-50% + ${dx.toFixed(2)}px),calc(50% + ${dy.toFixed(2)}px))`}
+document.addEventListener('load',e=>{const im=e.target;if(im.tagName==='IMG'&&im.classList.contains('fr')&&im.classList.contains('an')&&im.closest('.hug .hu .spw,.ch .spw'))requestAnimationFrame(()=>hgGlow(im))},true);
 /* Retours à la ligne soignés partout : jamais un mot seul (ou « t’appelle ? ») sur la dernière ligne.
    CSS text-wrap:pretty quand le navigateur sait faire ; sinon (Firefox…) les 2 derniers mots d'un paragraphe sont liés par une espace insécable.
    Et toujours : espace insécable avant ? ! : ; » et après « (typographie française : la ponctuation ne part jamais seule à la ligne). */
