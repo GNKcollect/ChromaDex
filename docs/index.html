@@ -312,6 +312,20 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .grid .card:hover,.vit .card:hover{border-color:rgba(255,154,61,.85)}
 .vit{background:none;border:0;padding:0;gap:12px}
 </style>
+<style>/* ===== Reflet de lumière au survol des cartes (Pokédex, À shasser, Vitrine) : bande claire qui traverse la carte une fois,
+   en arrière-plan (sous le sprite et le texte, grâce à isolation + z-index:-1), seulement à la souris. Animation de transform uniquement (fluide). ===== */
+.grid .card,.vit .card{isolation:isolate}
+.grid .card::before,.vit .card::before{content:"";position:absolute;z-index:-1;top:-10%;bottom:-10%;left:0;width:75%;pointer-events:none;opacity:0;
+  background:linear-gradient(90deg,transparent 10%,var(--gsheen) 38%,var(--gsheen2) 50%,var(--gsheen) 62%,transparent 90%);
+  transform:translateX(-130%) skewX(-20deg)}
+:root{--gsheen:rgba(255,255,255,.45);--gsheen2:rgba(255,255,255,1)}
+:root[data-theme="dark"]{--gsheen:rgba(255,255,255,.06);--gsheen2:rgba(255,255,255,.17)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--gsheen:rgba(255,255,255,.06);--gsheen2:rgba(255,255,255,.17)}}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  .grid .card:hover::before,.vit .card:hover::before{animation:glint 1.3s cubic-bezier(.45,0,.35,1) forwards}
+}
+@keyframes glint{0%{opacity:0;transform:translateX(-130%) skewX(-20deg)}12%{opacity:1}88%{opacity:1}100%{opacity:0;transform:translateX(170%) skewX(-20deg)}}
+</style>
 <style>.bgpk{gap:10px;flex-wrap:wrap}.bgc{display:flex;flex-direction:column;gap:6px;width:132px;padding:6px;border:1.5px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);font:inherit;cursor:pointer;text-align:center}.bgc:hover{border-color:rgba(255,154,61,.7)}.bgc[aria-pressed="true"]{border-color:var(--glow);box-shadow:0 0 0 2px rgba(255,138,31,.35)}.bgt{display:grid;place-items:center;height:74px;border-radius:8px;background-color:var(--bg);background-repeat:no-repeat;background-position:center;background-size:contain;font-size:12px;color:var(--mut)}.bgn{font-size:12px;line-height:1.25;font-weight:600}.bgj{font-size:11px;line-height:1.25;color:var(--mut);margin-top:-4px}
 .psp{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}.psp h3{margin:0 0 10px;font-size:16px}.psr{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;margin:8px 0}.psr>span{min-width:130px;font-weight:600;font-size:14px}.psr .row{gap:8px}.h1r{display:flex;align-items:center;gap:14px}/* Interrupteur nuit / jour : à droite de « Tout réinitialiser », à 60 px du bord comme la photo de profil à gauche */.thsw{position:relative;flex:none;display:inline-flex;align-items:center;justify-content:space-between;width:68px;height:34px;padding:0 7px;border:1px solid var(--line);border-radius:999px;background:var(--panel);cursor:pointer;align-self:center}.thsw svg{position:relative;z-index:1;width:18px;height:18px;color:var(--mut);transition:color .2s}.thsw .thm{fill:currentColor}.thsw .ths{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}.thsw .ths circle{fill:currentColor}.thsw .k{position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:var(--glow);transition:transform .2s}.thsw .thm{color:#1b1b1b}.thsw[aria-checked="true"] .k{transform:translateX(34px)}.thsw[aria-checked="true"] .thm{color:var(--mut)}.thsw[aria-checked="true"] .ths{color:#1b1b1b}.thsw:hover{border-color:var(--glow)}.thsw:focus-visible{outline:2px solid var(--glow);outline-offset:2px}@media (prefers-reduced-motion:reduce){.thsw .k,.thsw svg{transition:none}}@media (min-width:1000px){header .thsw{position:absolute;right:60px;margin-top:3px}header{padding-right:max(160px,calc((100vw - 1800px)/2 + 28px))}}h1 a#home{color:inherit;text-decoration:none;cursor:pointer}h1 a#home:hover{opacity:.85}h1 a#home:focus-visible{outline:2px solid currentColor;outline-offset:4px;border-radius:4px}</style>
 <style>
