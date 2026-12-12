@@ -460,18 +460,19 @@ html.ns .nsp img,html.ns .nsp .fa{filter:var(--sil)!important}html.ns .nsp{--nsp
 .sbk{padding:18px 20px}.sh2{margin-bottom:var(--s3)}
 @media (max-width:520px){.hb{grid-template-columns:auto 1fr auto}.hb .hl{max-width:46vw}}
 /* ===== Verre des boutons et menus déroulants (fond translucide + reflet en haut), reflet qui traverse les boutons au survol ===== */
-:root{--gbtn:rgba(255,255,255,.55);--gbb:rgba(0,0,0,.13);--gbhi:linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,.1) 70%);--gbhi2:linear-gradient(180deg,rgba(255,255,255,.3),rgba(255,255,255,0) 60%);--gbsh:inset 0 1px 0 rgba(255,255,255,.8),0 1px 2px rgba(0,0,0,.06);--hlo:.36;--hlo2:.5}
-:root[data-theme="dark"]{--gbtn:rgba(48,48,48,.55);--gbb:rgba(255,255,255,.13);--gbhi:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,0) 65%);--gbhi2:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0) 60%);--gbsh:inset 0 1px 0 rgba(255,255,255,.08),0 1px 3px rgba(0,0,0,.25);--hlo:.3;--hlo2:.42}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--gbtn:rgba(48,48,48,.55);--gbb:rgba(255,255,255,.13);--gbhi:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,0) 65%);--gbhi2:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0) 60%);--gbsh:inset 0 1px 0 rgba(255,255,255,.08),0 1px 3px rgba(0,0,0,.25);--hlo:.3;--hlo2:.42}}
+:root{--gbtn:rgba(255,255,255,.55);--gbb:rgba(0,0,0,.13);--gbhi:linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,.1) 70%);--gbhi2:linear-gradient(180deg,rgba(255,255,255,.3),rgba(255,255,255,0) 60%);--gbsh:inset 0 1px 0 rgba(255,255,255,.8),0 1px 2px rgba(0,0,0,.06);--hlo:.3;--hlo2:.24}
+:root[data-theme="dark"]{--gbtn:rgba(48,48,48,.55);--gbb:rgba(255,255,255,.13);--gbhi:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,0) 65%);--gbhi2:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0) 60%);--gbsh:inset 0 1px 0 rgba(255,255,255,.08),0 1px 3px rgba(0,0,0,.25);--hlo:.24;--hlo2:.2}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--gbtn:rgba(48,48,48,.55);--gbb:rgba(255,255,255,.13);--gbhi:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,0) 65%);--gbhi2:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0) 60%);--gbsh:inset 0 1px 0 rgba(255,255,255,.08),0 1px 3px rgba(0,0,0,.25);--hlo:.24;--hlo2:.2}}
 .btn::after,.chip::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;
   background:linear-gradient(105deg,transparent 35%,var(--gsheen) 45%,var(--gsheen2) 50%,var(--gsheen) 55%,transparent 65%) no-repeat;background-size:250% 100%;background-position:120% 0}
 @media (hover:hover) and (prefers-reduced-motion:no-preference){.btn:hover::after,.chip:hover::after{animation:bglint .9s cubic-bezier(.45,0,.35,1) forwards}}
-@keyframes bglint{0%{opacity:0;background-position:120% 0}15%{opacity:1}85%{opacity:1}100%{opacity:0;background-position:-20% 0}}
+@keyframes bglint{0%{opacity:0;background-position:120% 0}15%{opacity:var(--bgo)}85%{opacity:var(--bgo)}100%{opacity:0;background-position:-20% 0}}
+:root{--bgo:.5}:root[data-theme="dark"]{--bgo:1}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bgo:1}}
 /* boutons choisis (blancs) : survol léger mais visible = anneau + léger éclaircissement, pas de reflet */
 .chip[aria-pressed=true],.chip[aria-pressed="true"]{background:var(--ink);box-shadow:none}
 .chip[aria-pressed=true]::after,.chip[aria-pressed="true"]::after{display:none}
 /* survol des boutons en verre neutres : contour blanc sobre (comme les cartes non capturées du Pokédex) */
-@media (hover:hover){.btn:not(.pri):not(.shimg):not(.hbrk):hover,.chip:not([aria-pressed="true"]):hover{border-color:color-mix(in srgb,var(--ink) 45%,transparent);box-shadow:var(--gbsh),0 0 0 1px color-mix(in srgb,var(--ink) 14%,transparent),0 0 14px -3px color-mix(in srgb,var(--ink) 22%,transparent)}
+@media (hover:hover){.btn:not(.pri):not(.shimg):not(.hbrk):not(.drvb):hover,.chip:not([aria-pressed="true"]):hover{border-color:color-mix(in srgb,var(--ink) 45%,transparent);box-shadow:var(--gbsh),0 0 0 1px color-mix(in srgb,var(--ink) 14%,transparent),0 0 14px -3px color-mix(in srgb,var(--ink) 22%,transparent)}
   .rem .btn:not(.pri):hover{border-color:#a35a2e;box-shadow:none}}
 @media (hover:hover){.chip[aria-pressed=true]:hover,.chip[aria-pressed="true"]:hover{box-shadow:0 0 0 3px color-mix(in srgb,var(--ink) 28%,transparent);filter:brightness(1.06)}}
 /* « Je l'ai trouvé ! » : verre orange, bien à part des autres boutons */
@@ -482,11 +483,11 @@ html.ns .nsp img,html.ns .nsp .fa{filter:var(--sil)!important}html.ns .nsp{--nsp
 .nsi{width:17px;height:17px;vertical-align:-3px;margin-right:7px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 /* ===== Halo de couleur derrière les sprites : couleur principale du shiny (--hc, comme le survol), neutre pour les non capturés ===== */
 .grid .card .sw,.vit .card .sw{position:relative}
-.grid .card .sw::before,.vit .card .sw::before{content:"";position:absolute;inset:-16%;z-index:-1;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(var(--hc),var(--hlo2)) 0,rgba(var(--hc),calc(var(--hlo2)*.6)) 38%,rgba(var(--hc),0) 70%)}
+.grid .card .sw::before,.vit .card .sw::before{content:"";position:absolute;inset:6%;z-index:-1;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(var(--hc),var(--hlo2)) 0,rgba(var(--hc),calc(var(--hlo2)*.6)) 38%,rgba(var(--hc),0) 70%)}
 .grid .card.off{--hc:var(--hcn)}
 :root{--hcn:120,120,120}:root[data-theme="dark"]{--hcn:235,235,235}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--hcn:235,235,235}}
 .grid .card.off .sw::before{opacity:.45}
-.card.on img{filter:drop-shadow(0 0 5px rgba(var(--hc),.35))}.vit .card.on img{filter:none}
+.grid .card.on img,.vit .card.on img{filter:drop-shadow(0 0 3px rgba(var(--hc),.22))}
 .hug .hu .spw,.ch .spw{background:radial-gradient(circle,rgba(var(--hc,255,176,102),var(--hlo)) 0,rgba(var(--hc,255,176,102),0) 68%)}
 html.ns .hug .hu:has(.spw.nsp){--hc:var(--hcn)}html.ns .hug .hu .spw.nsp{opacity:1}
 /* carte « En cours » choisie : contour de la couleur du shiny (plus d'orange fixe) */
@@ -504,6 +505,28 @@ html.ns .hug .hu:has(.spw.nsp){--hc:var(--hcn)}html.ns .hug .hu .spw.nsp{opacity
 .vc{font-size:12px}.vc em{font-size:13px}
 /* pastille « Shiny totaux » : texte centré malgré le bouton « ! » posé sur le coin */
 #c2.tot{padding:5px 20px 7px}
+/* boutons orange pleins : survol bien marqué (orange plus clair et lumineux, léger soulèvement, lueur) */
+.btn.pri{transition:background-color .15s,box-shadow .15s,transform .15s,filter .15s}
+@media (hover:hover){.btn.pri:not(:disabled):hover{background:var(--gbhi2),#ffa54d;border-color:#ffc07f;transform:translateY(-1px);box-shadow:0 0 0 1px rgba(255,192,127,.55),0 6px 18px -6px rgba(255,138,31,.85)}
+  .btn.pri:not(:disabled):active{transform:none;filter:brightness(.95)}
+  .hu.stop .btn.hup:hover{background:var(--line);border-color:var(--line);transform:none;box-shadow:none}
+  .btn.drvb:hover{border-color:var(--drvh);color:var(--drvh);box-shadow:var(--gbsh),0 0 0 1px color-mix(in srgb,var(--drvh) 35%,transparent),0 0 14px -4px color-mix(in srgb,var(--drvh) 55%,transparent)}}
+:root{--drvh:#e07a1c}:root[data-theme="dark"]{--drvh:#ffbe80}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--drvh:#ffbe80}}
+/* menus déroulants maison du panneau de gauche (csWrap) : la liste s'ouvre dans la page et pousse ce qui est dessous */
+.cs{position:relative;display:flex;flex-direction:column;min-width:0}
+.cs>select{display:none!important}
+.csb{display:flex;align-items:center;gap:8px;width:100%;min-width:0;padding:8px 10px;border:1px solid var(--gbb);border-radius:10px;background:var(--gbhi),var(--gbtn);box-shadow:var(--gbsh);color:var(--ink);font:inherit;font-size:14px;text-align:left;cursor:pointer}
+.csb span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.csb i{flex:none;width:8px;height:8px;margin-top:-4px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .15s}
+.cs.op .csb{border-color:color-mix(in srgb,var(--ink) 45%,transparent);border-radius:10px 10px 4px 4px}.cs.op .csb i{transform:rotate(-135deg);margin-top:4px}
+@media (hover:hover){.csb:hover{border-color:color-mix(in srgb,var(--ink) 45%,transparent)}}
+.csl{margin-top:4px;padding:5px;border:1px solid color-mix(in srgb,var(--ink) 22%,transparent);border-radius:4px 4px 10px 10px;background:var(--panel);box-shadow:0 8px 20px -10px rgba(0,0,0,.45);max-height:300px;overflow:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:2px}
+.csl[hidden]{display:none}
+.cso{display:block;flex:none;width:100%;padding:7px 10px;border:0;border-radius:7px;background:none;color:var(--ink);font:inherit;font-size:13.5px;line-height:1.3;text-align:left;cursor:pointer}
+.cso:hover,.cso:focus-visible{background:color-mix(in srgb,var(--ink) 12%,transparent);outline:none}
+.cso[aria-selected="true"]{background:var(--ink);color:var(--bg);font-weight:600}
+.cso:disabled{opacity:.45;cursor:default}
+.csg{padding:8px 10px 3px;font-size:11px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
 .kt small{white-space:normal;overflow:visible;line-height:1.35}
 </style>
 </head>
@@ -779,6 +802,27 @@ const glQ=()=>{if(!glAlign.q){glAlign.q=1;requestAnimationFrame(glAlign)}};
 /* panneaux de gauche collés en haut : leur place sur la page change au défilement → seul leur motif est recalé (2-3 éléments, une fois par image) */
 function glSide(){glSide.q=0;const sx=scrollX,sy=scrollY;document.querySelectorAll('.side .sbk').forEach(c=>{const r=c.getBoundingClientRect(),x=-(r.left+sx+1),y=-(r.top+sy+1);if(c._gx!==x||c._gy!==y){c._gx=x;c._gy=y;c.style.setProperty('--gx',x+'px');c.style.setProperty('--gy',y+'px')}})}
 addEventListener('scroll',()=>{if(!glSide.q){glSide.q=1;requestAnimationFrame(glSide)}},{passive:true});
+/* Menus déroulants du panneau de gauche : la liste s'ouvre DANS la page (elle pousse vers le bas ce qui est dessous), bien contrastée.
+   Le vrai <select> reste, caché : un choix change sa valeur et envoie 'change' → le reste du code ne change pas. */
+const CSD={v:Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype,'value'),i:Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype,'selectedIndex')};
+function csLab(sel){const c=sel._cs;if(!c)return;const o=sel.options[CSD.i.get.call(sel)];c.b.querySelector('span').textContent=o?o.textContent:'';c.b.disabled=sel.disabled}
+function csClose(sel,f){const c=sel&&sel._cs;if(!c||c.l.hidden)return;c.l.hidden=true;c.w.classList.remove('op');c.b.setAttribute('aria-expanded','false');if(f)c.b.focus()}
+function csOpen(sel){document.querySelectorAll('.cs.op>select').forEach(x=>x!==sel&&csClose(x));const c=sel._cs,cur=CSD.i.get.call(sel);let h='';
+  [...sel.children].forEach(n=>{const one=(o,i)=>`<button type="button" class="cso" role="option" data-i="${i}" aria-selected="${i===cur}"${o.disabled?' disabled':''}>${esc(o.textContent)}</button>`;
+    if(n.tagName==='OPTGROUP')h+=`<div class="csg">${esc(n.label)}</div>`+[...n.children].map(o=>one(o,o.index)).join('');else if(n.tagName==='OPTION'&&!n.hidden)h+=one(n,n.index)});
+  c.l.innerHTML=h;c.l.hidden=false;c.w.classList.add('op');c.b.setAttribute('aria-expanded','true');const s=c.l.querySelector('[aria-selected="true"]')||c.l.querySelector('.cso');if(s)s.focus({preventScroll:true})}
+function csWrap(sel){if(sel._cs||sel.multiple)return;const w=document.createElement('div');w.className='cs';const b=document.createElement('button');b.type='button';b.className='csb';b.setAttribute('aria-haspopup','listbox');b.setAttribute('aria-expanded','false');b.innerHTML='<span></span><i aria-hidden="true"></i>';
+  const l=document.createElement('div');l.className='csl';l.setAttribute('role','listbox');l.hidden=true;sel.before(w);w.append(sel,b,l);sel.tabIndex=-1;sel.setAttribute('aria-hidden','true');sel._cs={w,b,l};
+  for(const[k,d]of[['value',CSD.v],['selectedIndex',CSD.i]])Object.defineProperty(sel,k,{configurable:true,get(){return d.get.call(this)},set(v){d.set.call(this,v);csLab(this)}});
+  new MutationObserver(()=>csLab(sel)).observe(sel,{childList:true,subtree:true,characterData:true,attributes:true});sel.addEventListener('change',()=>csLab(sel));csLab(sel)}
+function csScan(root){root.querySelectorAll('select').forEach(csWrap)}
+document.querySelectorAll('.side').forEach(sd=>{csScan(sd);new MutationObserver(()=>csScan(sd)).observe(sd,{childList:true,subtree:true})});
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.csb,.cso');document.querySelectorAll('.cs.op>select').forEach(x=>{if(!b||!x._cs.w.contains(b))csClose(x)});if(!b)return;
+  const sel=b.closest('.cs').querySelector('select');if(b.classList.contains('csb')){sel._cs.l.hidden?csOpen(sel):csClose(sel);return}
+  const i=+b.dataset.i;csClose(sel,1);if(i!==CSD.i.get.call(sel)){sel.selectedIndex=i;sel.dispatchEvent(new Event('input',{bubbles:true}));sel.dispatchEvent(new Event('change',{bubbles:true}))}});
+document.addEventListener('keydown',e=>{const w=e.target.closest&&e.target.closest('.cs.op');if(!w)return;const sel=w.querySelector('select'),L=[...w.querySelectorAll('.cso:not(:disabled)')],k=L.indexOf(document.activeElement);
+  if(e.key==='Escape'){e.preventDefault();e.stopPropagation();csClose(sel,1)}else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();const n=L[Math.max(0,Math.min(L.length-1,(k<0?-1:k)+(e.key==='ArrowDown'?1:-1)))];if(n)n.focus()}
+  else if(e.key==='Tab')csClose(sel)},true);
 try{const g=document.getElementById('g');new MutationObserver(glQ).observe(g,{childList:true});{const sp=document.getElementById('sp');new MutationObserver(glQ).observe(sp,{childList:true,subtree:true});new ResizeObserver(glQ).observe(sp)}const ro=new ResizeObserver(glQ);ro.observe(g);ro.observe(document.querySelector('header'));document.querySelectorAll('.side').forEach(x=>ro.observe(x));addEventListener('resize',glQ)}catch(e){}
 function c2Info(){const d=$('#dlg2');d.innerHTML=`<div class="dh"><h2>Shiny totaux</h2><button class="btn" style="margin-left:auto" data-act="closef">Fermer</button></div><div class="db c2i"><p class="c2n"><b>${fnum(total())}</b> shiny</p>${c2Txt().map(x=>`<p>${x}</p>`).join('')}<p class="hint">Tu peux changer de mode (Classique / Living dex) avec les boutons au-dessus de la grille du Pokédex.</p></div>`;if(!d.open)d.showModal()}
 const stg=(e,o)=>{const d=+e.evo;return d&&desc(o).includes(d)?(mode==='living'?[d]:pathTo(o,d)):[o]};
@@ -2287,6 +2331,7 @@ document.addEventListener('click',ev=>{
   if(a==='imp'){try{rsJson($('#tb').value);$('#m').textContent='Données restaurées.'}catch(e){$('#m').style.color='var(--bad)';$('#m').textContent='Format invalide : colle le texte exporté en entier.'}}
 
 });
+document.addEventListener('click',ev=>{if(view==='hu'&&HUS&&!ev.target.closest('.hu,dialog,#tst')&&ev.target.isConnected)huSel('')});
 document.addEventListener('keydown',ev=>{if(view==='hu'&&!ev.ctrlKey&&!ev.metaKey&&!ev.altKey&&[' ','+','=','-','Add','Subtract'].includes(ev.key)&&!document.querySelector('dialog[open]')&&!/^(INPUT|TEXTAREA|SELECT|BUTTON)$/.test(ev.target.tagName)){const h=HU.find(x=>x.id===HUS)||(HU.length===1?HU[0]:null);if(h){ev.preventDefault();huSel(h.id);huAdd(h,ev.key==='-'||ev.key==='Subtract'?-1:1)}}});
 document.addEventListener('keydown',ev=>{if((ev.key==='Enter'||ev.key===' ')&&ev.target.classList?.contains('card')){ev.preventDefault();openDex(+ev.target.dataset.id)}
   if((ev.key==='Enter'||ev.key===' ')&&ev.target.classList?.contains('tli')){ev.preventDefault();ev.target.click()}
