@@ -410,6 +410,8 @@ a.btn{color:var(--ink);text-decoration:none;display:inline-flex;align-items:cent
 .psp h3{margin-bottom:16px}.psp .psr{margin:14px 0;row-gap:14px}.psp .psrh{margin:6px 0 22px!important}.psp .psrf{margin:22px 0 0!important}
 .psg{display:flex;align-items:stretch;gap:12px 22px;flex-wrap:wrap;margin:0 0 22px}.psgl{flex:0 1 auto;min-width:0}.psgl .psr:first-child{margin-top:0}.psgl .psr:last-child{margin-bottom:0}
 .psg .psrh{flex:1 1 180px;max-width:300px;margin:0!important;padding:4px 0 4px 18px;border-left:2px solid var(--line);display:flex;align-items:center;font-size:13.5px;line-height:1.5}
+/* Retours à la ligne : pas de mot seul en fin de paragraphe, titres équilibrés */
+p,li,.hint,label,dd,small,.msg{text-wrap:pretty}h1,h2,h3,h4{text-wrap:balance}
 </style>
 </head>
 <body>
@@ -2275,6 +2277,16 @@ function hcOf(img){const k=img.currentSrc||img.src;if(HCC.has(k))return HCC.get(
   HCC.set(k,v);return v}
 document.addEventListener('mouseover',e=>{const c=e.target.closest&&e.target.closest('.grid .card.on,.vit .card.on');if(!c||c.dataset.hc)return;
   const im=c.querySelector('.sw img'),v=im&&hcOf(im);if(v){c.style.setProperty('--hc',v);c.dataset.hc='1'}});
+/* Retours à la ligne soignés partout : jamais un mot seul (ou « t’appelle ? ») sur la dernière ligne.
+   CSS text-wrap:pretty quand le navigateur sait faire ; sinon (Firefox…) les 2 derniers mots d'un paragraphe sont liés par une espace insécable.
+   Et toujours : espace insécable avant ? ! : ; » et après « (typographie française : la ponctuation ne part jamais seule à la ligne). */
+(()=>{const PR=!!(window.CSS&&CSS.supports&&CSS.supports('text-wrap','pretty')),SK=/^(SCRIPT|STYLE|TEXTAREA|OPTION|svg|text|title|tspan)$/,PS='p,.hint,li,label,dd,figcaption,small,.msg,.tm';
+  const punct=root=>{const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode())){const t=n.nodeValue;if(t.length<2||!/ [?!:;»]|« /.test(t))continue;const pa=n.parentNode;if(!pa||SK.test(pa.nodeName))continue;n.nodeValue=t.replace(/ ([?!:;»])/g,' $1').replace(/« /g,'« ')}};
+  const orph=el=>{const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n,last=null;while((n=w.nextNode()))if(/\S/.test(n.nodeValue))last=n;if(!last||SK.test(last.parentNode.nodeName))return;
+    const v=last.nodeValue,m=v.match(/\S([  ])(\S+(?: [?!:;»]+)?)\s*$/);if(!m||m[1]===' '||m[2].length>14)return;const at=m.index+1;if(!/\S\s\S/.test(v.slice(0,at))&&last===el.firstChild)return;
+    last.nodeValue=v.slice(0,at)+' '+v.slice(at+1)};
+  const fix=root=>{if(!root||root.nodeType!==1||(root.closest&&root.closest('.grid,svg')))return;punct(root);if(!PR){if(root.matches&&root.matches(PS))orph(root);root.querySelectorAll&&root.querySelectorAll(PS).forEach(e=>{if(!e.closest('.grid,svg'))orph(e)})}};
+  fix(document.body);new MutationObserver(M=>{for(const m of M)for(const n of m.addedNodes){if(n.nodeType===1)fix(n);else if(n.nodeType===3&&n.parentNode&&n.parentNode.nodeType===1)fix(n.parentNode)}}).observe(document.body,{childList:true,subtree:true})})();
 const NAV={pop:0,wait:0,ready:0};try{history.scrollRestoration='manual'}catch(e){}
 const navCur=()=>({sd:1,v:view,st:document.body.classList.contains('onstats')?1:0,d:['dlg','dlg2'].filter(i=>{const x=document.getElementById(i);return x&&x.open}).join(',')});
 function navSync(){if(!NAV.ready||NAV.pop||NAV.wait)return;const c=history.state&&history.state.sd?history.state:null,k=navCur();if(!c){history.replaceState(k,'');return}
