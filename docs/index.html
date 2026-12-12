@@ -503,6 +503,9 @@ html.ns .hug .hu:has(.spw.nsp){--hc:var(--hcn)}html.ns .hug .hu .spw.nsp{opacity
 .vc{font-size:12px}.vc em{font-size:13px}
 /* pastille « Shiny totaux » : texte centré malgré le bouton « ! » posé sur le coin */
 #c2.tot{padding:5px 20px 7px}
+/* séparateur du bas de page : trait sur toute la largeur, comme sous l'en-tête */
+footer.cred{padding-top:28px;padding-bottom:24px;border-image:linear-gradient(var(--line) 1px,transparent 1px) fill 0 / 0 / 0 100vw}
+/* (border-image débordant de 100vw de chaque côté : dessiné sur toute la largeur de l'écran sans créer de défilement horizontal) */
 /* espace entre l'en-tête (menu du haut) et le contenu, le même sur toutes les pages */
 :root{--top:30px}@media (max-width:999px){:root{--top:18px}}
 /* (padding et pas margin : la marge du bas de l'en-tête et celle-ci fusionneraient) */
