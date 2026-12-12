@@ -635,9 +635,15 @@ const c2Txt=()=>{const t=total(),r=ORG.size,a=['Toutes tes captures shiny, y com
 /* Thème clair / sombre : bouton soleil-lune à côté du titre (clé shinydex-theme) */
 const thCur=()=>{const t=document.documentElement.getAttribute('data-theme');return t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')};
 function thUI(){const b=$('#thb'),d=thCur()==='dark';if(b){b.title=d?'Passer en thème clair':'Passer en thème sombre';b.setAttribute('aria-checked',d?'false':'true')}const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=d?'#1b1b1b':'#f2f2f2'}
-function thSet(t){document.documentElement.setAttribute('data-theme',t);lss('shinydex-theme',t);bgApply();thUI();document.querySelectorAll('.bgpk').forEach(e=>e.innerHTML=bgChips())}
+function thSet(t){document.documentElement.setAttribute('data-theme',t);lss('shinydex-theme',t);bgApply();thUI();document.querySelectorAll('.bgpk').forEach(e=>e.innerHTML=bgChips());prefTouch('th')}
 /* Choix du fond (étoiles shiny de chaque génération) : vignettes .bgc, data-act="bgset" ; motifs BGM/bgApply() dans le script en tête de page */
-function bgSet(v){if(v!=='none'&&!Object.prototype.hasOwnProperty.call(BGM,v))return;lss('shinydex-bg',v);bgApply();document.querySelectorAll('.bgpk').forEach(e=>e.innerHTML=bgChips())}
+function bgSet(v){if(v!=='none'&&!Object.prototype.hasOwnProperty.call(BGM,v))return;lss('shinydex-bg',v);bgApply();document.querySelectorAll('.bgpk').forEach(e=>e.innerHTML=bgChips());prefTouch('bg')}
+/* Préférences suivies d’un appareil à l’autre (export .json « _pf », Google Drive « pf ») : thème, fond, façon de compter, Détection auto, choix de « Créer mon image ».
+   Chaque changement compte comme une modification (shinydex-mt) pour que le Drive se mette à jour ; PFQ = 1 pendant prefSet() (rien à renvoyer). */
+let PFQ=0;
+/* PFD (clé shinydex-pfd) = préférences changées ici depuis le dernier envoi au Drive : si l’autre appareil a changé d’autres préférences en même temps, on garde les deux. */
+const pfDirty=()=>{try{return JSON.parse(localStorage.getItem('shinydex-pfd')||'[]')}catch(e){return []}};
+function prefTouch(k){if(PFQ)return;try{localStorage.setItem('shinydex-mt',Date.now());const d=pfDirty();if(k&&!d.includes(k))localStorage.setItem('shinydex-pfd',JSON.stringify(d.concat(k)))}catch(e){}if(typeof drvSoon==='function')drvSoon()}
 function bgChips(){const cur=bgCur(),d=bgDark(),c=d?'#fff':'#000';return [...Object.keys(BGM),'none'].map(id=>{const m=BGM[id],st=m?` style="background-image:${bgUrl(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -4 ${m.w+8} ${m.h+8}"><g fill="${c}" fill-opacity=".6"${m.px?' shape-rendering="crispEdges"':''}>${m.d}</g></svg>`)}"`:'';return `<button type="button" class="bgc" data-act="bgset" data-val="${id}" aria-pressed="${cur===id}"${m?` title="${esc(m.n+' : '+m.j)}"`:''}><span class="bgt"${st}>${m?'':'Aucun motif'}</span><span class="bgn">${m?esc(m.n):'Fond uni'}</span>${m?`<span class="bgj">${esc(m.j)}</span>`:''}</button>`}).join('')}
 /* Verre des cartes : recale le motif pré-flouté de chaque carte sur le motif de la page (--gx/--gy). Calculé une fois après chaque affichage
    ou changement de taille, jamais pendant le défilement (le motif défile avec la page, donc rien ne bouge). */
@@ -1086,7 +1092,19 @@ async function rpTake(lab){try{const d={S:JSON.stringify(S),SV:JSON.stringify(SV
   const L=await rpSorted();if(L[0]&&L[0].S===d.S&&L[0].SV===d.SV&&L[0].HU===d.HU)return;
   await IDB.put('rp',Object.assign({id:uid(),t:Date.now(),lab,n,h},d));const ks=new Set(rpKeep([{t:Date.now()},...L]).map(x=>x.id));for(const x of L)if(!ks.has(x.id))await IDB.del('rp',x.id);drvSoon()}catch(e){}}
 /* remplace toutes les données (retour à un point, données de Google Drive) */
-function setAll(s,sv,hu,ps,av){if(typeof av==='string')setAV(av,1);S=clS(s);SV=clA(sv);HU=clHU(hu);if(typeof ps==='string'){PS=clPS(ps);lss('shinydex-pseudo',PS)}svPsFix(PS);if(svf&&svf!=='-'&&!SV.some(x=>x.id===svf))svf='';saveSV();saveHU();save()}
+function setAll(s,sv,hu,ps,av,pf){prefSet(pf);if(typeof av==='string')setAV(av,1);S=clS(s);SV=clA(sv);HU=clHU(hu);if(typeof ps==='string'){PS=clPS(ps);lss('shinydex-pseudo',PS)}svPsFix(PS);if(svf&&svf!=='-'&&!SV.some(x=>x.id===svf))svf='';saveSV();saveHU();save()}
+function prefGet(){const j=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
+  return{th:lss0('shinydex-theme'),bg:lss0('shinydex-bg'),md:mode,fps:DFPS,det:DP,vs:j(VSK),vo:lss0(VSK+'-o'),vp:j(VSK+'-p')}}
+function prefSet(p,keep){if(!p||typeof p!=='object'||Array.isArray(p))return;PFQ=1;const K=new Set(keep||[]);
+  try{if(!K.has('th')&&(p.th==='light'||p.th==='dark'))thSet(p.th);
+    if(!K.has('bg')&&typeof p.bg==='string'&&p.bg)bgSet(p.bg);
+    if(!K.has('md')&&(p.md==='living'||p.md==='classic')){mode=p.md;lss(MK,mode)}
+    if(!K.has('fps')&&[60,30,12].includes(+p.fps))dtFps(+p.fps);
+    if(p.det&&typeof p.det==='object'){const c=dtClean(p.det);DP=K.has('det')?Object.assign(c,DP):Object.assign(DP,c);dtSave()}
+    const sl=x=>Array.isArray(x)?x.filter(v=>typeof v==='string'&&v.length<80).slice(0,5000):null;
+    if(!K.has('vs')){if(sl(p.vs))lss(VSK,JSON.stringify(sl(p.vs)));if(['dex','new','old','perso'].includes(p.vo))lss(VSK+'-o',p.vo);if(sl(p.vp))lss(VSK+'-p',JSON.stringify(sl(p.vp)));
+    VIT.sel=null}}
+  catch(e){}PFQ=0}
 async function rpBack(id){const x=await IDB.get('rp',id);if(!x)return;await rpTake('Avant le retour au point du '+fmtDT(x.t));setAll(JSON.parse(x.S),JSON.parse(x.SV),JSON.parse(x.HU||'[]'));render();openRP();toast('Données revenues au '+fmtDT(x.t)+'.')}
 const sha=async b=>{try{return [...new Uint8Array(await crypto.subtle.digest('SHA-256',b))].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){return ''}};
 /* garde le fichier .sav importé (2 versions par partie : la dernière et celle d'avant ; le même fichier n'est jamais gardé deux fois) */
@@ -1119,9 +1137,10 @@ async function drvSync(manual){
     if(!DRV.who){try{const r=await gfetch('GET','https://www.googleapis.com/drive/v3/about?fields=user(emailAddress)');DRV.who=((await r.json()).user||{}).emailAddress||'';lss('shinydex-dwho',DRV.who)}catch(e){}}
     const R=await drvData(),dsy=lsn(DSY),mt=lsn(MT),loc=nCap(S)||SV.length||HU.length;
     const remNew=R&&R.t>dsy,locNew=!R||(dsy?mt>dsy:loc);
-    if(R&&remNew&&locNew&&dsy===0&&JSON.stringify([R.S,R.SV,R.HU])===JSON.stringify([S,SV,HU])){lss(DSY,R.t);lss(MT,R.t)}
+    const eq=R&&JSON.stringify([R.S,R.SV,R.HU])===JSON.stringify([S,SV,HU]);/* eq : seules les préférences diffèrent → pas de conflit ni de point de restauration */
+    if(R&&remNew&&locNew&&eq){prefSet(R.pf,pfDirty());const t=Date.now();await drvPush(t);lss(DSY,t);lss(MT,t);render()}
     else if(R&&remNew&&locNew&&(dsy||loc)){DRV.busy=0;return drvConflict(R)}
-    else if(R&&remNew){await rpTake('Avant la récupération depuis Google Drive');setAll(R.S,R.SV,R.HU,R.ps,R.av);lss(DSY,R.t);lss(MT,R.t);render();toast('Données récupérées depuis Google Drive.')}
+    else if(R&&remNew){if(!eq)await rpTake('Avant la récupération depuis Google Drive');setAll(R.S,R.SV,R.HU,R.ps,R.av,R.pf);lss(DSY,R.t);lss(MT,R.t);render();if(!eq)toast('Données récupérées depuis Google Drive.')}
     else if(locNew){const t=mt||Date.now();await drvPush(t);lss(DSY,t);lss(MT,t)}
     await drvExtras();DRV.ses=1;
   }catch(e){DRV.err=e.message==='auth'?'':'Synchronisation impossible pour l’instant ('+e.message+').'}
@@ -1129,9 +1148,9 @@ async function drvSync(manual){
 /* Dossier visible « ShinyDex » dans Mon Drive (droit drive.file : l'appli ne voit que ce qu'elle a créé).
    Chaque élément est reconnu par ses appProperties (k = rôle, id = identifiant), pas par son nom : on peut le renommer ou le déplacer. */
 const DLG=(navigator.language||'fr').toLowerCase().startsWith('fr')?{root:'ShinyDex',data:'Mes données ShinyDex.json',rp:'Points de restauration',sv:'Parties',prev:'Version précédente',read:'À lire.txt',
-  txt:'Ce dossier est géré par ShinyDex.\n\n• « Mes données ShinyDex.json » : toutes tes captures, tes parties et tes shasses en cours. ShinyDex le met à jour tout seul.\n• « Points de restauration » : une copie de tes données avant chaque action risquée (les 10 dernières). On y revient depuis ShinyDex › Sauvegardes › Points de restauration.\n• « Parties » : un dossier par partie, avec le dernier fichier .sav importé (nom d’origine, prêt à remettre dans un émulateur ou une cartouche) et, dans « Version précédente – date », celui d’avant.\n\nTu peux renommer ou déplacer ce dossier. Évite de modifier ou de supprimer les fichiers à la main : ShinyDex les recrée ou les met à jour à la prochaine synchronisation.\n'}
+  txt:'Ce dossier est géré par ShinyDex.\n\n• « Mes données ShinyDex.json » : toutes tes captures, tes parties, tes shasses en cours et tes réglages. ShinyDex le met à jour tout seul.\n• « Points de restauration » : une copie de tes données avant chaque action risquée (les 10 dernières). On y revient depuis ShinyDex › Sauvegardes › Points de restauration.\n• « Parties » : un dossier par partie, avec le dernier fichier .sav importé (nom d’origine, prêt à remettre dans un émulateur ou une cartouche) et, dans « Version précédente – date », celui d’avant.\n\nTu peux renommer ou déplacer ce dossier. Évite de modifier ou de supprimer les fichiers à la main : ShinyDex les recrée ou les met à jour à la prochaine synchronisation.\n'}
  :{root:'ShinyDex',data:'My ShinyDex data.json',rp:'Restore points',sv:'Game saves',prev:'Previous version',read:'Read me.txt',
-  txt:'This folder is managed by ShinyDex.\n\n• "My ShinyDex data.json": all your catches, game saves and ongoing hunts, updated automatically.\n• "Restore points": a copy of your data before each risky action (last 10).\n• "Game saves": one folder per game save, with the latest imported .sav file (original name) and, in "Previous version – date", the one before.\n\nYou can rename or move this folder. Avoid editing or deleting the files by hand.\n'};
+  txt:'This folder is managed by ShinyDex.\n\n• "My ShinyDex data.json": all your catches, game saves, ongoing hunts and settings, updated automatically.\n• "Restore points": a copy of your data before each risky action (last 10).\n• "Game saves": one folder per game save, with the latest imported .sav file (original name) and, in "Previous version – date", the one before.\n\nYou can rename or move this folder. Avoid editing or deleting the files by hand.\n'};
 const fnSafe=s=>String(s||'').replace(/[\\/:*?"<>|\u0000-\u001f]+/g,'-').replace(/\s+/g,' ').trim().slice(0,110)||'?';
 const stamp=t=>{const d=new Date(+t),p=n=>String(n).padStart(2,'0');return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}h${p(d.getMinutes())}`};
 const FOLDER='application/vnd.google-apps.folder';let DF=[];
@@ -1150,10 +1169,10 @@ const dRead=async(f,bin)=>{const r=await gfetch('GET',GD+'/'+f.id+'?alt=media');
 /* dossier ShinyDex et sous-dossiers (recréés s'ils ont été supprimés) */
 async function dDir(k,name,parent,id){let f=dOne(k,id);if(!f)f=await dCreate({name,mimeType:FOLDER,parents:parent?[parent.id]:undefined,appProperties:Object.assign({k},id?{id,nm:name}:{})});
   else if(id&&ap(f).nm!==name)await dUpdate(f,{name,appProperties:{nm:name}});return f}
-async function dRoot(){const root=await dDir('root',DLG.root);lss('shinydex-droot',root.id);const rd=dOne('readme');if(!rd)await dCreate({name:DLG.read,parents:[root.id],appProperties:{k:'readme',v:'2'}},DLG.txt,'text/plain');else if(ap(rd).v!=='2'){await dUpdate(rd,{appProperties:{v:'2'}},DLG.txt,'text/plain');rd.appProperties=Object.assign({},ap(rd),{v:'2'})}return root}
+async function dRoot(){const root=await dDir('root',DLG.root);lss('shinydex-droot',root.id);const rd=dOne('readme');if(!rd)await dCreate({name:DLG.read,parents:[root.id],appProperties:{k:'readme',v:'3'}},DLG.txt,'text/plain');else if(ap(rd).v!=='3'){await dUpdate(rd,{appProperties:{v:'3'}},DLG.txt,'text/plain');rd.appProperties=Object.assign({},ap(rd),{v:'3'})}return root}
 async function drvData(){const f=dOne('data');if(!f)return null;const R=await dRead(f);R.t=+R.t||+ap(f).t||0;return R}
-async function drvPush(t){const root=await dRoot(),f=dOne('data'),body=JSON.stringify({v:1,t,S,SV,HU,ps:PS,av:AV});
-  if(f)await dUpdate(f,{appProperties:{t:String(t)}},body,'application/json');else await dCreate({name:DLG.data,parents:[root.id],appProperties:{k:'data',t:String(t)}},body,'application/json')}
+async function drvPush(t){const root=await dRoot(),f=dOne('data'),body=JSON.stringify({v:1,t,S,SV,HU,ps:PS,av:AV,pf:prefGet()});
+  if(f)await dUpdate(f,{appProperties:{t:String(t)}},body,'application/json');else await dCreate({name:DLG.data,parents:[root.id],appProperties:{k:'data',t:String(t)}},body,'application/json');lss('shinydex-pfd','[]')}
 async function drvExtras(){
   const root=await dRoot();
   /* points de restauration : un fichier .json par point, mêmes règles que rpKeep des deux côtés */
@@ -1186,7 +1205,7 @@ function drvConflict(R){const d=$('#dlg2');
   <div class="pn"><h3>Cet appareil</h3><p><b>${nCap(S)}</b> capture${nCap(S)>1?'s':''} · ${HU.length} shasse${HU.length>1?'s':''} en cours<br><small>${lsn(MT)?'modifié le '+fmtDT(lsn(MT)):'&nbsp;'}</small></p><button class="btn pri" data-act="dcfl">Garder cet appareil</button></div></div></div>`;
   DRV.cf=R;if(!d.open)d.showModal()}
 async function drvPick(remote){const R=DRV.cf;DRV.cf=null;$('#dlg2').close();if(!R)return;
-  if(remote){await rpTake('Avant la récupération depuis Google Drive');setAll(R.S,R.SV,R.HU,R.ps,R.av);lss(DSY,R.t);lss(MT,R.t);render();toast('Données de Google Drive gardées.')}
+  if(remote){await rpTake('Avant la récupération depuis Google Drive');setAll(R.S,R.SV,R.HU,R.ps,R.av,R.pf);lss(DSY,R.t);lss(MT,R.t);render();toast('Données de Google Drive gardées.')}
   else{await IDB.put('rp',{id:uid(),t:Date.now(),lab:'Données de Google Drive avant leur remplacement',n:nCap(R.S),h:(R.HU||[]).length,S:JSON.stringify(R.S||{}),SV:JSON.stringify(R.SV||[]),HU:JSON.stringify(R.HU||[])});lss(DSY,R.t);lss(MT,Date.now());toast('Données de cet appareil gardées.')}
   drvSync()}
 async function drvConnect(){if(!GCID)return;try{await drvAuth()}catch(e){DRV.err='Connexion à Google refusée ou fenêtre fermée.';return backup()}lss(DON,'1');lss(DSY,0);DRV.who='';await drvSync();backup();toast('Google Drive connecté.')}
@@ -1245,7 +1264,7 @@ const WEL=[
  ['Shasses en cours','Compteur de rencontres (touche Espace ou +), chrono, taux selon la méthode et le Charme Chroma, chances de l’avoir déjà croisé. Plusieurs jeux et plusieurs shasses en même temps. En tapant le Pokémon shassé, le menu indique ★ ceux que tu as déjà en shiny et ceux déjà en shasse, et met en premier ceux du Pokédex régional des jeux cochés. « Je l’ai trouvé ! » ouvre la fiche de capture déjà remplie.'],
  ['Détection auto','ShinyDex compte tes rencontres tout seul en regardant ton jeu : carte d’acquisition, webcam ou fenêtre de l’émulateur. Plusieurs consoles par shasse, plusieurs shasses à la fois, zones de couleur (jaune = image de référence, bleu = écran de fin, qui peut être ailleurs à l’écran), et une mini-fenêtre par-dessus ton jeu. Image fluide jusqu’à 60 images/s (réglable si ton émulateur saccade). La vidéo ne quitte jamais ton appareil.'],
  ['Statistiques et partage','Graphiques de tes captures, records de rencontres, moyennes… et une image de ta vitrine à partager : bouton <b>✦ Créer mon image</b> sous le compteur de shiny, puis clique sur les shiny que tu veux y voir (tous, un par espèce, tes épinglés…). Sur l’aperçu, <b>fais glisser un Pokémon</b> pour changer sa place (appui long sur téléphone). Au-delà de 96 shiny, l’appli fait plusieurs images, à télécharger une par une ou toutes d’un coup en .zip. Les compteurs, les statistiques et l’image suivent le mode choisi : en <b>Classique</b>, un shiny capturé en Arcko puis évolué en Massko compte pour 2 (et l’image propose les 2).'],
- ['Sauvegardes','Tes données restent dans ton navigateur. Exporte-les en fichier, synchronise-les avec <b>Google Drive</b> (et tes .sav avec), reviens en arrière grâce aux <b>points de restauration</b> (gardés 30 jours, les 3 derniers toujours), retrouve les 2 dernières versions de chaque partie.'],
+ ['Sauvegardes','Tes données restent dans ton navigateur. Exporte-les en fichier, synchronise-les avec <b>Google Drive</b> (et tes .sav avec, ainsi que tes réglages : thème, fond, façon de compter, Détection auto, choix de ton image : tu retrouves tout pareil sur un autre appareil), reviens en arrière grâce aux <b>points de restauration</b> (gardés 30 jours, les 3 derniers toujours), retrouve les 2 dernières versions de chaque partie.'],
  ['Ton profil','Un pseudo et une photo de profil, affichés en haut à gauche : clique sur la photo pour ouvrir ton profil et les changer. Le petit bouton <b>soleil / lune</b> en haut à droite de la page passe du thème sombre au thème clair (ton choix est gardé). Dans ton profil, tu peux aussi choisir le <b>fond</b> de l’appli : les étoiles qui scintillent autour d’un shiny en combat, selon la génération que tu préfères.'],
  ['Partout, même hors ligne','Installe ShinyDex comme une appli sur ton ordinateur (il s’ouvre dans sa propre fenêtre, à côté de ton émulateur) ou ton téléphone : lien <b>Installer l’appli</b> en bas de page. Il marche aussi sans internet. Le bouton retour de ta souris ou de ton téléphone ferme les fenêtres et revient à la page d’avant.']];
 function openWelcome(first){const d=$('#dlg2');lss('shinydex-welcome','1');
@@ -1258,7 +1277,7 @@ function profRef(){const d=$('#dlg2');if(d.open&&d.querySelector('.prof'))openPr
 const svTabs=c=>`<div class="svt">${[['bk','Mes données ShinyDex'],['rp','Points de restauration'],['sv','Mes parties (.sav)'+(SV.length?' · '+SV.length:'')]].map(([k,l])=>`<button class="chip" data-act="svtab" data-t="${k}" aria-pressed="${k===c}">${esc(l)}</button>`).join('')}</div>`;
 const svShell=(c,body)=>{const d=$('#dlg');d.innerHTML=`<div class="dh"><h2>Sauvegardes</h2><button class="btn" style="margin-left:auto" data-act="close">Fermer</button></div><div class="db">${svTabs(c)}${body}</div>`;if(!d.open)d.showModal();return d};
 function backup(){
-  svShell('bk',`${drvBox()}<div class="pn"><h3>Exporter</h3><p style="margin:0 0 10px">Tes données sont enregistrées dans ce navigateur${drvOn()?' et dans ton Google Drive':''}. Télécharge de temps en temps un fichier .json et range-le où tu veux (ordinateur, clé USB…) : c’est une copie de secours indépendante de ce site.</p><textarea id="ta" readonly>${esc(JSON.stringify({...S,...(SV.length?{_sv:SV}:{}),...(HU.length?{_hu:HU}:{}),...(PS?{_ps:PS}:{}),...(AV?{_av:AV}:{})}))}</textarea><div class="row"><button class="btn pri" data-act="dl">Télécharger un fichier .json</button><button class="btn" data-act="copy">Copier le texte</button></div></div>
+  svShell('bk',`${drvBox()}<div class="pn"><h3>Exporter</h3><p style="margin:0 0 10px">Tes données sont enregistrées dans ce navigateur${drvOn()?' et dans ton Google Drive':''}. Télécharge de temps en temps un fichier .json et range-le où tu veux (ordinateur, clé USB…) : c’est une copie de secours indépendante de ce site.</p><textarea id="ta" readonly>${esc(JSON.stringify({...S,...(SV.length?{_sv:SV}:{}),...(HU.length?{_hu:HU}:{}),...(PS?{_ps:PS}:{}),...(AV?{_av:AV}:{}),_pf:prefGet()}))}</textarea><div class="row"><button class="btn pri" data-act="dl">Télécharger un fichier .json</button><button class="btn" data-act="copy">Copier le texte</button></div></div>
   <div class="pn"><h3>Restaurer un fichier .json</h3><p class="hint" style="margin:0 0 6px">Depuis un fichier .json exporté :</p><input type="file" id="bf" accept=".json,application/json" aria-label="Fichier .json exporté"><p class="hint" style="margin:10px 0 6px">Ou depuis le texte copié :</p><textarea id="tb" placeholder="Colle ici le texte exporté"></textarea><div class="row"><button class="btn" data-act="imp">Restaurer (remplace tout)</button></div><p class="hint" style="margin:8px 0 0">Un point de restauration est créé juste avant.</p><div class="msg" id="m"></div></div>`)}
 async function openRP(){
   const L=await rpSorted();
@@ -1510,7 +1529,7 @@ const vAll=()=>{const a=[];ORG.forEach((o,e)=>{const L=stg(e,o),f=L[0];L.forEach
 const vDef=A=>{const by=new Map();A.forEach(x=>{const c=by.get(x.sp);if(!c||(x.e.pin&&!c.e.pin))by.set(x.sp,x)});return new Set([...by.values()].map(x=>x.k))};
 function vLoad(A){if(VIT.sel)return;let s=null;try{const r=JSON.parse(localStorage.getItem(VSK)||'null');if(Array.isArray(r))s=new Set(r.filter(x=>typeof x==='string'&&x.length<80))}catch(x){}
   const ids=new Set(A.map(x=>x.k));VIT.sel=s?new Set([...s].filter(i=>ids.has(i))):vDef(A);try{const o=localStorage.getItem(VSK+'-o');if(['dex','new','old','perso'].includes(o))VIT.ord=o;const q=JSON.parse(localStorage.getItem(VSK+'-p')||'[]');if(Array.isArray(q))VIT.po=q.filter(x=>typeof x==='string'&&x.length<80).slice(0,5000)}catch(x){}}
-const vSave=()=>{try{localStorage.setItem(VSK,JSON.stringify([...VIT.sel]));localStorage.setItem(VSK+'-o',VIT.ord);localStorage.setItem(VSK+'-p',JSON.stringify(VIT.po))}catch(x){}};
+const vSave=()=>{try{localStorage.setItem(VSK,JSON.stringify([...VIT.sel]));localStorage.setItem(VSK+'-o',VIT.ord);localStorage.setItem(VSK+'-p',JSON.stringify(VIT.po))}catch(x){}prefTouch('vs')};
 const vTime=e=>{const t=e.dt?Date.parse(e.dt):NaN;return isNaN(t)?null:t};
 function vSort(L){const k=VIT.ord,pm=new Map(VIT.po.map((id,i)=>[id,i]));return L.slice().sort((a,b)=>{if(k==='perso'){const ia=pm.has(a.k)?pm.get(a.k):1e9,ib=pm.has(b.k)?pm.get(b.k):1e9;if(ia!==ib)return ia-ib}else if(k!=='dex'){const ta=vTime(a.e),tb=vTime(b.e);if(ta!==tb){if(ta==null)return 1;if(tb==null)return -1;return k==='new'?tb-ta:ta-tb}}return a.sp-b.sp||(b.e.pin?1:0)-(a.e.pin?1:0)})}
 function shareVit(){const A=vAll();if(!A.length){toast('Aucune capture à partager.');return}vLoad(A);vPick()}
@@ -1660,13 +1679,13 @@ function dtClean(o){const r={};if(!o||typeof o!=='object')return r;Object.keys(o
   const L=(p&&Array.isArray(p.ds)?p.ds:p&&p.z?[p]:[]).slice(0,DTMAX).map(dtCl1).filter(Boolean);if(L.length)r[k]={ds:L}});return r}
 let DP={};try{DP=dtClean(JSON.parse(localStorage.getItem(DTK)||'{}'))}catch(e){DP={}}
 Object.keys(DP).forEach(k=>{const n=k.replace(/\|Rencontres aléatoires \(shasse\)$/,'|Rencontres aléatoires');if(n!==k){if(!DP[n])DP[n]=DP[k];delete DP[k]}});
-const dtSave=()=>{try{localStorage.setItem(DTK,JSON.stringify(DP))}catch(e){}};
+const dtSave=()=>{try{localStorage.setItem(DTK,JSON.stringify(DP))}catch(e){}prefTouch('det')};
 const dtGk=h=>'g:'+(hG(h)[0]||'')+'|'+(h.hm||'');
 const dtEnc=g=>{let s='';for(let i=0;i<g.length;i++)s+=String.fromCharCode(Math.max(0,Math.min(255,Math.round(g[i]))));return btoa(s)};
 const dtDec=b=>{try{const s=atob(b);if(s.length!==DW*DH)return null;const g=new Float32Array(DW*DH);for(let i=0;i<s.length;i++)g[i]=s.charCodeAt(i);return g}catch(e){return null}};
 let STR=[],DS=[],DTN=0;
 let DFPS=[60,30,12].includes(+localStorage.getItem('shinydex-det-fps'))?+localStorage.getItem('shinydex-det-fps'):60;
-function dtFps(v){DFPS=[60,30,12].includes(+v)?+v:60;try{localStorage.setItem('shinydex-det-fps',String(DFPS))}catch(e){}
+function dtFps(v){DFPS=[60,30,12].includes(+v)?+v:60;try{localStorage.setItem('shinydex-det-fps',String(DFPS))}catch(e){}prefTouch('fps');
   STR.forEach(s=>{const tr=s.st.getVideoTracks()[0];if(tr)tr.applyConstraints(s.src==='scr'?{frameRate:{max:DFPS}}:{frameRate:{ideal:DFPS}}).catch(()=>{})})}
 const DET={ui:'',cur:'',wk:null,iv:0,tk:0,pip:null,raf:0,drag:null,cd:0,devs:[]};
 const dtOf=hid=>DS.filter(d=>d.h===hid),dtOn=hid=>DS.some(d=>d.h===hid&&d.on),dtS=id=>id?STR.find(s=>s.id===id):null,dtCur=()=>DS.find(d=>d.id===DET.cur);
@@ -2005,7 +2024,7 @@ document.addEventListener('click',ev=>{
   if(t.id==='av')return openProfile();
   if(t.id==='ib')return openImport();
   if(t.id==='sb')return backup();
-  if(t.dataset.m){mode=t.dataset.m;try{localStorage.setItem(MK,mode)}catch(e){}return render()}
+  if(t.dataset.m){mode=t.dataset.m==='living'?'living':'classic';try{localStorage.setItem(MK,mode)}catch(e){}prefTouch('md');return render()}
   if(t.dataset.evo)return openDex(+t.dataset.evo);
   if(t.dataset.fmk!==undefined)return openForm({fm:t.dataset.fmk},cur);
   if(t.dataset.b){const f=$('#f');f.ball.value=t.dataset.b;$('#bn').textContent=t.dataset.b;f.querySelectorAll('[data-b]').forEach(b=>b.setAttribute('aria-pressed',b===t));return}
@@ -2055,7 +2074,7 @@ document.addEventListener('click',ev=>{
   if(a==='avpick')return avPick();
   if(a==='avdel'){setAV('');profRef();return toast('Photo de profil retirée.')}
   if(a==='bgset'){bgSet(t.dataset.val);return}
-  if(a==='pspref'){const v=t.dataset.val;if(t.dataset.k==='th')thSet(v==='light'?'light':'dark');else{mode=v==='living'?'living':'classic';try{localStorage.setItem(MK,mode)}catch(e){}render()}const b=$('#pspb');if(b)b.innerHTML=psPrefs();return}
+  if(a==='pspref'){const v=t.dataset.val;if(t.dataset.k==='th')thSet(v==='light'?'light':'dark');else{mode=v==='living'?'living':'classic';try{localStorage.setItem(MK,mode)}catch(e){}prefTouch('md');render()}const b=$('#pspb');if(b)b.innerHTML=psPrefs();return}
   if(a==='psno'){lss('shinydex-psask','1');$('#dlg2').classList.remove('psd');return openWelcome(0)}
   if(a==='welcome')return openWelcome(0);
   if(a==='c2info')return c2Info();
@@ -2076,7 +2095,7 @@ document.addEventListener('click',ev=>{
   if(a==='bkopen'){ev.preventDefault();return backup()}
   if(a==='dl'){saveFile('shinydex-'+new Date().toISOString().slice(0,10)+'.json',$('#ta').value).then(r=>{if(r==='ok'||r==='fb'){markBk();head()}$('#m').style.color=r==='err'?'var(--bad)':'';$('#m').textContent=r==='ok'?'Fichier enregistré.':r==='declined'?'Enregistrement annulé.':r==='fb'?'Téléchargement lancé. Si rien ne se passe (aperçu intégré), utilise « Copier le texte » puis colle-le dans un fichier .txt.':'Impossible de télécharger ici : utilise « Copier le texte ».'});return}
   if(a==='copy'){const ta=$('#ta');ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}if(ok){markBk();head()}$('#m').textContent=ok?'Copié.':'Sélectionne le texte et copie-le manuellement.'}
-  if(a==='imp'){try{const o=JSON.parse($('#tb').value);if(typeof o!=='object'||Array.isArray(o))throw 0;snap('Restauration d’un fichier','Avant la restauration d’un fichier .json');migHm(o);migMv(o);if(Array.isArray(o._sv)){SV=clA(o._sv);if(typeof o._ps==='string')svPsFix(clPS(o._ps));svPsFix(PS);saveSV();delete o._sv}if(Array.isArray(o._hu)){HU=clHU(o._hu);saveHU();delete o._hu}if(typeof o._ps==='string'){PS=clPS(o._ps);lss('shinydex-pseudo',PS)}delete o._ps;if(typeof o._av==='string')setAV(o._av,1);delete o._av;S=clS(o);save();markBk();render();$('#m').textContent='Données restaurées.';toast('Données restaurées.',true)}catch(e){$('#m').style.color='var(--bad)';$('#m').textContent='Format invalide : colle le texte exporté en entier.'}}
+  if(a==='imp'){try{const o=JSON.parse($('#tb').value);if(typeof o!=='object'||Array.isArray(o))throw 0;snap('Restauration d’un fichier','Avant la restauration d’un fichier .json');migHm(o);migMv(o);if(Array.isArray(o._sv)){SV=clA(o._sv);if(typeof o._ps==='string')svPsFix(clPS(o._ps));svPsFix(PS);saveSV();delete o._sv}if(Array.isArray(o._hu)){HU=clHU(o._hu);saveHU();delete o._hu}if(typeof o._ps==='string'){PS=clPS(o._ps);lss('shinydex-pseudo',PS)}delete o._ps;if(typeof o._av==='string')setAV(o._av,1);delete o._av;prefSet(o._pf);delete o._pf;S=clS(o);save();markBk();render();$('#m').textContent='Données restaurées.';toast('Données restaurées.',true)}catch(e){$('#m').style.color='var(--bad)';$('#m').textContent='Format invalide : colle le texte exporté en entier.'}}
 });
 document.addEventListener('keydown',ev=>{if(view==='hu'&&!ev.ctrlKey&&!ev.metaKey&&!ev.altKey&&[' ','+','=','-','Add','Subtract'].includes(ev.key)&&!document.querySelector('dialog[open]')&&!/^(INPUT|TEXTAREA|SELECT|BUTTON)$/.test(ev.target.tagName)){const h=HU.find(x=>x.id===HUS)||(HU.length===1?HU[0]:null);if(h){ev.preventDefault();huSel(h.id);huAdd(h,ev.key==='-'||ev.key==='Subtract'?-1:1)}}});
 document.addEventListener('keydown',ev=>{if((ev.key==='Enter'||ev.key===' ')&&ev.target.classList?.contains('card')){ev.preventDefault();openDex(+ev.target.dataset.id)}
