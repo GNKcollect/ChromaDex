@@ -566,7 +566,7 @@ html.ns .nsp img,html.ns .nsp .fa{filter:var(--sil)!important}html.ns .nsp{--nsp
 .grid .card.off{--hc:var(--hcn)}
 :root{--hcn:120,120,120}:root[data-theme="dark"]{--hcn:235,235,235}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--hcn:235,235,235}}
 :root{--hsa:.7;--hsb:.42}:root[data-theme="dark"]{--hsa:.6;--hsb:.36}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--hsa:.6;--hsb:.36}}
-.grid .card.on .sw>img,.grid .card.on .sw>.fa,.vit .card.on .sw>img,.vit .card.on .sw>.fa,.hug .hu .spw img,.hug .hu .spw .fa,.ch .spw img,.ch .spw .fa{filter:drop-shadow(0 0 2px rgba(var(--hc,255,176,102),var(--hsa))) drop-shadow(0 0 9px rgba(var(--hc,255,176,102),var(--hsb)))}
+.grid .card.on .sw>img,.grid .card.on .sw>.fa,.vit .card.on .sw>img,.vit .card.on .sw>.fa,.hug .hu .spw>*,.ch .spw>*{filter:drop-shadow(0 0 2px rgba(var(--hc,255,176,102),var(--hsa))) drop-shadow(0 0 9px rgba(var(--hc,255,176,102),var(--hsb)))}
 .hug .hu .spw,.ch .spw{background:none}
 html.ns .hug .hu:has(.spw.nsp){--hc:var(--hcn)}html.ns .hug .hu .spw.nsp{opacity:1}
 /* carte « En cours » choisie : contour de la couleur du shiny (plus d'orange fixe) */
@@ -633,6 +633,9 @@ footer.cred{padding-top:32px;padding-bottom:32px;border-image:linear-gradient(va
 .camp video{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
 .camp span{position:absolute;left:6px;top:6px;padding:2px 7px;border-radius:6px;background:rgba(0,0,0,.6);color:#f2f2f2;font-size:11.5px;font-weight:600}
 @media (max-width:640px){.cam:has(.camp){grid-template-columns:minmax(0,1fr)}}
+
+/* Halo des sprites des cartes « En cours » et des fiches : posé sur le cadre du sprite (.spw>*), pas sur l'image animée déplacée (translate) : Chrome y coupait le halo au bord de l'image (rectangle visible sur les sprites animés de 5e gén.). Silhouettes (no spoil) : pas de halo */
+html.ns .spw.nsp>*{filter:none!important}
 </style>
 </head>
 <body>
