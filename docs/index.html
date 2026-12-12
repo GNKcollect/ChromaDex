@@ -393,6 +393,9 @@ body.dpip p.dpc{margin:0 0 4px;color:var(--mut)}body.dpip p.dpc b{color:var(--in
 .sgd a{color:var(--acc);font-weight:600;white-space:nowrap}
 .sgw{padding:var(--s4) 18px;border-radius:12px;border:1.5px solid #e5484d;background:color-mix(in srgb,#e5484d 9%,var(--panel));line-height:1.55}.sgw>b{display:block;margin-bottom:var(--s2);color:var(--ink);font-size:15px}.sgw p{margin:0}.sgw p+p{margin-top:var(--s2);color:var(--mut);font-size:13.5px}
 .sgr{margin-top:var(--s2)!important}
+
+/* Deux fenêtres empilées : celle du dessous est cachée tant que celle du dessus (#dlg2) est ouverte, et réapparaît à sa fermeture */
+html:has(#dlg2[open]) #dlg[open]{visibility:hidden}
 </style>
 <style>/* ===== Verre (glassmorphism) + motif d’étoiles shiny en fond, au choix de l’utilisateur (motifs BGM et bgApply() dans le petit script en tête de page : --gpat, --gpatb, --gts).
    Fond : motif d’étoiles sur <html> (défile avec la page), halos de couleur fixes (body::before).
