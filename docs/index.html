@@ -636,6 +636,8 @@ footer.cred{padding-top:32px;padding-bottom:32px;border-image:linear-gradient(va
 
 /* Halo des sprites des cartes « En cours » et des fiches : posé sur le cadre du sprite (.spw>*), pas sur l'image animée déplacée (translate) : Chrome y coupait le halo au bord de l'image (rectangle visible sur les sprites animés de 5e gén.). Silhouettes (no spoil) : pas de halo */
 html.ns .spw.nsp>*{filter:none!important}
+/* Sprites animés des cartes « En cours » et des fiches : marge transparente autour de l'image (Chrome affiche un GIF « nu » comme un calque découpé à sa taille, ce qui coupait le halo en rectangle). content-box : la taille du sprite ne change pas, il reste centré */
+.hug .hu .spw .hsp .an,.ch .spw .hsp .an{box-sizing:content-box;padding:18px}
 </style>
 </head>
 <body>
