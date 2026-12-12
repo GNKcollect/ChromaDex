@@ -1952,22 +1952,25 @@ function dtBind(d,s){const id=s?s.id:'';if(d.s!==id){d.s=id;d.prev=null;d.stw=[]
 function dtMatch(d){const C=STR.filter(s=>s.src===d.src);if(d.src==='cam'){const a=d.did&&C.find(s=>s.did===d.did);if(a)return a;const L=C.filter(s=>s.dev===d.dev);return L.length===1?L[0]:null}return C.length===1?C[0]:null}
 function dtStat(g){let m=0;for(let i=0;i<g.length;i++)m+=g[i];m/=g.length;let v=0;for(let i=0;i<g.length;i++)v+=(g[i]-m)**2;return[m,Math.sqrt(v/g.length)]}
 function dtNcc(a,b){const[ma,sa]=dtStat(a),[mb,sb]=dtStat(b);if(sa<3||sb<3)return sa<3&&sb<3&&Math.abs(ma-mb)<12?1:0;let c=0;for(let i=0;i<a.length;i++)c+=(a[i]-ma)*(b[i]-mb);return c/(a.length*sa*sb)}
-// Image de la zone, réduite à 64×48 puis moyennée en 32×24 gris.
-// createImageBitmap découpe et réduit l'image sans recopier toute la vidéo dans la page (plus léger que drawImage sur la vidéo entière).
-function dtGray(dd){const g=new Float32Array(DW*DH);for(let y=0;y<DH;y++)for(let X=0;X<DW;X++){let sm=0;for(let k=0;k<4;k++){const i=((y*2+(k>>1))*DW*2+X*2+(k&1))*4;sm+=dd[i]*.299+dd[i+1]*.587+dd[i+2]*.114}g[y*DW+X]=sm/4}return g}
-async function dtGrab(d,zz){const s=dtS(d.s),v=s&&s.v,z=zz||d.z;if(!v||!z||v.readyState<2||!v.videoWidth)return null;
-  let c=d.cv;if(!c){c=d.cv=document.createElement('canvas');c.width=DW*2;c.height=DH*2}const x=c.getContext('2d',{willReadFrequently:true});x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';
-  const W=v.videoWidth,H=v.videoHeight,sx=Math.round(z[0]*W),sy=Math.round(z[1]*H),sw=Math.max(1,Math.round(z[2]*W)),sh=Math.max(1,Math.round(z[3]*H));
-  if(window.createImageBitmap&&!DET.nib){try{const bm=await createImageBitmap(v,sx,sy,sw,sh,{resizeWidth:DW*2,resizeHeight:DH*2,resizeQuality:'high'});x.clearRect(0,0,DW*2,DH*2);x.drawImage(bm,0,0);bm.close();return dtGray(x.getImageData(0,0,DW*2,DH*2).data)}catch(e){DET.nib=1}}
-  x.drawImage(v,sx,sy,sw,sh,0,0,DW*2,DH*2);return dtGray(x.getImageData(0,0,DW*2,DH*2).data)}
+// Une seule lecture de l'image par source et par analyse : la vidéo est copiée une fois (960 px de large au plus), passée en gris,
+// puis toutes les zones (référence, écran de fin, recherche quand la console bouge) sont lues dans cette copie, par moyennes (image intégrale).
+// Bien plus léger qu'une lecture de la vidéo par zone (surtout dans Firefox, où chaque lecture de la vidéo coûte cher).
+function dtFrame(s){const v=s&&s.v;if(!v||v.readyState<2||!v.videoWidth)return null;if(s.fr&&s.fr.t===DET.tid)return s.fr;
+  const W=v.videoWidth,H=v.videoHeight,k=Math.min(1,960/W),w=Math.max(1,Math.round(W*k)),h=Math.max(1,Math.round(H*k));
+  let c=s.fc;if(!c)c=s.fc=document.createElement('canvas');if(c.width!==w||c.height!==h){c.width=w;c.height=h}
+  const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(v,0,0,w,h);const D=x.getImageData(0,0,w,h).data,W1=w+1,n=W1*(h+1),I=s.fr&&s.fr.I.length===n?s.fr.I:new Float64Array(n);
+  for(let y=0;y<h;y++){let a=0;const o=y*w*4,r=(y+1)*W1,r0=y*W1;for(let X=0;X<w;X++){const q=o+X*4;a+=D[q]*.299+D[q+1]*.587+D[q+2]*.114;I[r+X+1]=I[r0+X+1]+a}}
+  return s.fr={t:DET.tid,w,h,k:w/W,k2:h/H,W,H,I}}
+// gris moyen de la région (en pixels de la vidéo) découpée en ow×oh cases
+function dtSamp(F,sx,sy,sw,sh,ow,oh){const g=new Float32Array(ow*oh),W1=F.w+1,I=F.I,x0=sx*F.k,y0=sy*F.k2,cw=sw*F.k/ow,ch=sh*F.k2/oh,L=new Int32Array(ow+1);
+  for(let i=0;i<=ow;i++)L[i]=Math.max(0,Math.min(F.w,Math.round(x0+i*cw)));
+  for(let j=0;j<oh;j++){let a=Math.max(0,Math.min(F.h-1,Math.round(y0+j*ch))),b=Math.max(a+1,Math.min(F.h,Math.round(y0+(j+1)*ch)));const A=a*W1,B=b*W1;
+    for(let i=0;i<ow;i++){let l=Math.min(L[i],F.w-1),r=Math.max(l+1,L[i+1]);g[j*ow+i]=(I[B+r]-I[A+r]-I[B+l]+I[A+l])/((b-a)*(r-l))}}return g}
+async function dtGrab(d,zz){const z=zz||d.z,F=z&&dtFrame(dtS(d.s));if(!F)return null;return dtSamp(F,z[0]*F.W,z[1]*F.H,Math.max(1,z[2]*F.W),Math.max(1,z[3]*F.H),DW,DH)}
 // Suivi de l'élément (console ou caméra déplacée) : si la zone ne ressemble plus à la référence, on cherche la référence autour de la zone
 // (à 5 tailles : console rapprochée ou éloignée), et 1 fois par seconde dans une grande partie de l'image. Recherche rapide en demi-résolution, puis précise.
-function dtGrayN(dd,w,h){const g=new Float32Array(w*h),W2=w*2;for(let y=0;y<h;y++)for(let X=0;X<w;X++){let sm=0;for(let k=0;k<4;k++){const i=((y*2+(k>>1))*W2+X*2+(k&1))*4;sm+=dd[i]*.299+dd[i+1]*.587+dd[i+2]*.114}g[y*w+X]=sm/4}return g}
 function dtHalf(g,w,h){const a=w>>1,b=h>>1,o=new Float32Array(a*b);for(let y=0;y<b;y++)for(let x=0;x<a;x++){const i=y*2*w+x*2;o[y*a+x]=(g[i]+g[i+1]+g[i+w]+g[i+w+1])/4}return o}
-async function dtGrabR(d,sx,sy,sw,sh,ow,oh){const s=dtS(d.s),v=s&&s.v;if(!v||v.readyState<2||!v.videoWidth)return null;let c=d.cw;if(!c)c=d.cw=document.createElement('canvas');const W2=ow*2,H2=oh*2;
-  const x=c.getContext('2d',{willReadFrequently:true});
-  if(window.createImageBitmap&&!DET.nib){try{const bm=await createImageBitmap(v,sx,sy,sw,sh,{resizeWidth:W2,resizeHeight:H2,resizeQuality:'high'});if(c.width!==W2||c.height!==H2){c.width=W2;c.height=H2}x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.clearRect(0,0,W2,H2);x.drawImage(bm,0,0);bm.close();return dtGrayN(x.getImageData(0,0,W2,H2).data,ow,oh)}catch(e){DET.nib=1}}
-  if(c.width!==W2||c.height!==H2){c.width=W2;c.height=H2}x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(v,sx,sy,sw,sh,0,0,W2,H2);return dtGrayN(x.getImageData(0,0,W2,H2).data,ow,oh)}
+async function dtGrabR(d,sx,sy,sw,sh,ow,oh){const F=dtFrame(dtS(d.s));return F?dtSamp(F,sx,sy,sw,sh,ow,oh):null}
 function dtTp1(g,w,h){const[m,s]=dtStat(g),c=new Float32Array(g.length);for(let i=0;i<g.length;i++)c[i]=g[i]-m;return{w,h,c,s:Math.max(s,1e-6)}}
 function dtTpl(d,w){const r=w===2?d.ref2:d.ref,k=w===2?'T2':'T1';if(!r)return null;if(!d[k]||d[k].r!==r)d[k]={r,f:dtTp1(r,DW,DH),h:dtTp1(dtHalf(r,DW,DH),DW>>1,DH>>1)};return d[k]}
 function dtInt(I,w,h){const W1=w+1,S=new Float64Array(W1*(h+1)),Q=new Float64Array(W1*(h+1));for(let y=0;y<h;y++){let a=0,b=0;for(let x=0;x<w;x++){const v=I[y*w+x];a+=v;b+=v*v;const k=(y+1)*W1+x+1;S[k]=S[k-W1]+a;Q[k]=Q[k-W1]+b}}return[S,Q]}
@@ -1993,12 +1996,17 @@ async function dtPol(d,w,r){const R=w===2?d.ref2:d.ref,sco=async z=>{const g=awa
     if(bz)z=bz;else{st/=2;ks/=2}}
   return{v,z}}
 async function dtTrack(d,w){const z=w===2?d.z2||d.z:d.z;let r=await dtFind(d,w,z,DTSC);
+  // un endroit trouvé juste avant (à confirmer) : on regarde aussi là
+  if(d.pc&&d.pc.w===w&&!(r&&r.v*100>=d.t)){const r3=await dtFind(d,w,d.pc.z,DTSC);if(r3&&(!r||r3.v>r.v))r=r3}
   // 1 fois par seconde : recherche large (jusqu'à 10 tailles de zone de chaque côté) puis vérification autour de ce qui a été trouvé
   if(!(r&&r.v*100>=d.t)&&!((d.gt=(d.gt||0)+1)%5)){const g=await dtFind(d,w,z,[1,.85,1.18],10);if(g&&g.v*100>=d.t-25){const r2=await dtFind(d,w,g.z,DTSC);if(r2&&(!r||r2.v>r.v))r=r2}}
-  if(r&&r.v*100>=d.t-25){const q=await dtPol(d,w,r);if(q.v>r.v)r=q}return r}
+  if(r&&r.v*100>=d.t-25){const q=await dtPol(d,w,r);if(q.v>r.v)r=q}
+  // contraste comparé à la référence (la ressemblance seule ignore le contraste : un simple bord du décor pourrait passer pour l'élément)
+  if(r){const g=await dtGrab(d,r.z),R=w===2?d.ref2:d.ref;r.q=g&&R?dtStat(g)[1]/Math.max(1,dtStat(R)[1]):0}return r}
 // déplace les zones de la console comme la zone a bougé (de a vers b)
 function dtMove(d,a,b){const k=b[2]/a[2],k2=b[3]/a[3],f=z=>z&&[Math.min(1,Math.max(0,b[0]+(z[0]-a[0])*k)),Math.min(1,Math.max(0,b[1]+(z[1]-a[1])*k2)),Math.min(1,z[2]*k),Math.min(1,z[3]*k2)];d.z=f(d.z);if(d.z2)d.z2=f(d.z2);d.prev=null;d.stw=[];d.mv=Date.now()}
-async function dtTick(){if(DET.busy&&Date.now()-DET.busy<2000)return;const t0=DET.busy=Date.now();try{await dtTick1()}catch(e){}if(DET.busy===t0)DET.busy=0}
+// frein automatique : si une analyse prend du temps (ordinateur lent), on en saute assez pour ne jamais occuper la page plus de la moitié du temps
+async function dtTick(){const t0=Date.now();if(DET.busy&&t0-DET.busy<2000||t0<(DET.nx||0))return;DET.busy=t0;DET.tid=(DET.tid||0)+1;try{await dtTick1()}catch(e){}const du=Date.now()-t0;DET.du=DET.du?DET.du*.8+du*.2:du;DET.nx=t0+Math.max(0,DET.du*2-DTMS);if(DET.busy===t0)DET.busy=0}
 async function dtTick1(){
   [...new Set(DS.filter(d=>d.on&&!HU.some(x=>x.id===d.h)).map(d=>d.h))].forEach(hid=>dtStop(hid,'Shasse terminée : détection arrêtée.'));
   const L=DS.slice(),Z=L.map(d=>d.z+'|'+d.z2+'|'+d.s),[G,G2]=await Promise.all([Promise.all(L.map(d=>dtGrab(d).catch(()=>null))),Promise.all(L.map(d=>d.ref2&&d.z2?dtGrab(d,d.z2).catch(()=>null):null))]);
@@ -2010,7 +2018,11 @@ async function dtTick1(){
     if(d.prev){d.stw.push(dtNcc(g,d.prev));if(d.stw.length>40)d.stw.shift()}d.prev=g;if(!d.ref){d.sc=0;return}
     let sc=Math.round(Math.max(0,dtNcc(g,d.ref))*100),s2x=-1;const t=d.t,h=HU.find(x=>x.id===d.h);
     // l'élément a bougé : la zone le suit
-    const tr=TR[i],tr2=TR2[i];if(tr&&tr.v*100>=t){const a=d.z;dtMove(d,a,tr.z);sc=Math.round(tr.v*100);if(d.on&&h)dtSaveP(h)}else if(tr2&&tr2.v*100>=t){const a=d.z2||d.z;dtMove(d,a,tr2.z);s2x=Math.round(tr2.v*100);if(d.on&&h)dtSaveP(h)}
+    // on ne déplace le cadre que si l'élément est retrouvé 2 fois de suite au même endroit, avec un contraste proche de la référence
+    const ok=r=>r&&r.v*100>=t&&r.q>.6&&r.q<1.7,near=(a,b)=>Math.abs(a[0]-b[0])<a[2]*.15&&Math.abs(a[1]-b[1])<a[3]*.3&&Math.abs(a[2]/b[2]-1)<.12;
+    let tr=i in TR?TR[i]:undefined,tr2=i in TR2?TR2[i]:undefined;
+    if(tr!==undefined){const w=ok(tr)?1:tr2!==undefined&&ok(tr2)?2:0,r=w===1?tr:w===2?tr2:null;if(!r)d.pc=null;else if(d.pc&&d.pc.w===w&&near(d.pc.z,r.z)){d.pc=null;
+      if(w===1){dtMove(d,d.z,r.z);sc=Math.round(r.v*100)}else{dtMove(d,d.z2||d.z,r.z);s2x=Math.round(r.v*100)}if(d.on&&h)dtSaveP(h)}else d.pc={w,z:r.z}}
     d.sc=sc;
     if(sc>=t){d.hit++;d.low=0;if(d.arm&&d.hit>=3&&now-d.last>(d.ref2?900:1500)){d.arm=0;d.m2=0;d.last=now;if(DET.ui===d.h)d.test++;else if(d.on&&h&&h.run){huAdd(h,1);dtFlash(h.id)}}}
     else{d.hit=0;if(sc<t-20){if(++d.low>=6&&!d.ref2)d.arm=1}else d.low=0}
@@ -2158,7 +2170,7 @@ function dtCanvas(d){const dl=$('#dlg2'),c=dl.querySelector('#dtc'),vid=dl.query
   const ask=()=>{if(!DET.raf)DET.raf=requestAnimationFrame(draw)};DET.ovl=ask;
   if(vid){vid.onloadedmetadata=vid.onresize=ask}if(window.ResizeObserver){if(DET.ro)DET.ro.disconnect();DET.ro=new ResizeObserver(ask);DET.ro.observe(c)}ask()}
 
-async function dtTake(w,id){const d=id?DS.find(x=>x.id===id):dtCur();if(!d||!DET.ui)return;const zz=w===2&&d.z2?d.z2:null;let g=null;try{g=await dtGrab(d,zz)}catch(e){}if(!zz)g=g||d.prev;if(!DS.includes(d))return;if(!g)return toast('Pas encore d’image : attends une seconde.');if(dtStat(g)[1]<6)return toast('Zone trop unie (presque une seule couleur) : choisis une zone avec des détails, comme la barre de PV.');
+async function dtTake(w,id){const d=id?DS.find(x=>x.id===id):dtCur();if(!d||!DET.ui)return;DET.tid=(DET.tid||0)+1;const zz=w===2&&d.z2?d.z2:null;let g=null;try{g=await dtGrab(d,zz)}catch(e){}if(!zz)g=g||d.prev;if(!DS.includes(d))return;if(!g)return toast('Pas encore d’image : attends une seconde.');if(dtStat(g)[1]<6)return toast('Zone trop unie (presque une seule couleur) : choisis une zone avec des détails, comme la barre de PV.');
   if(w===2){if(d.ref&&(zz?d.sc>=d.t-10:dtNcc(g,d.ref)*100>=d.t-10))return toast('Cet écran ressemble trop à la référence de rencontre : attends le message de fin (ex. « Vous prenez la fuite ! »).');d.ref2=g;d.h2=0;dtDlg();return toast('Écran de fin pris ! Désormais, ShinyDex attend de le voir avant de recompter.')}
   const oth=DET.cur!==d.id;d.ref=g;d.arm=0;d.hit=0;d.low=0;d.last=0;dtDlg();toast('Référence prise'+(oth?' pour « '+dtName(d)+' »':'')+' ! Quitte puis refais une rencontre pour tester.')}
 function dtSaveP(h,R){R=R||dtOf(h.id).filter(d=>d.on);if(!R.length)return;const p={ds:R.map(d=>({z:d.z.map(v=>Math.round(v*1e4)/1e4),r:dtEnc(d.ref),t:d.t,src:d.src,dev:d.dev,did:d.did||'',r2:d.ref2?dtEnc(d.ref2):'',z2:d.z2?d.z2.map(v=>Math.round(v*1e4)/1e4):null,g:d.g||'',nm:d.nm||'',k:d.k?1:0}))};DP[h.id]=p;DP[dtGk(h)]=p;dtSave()}
