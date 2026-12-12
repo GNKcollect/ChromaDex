@@ -470,6 +470,9 @@ html.ns .nsp img,html.ns .nsp .fa{filter:var(--sil)!important}html.ns .nsp{--nsp
 /* boutons choisis (blancs) : survol léger mais visible = anneau + léger éclaircissement, pas de reflet */
 .chip[aria-pressed=true],.chip[aria-pressed="true"]{background:var(--ink);box-shadow:none}
 .chip[aria-pressed=true]::after,.chip[aria-pressed="true"]::after{display:none}
+/* survol des boutons en verre neutres : contour blanc sobre (comme les cartes non capturées du Pokédex) */
+@media (hover:hover){.btn:not(.pri):not(.shimg):not(.hbrk):hover,.chip:not([aria-pressed="true"]):hover{border-color:color-mix(in srgb,var(--ink) 45%,transparent);box-shadow:var(--gbsh),0 0 0 1px color-mix(in srgb,var(--ink) 14%,transparent),0 0 14px -3px color-mix(in srgb,var(--ink) 22%,transparent)}
+  .rem .btn:not(.pri):hover{border-color:#a35a2e;box-shadow:none}}
 @media (hover:hover){.chip[aria-pressed=true]:hover,.chip[aria-pressed="true"]:hover{box-shadow:0 0 0 3px color-mix(in srgb,var(--ink) 28%,transparent);filter:brightness(1.06)}}
 /* « Je l'ai trouvé ! » : verre orange, bien à part des autres boutons */
 .hu .act .btn.pri[data-act="hfound"]{background:var(--gbhi2),color-mix(in srgb,var(--glow) 20%,transparent);border:1.5px solid var(--glow);color:var(--acc);font-weight:700;box-shadow:0 0 14px -4px color-mix(in srgb,var(--glow) 70%,transparent)}
