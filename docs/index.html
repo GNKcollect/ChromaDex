@@ -308,6 +308,11 @@ h1{font-size:60px}
 h2,.huhd h2,.dh h2,.spb h2{font-size:40px}
 @media (max-width:520px){h1{font-size:40px}h2,.huhd h2,.dh h2,.spb h2{font-size:30px}}
 .insx>summary{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--ink);font-weight:600;font-size:14px;cursor:pointer;list-style:none;user-select:none;transition:border-color .15s,background .15s}.insx>summary:hover{border-color:var(--glow)}.insx>summary:focus-visible{outline:2px solid var(--glow);outline-offset:2px}.insx>summary::-webkit-details-marker{display:none}.insx>summary::before{content:"▸";color:var(--acc);transition:transform .15s}.insx[open]>summary::before{transform:rotate(90deg)}.insx[open]>summary{margin-bottom:6px}
+.huo.hrd{flex-direction:column;gap:6px}.huo.hrd>span:first-child{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.huo.hrd [data-hr]{line-height:1.45}
+.btn.hbrk{padding:3px 10px;font-size:12px;min-height:0;margin-left:auto}.btn.hbrk.cf{border-color:var(--bad,#e5484d);color:var(--bad,#e5484d)}
+.hodw>summary,.shrw>summary{cursor:pointer;font-weight:600;font-size:13.5px;color:var(--acc);margin:4px 0}.hodw label{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.hodw input{width:130px}
+.shrw{margin:12px 0 4px}.shrw label{display:flex;flex-direction:row;justify-content:flex-start;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px;color:var(--ink)}.shrw input{width:120px}.shrw .hint{font-size:12.5px;margin:6px 0 0}
+body.dpip p.dpc{margin:0 0 4px;color:var(--mut)}body.dpip p.dpc b{color:var(--ink)}
 </style>
 <style>/* ===== Verre (glassmorphism) + motif d’étoiles shiny en fond, au choix de l’utilisateur (motifs BGM et bgApply() dans le petit script en tête de page : --gpat, --gpatb, --gts).
    Fond : motif d’étoiles sur <html> (défile avec la page), halos de couleur fixes (body::before).
@@ -601,7 +606,7 @@ const GAMES=['Or','Argent','Cristal','Rubis','Saphir','Émeraude','Rouge Feu','V
    Un fichier piégé ne doit jamais pouvoir glisser du code dans la page : on ne garde que des clés simples, des valeurs
    simples et courtes, et des formats stricts pour les champs placés dans la page (identifiants, date, forme, nombres). */
 const CLID=/^[\w.-]{1,80}$/,CLNUM=/^[\d\s.,\-–~?]{0,20}$/,CLKEY=/^[A-Za-z_][\w]{0,15}$/;
-const CLF={id:'id',sv:'id',imp:'id',fm:/^[\w-]{0,24}$/,dt:/^[\d\-T:]{0,19}$/,lv:CLNUM,enc:CLNUM,evo:CLNUM,isp:CLNUM,sp:CLNUM,tid:CLNUM,sid:CLNUM,pt:CLNUM,t:CLNUM,last:CLNUM,created:CLNUM,imports:CLNUM,n:CLNUM,ms:CLNUM,sc:CLNUM,step:CLNUM};
+const CLF={id:'id',sv:'id',imp:'id',fm:/^[\w-]{0,24}$/,dt:/^[\d\-T:]{0,19}$/,lv:CLNUM,enc:CLNUM,evo:CLNUM,isp:CLNUM,sp:CLNUM,tid:CLNUM,sid:CLNUM,pt:CLNUM,t:CLNUM,last:CLNUM,created:CLNUM,imports:CLNUM,n:CLNUM,ms:CLNUM,sc:CLNUM,step:CLNUM,ch:CLNUM,chb:CLNUM,od:CLNUM,lq:CLNUM,hq:CLNUM,chm:CLNUM};
 for(let i=0;i<6;i++){CLF['s'+i]=CLNUM;CLF['ev'+i]=CLNUM;CLF['iv'+i]=CLNUM}
 const clStr=v=>String(v).replace(/[\u0000-\u001f\u007f]/g,' ').replace(/</g,'‹').replace(/>/g,'›').replace(/"/g,'”').replace(/`/g,'’').slice(0,300);
 function clVal(v,d){if(v==null)return v;if(typeof v==='number')return isFinite(v)?v:0;if(typeof v==='boolean')return v;if(typeof v==='string')return clStr(v);
@@ -787,7 +792,7 @@ function parsePk3(b,party){
   const exp=G.getUint32(4,true),ivw=M.getUint32(4,true),orig=M.getUint16(2,true);
   if((ivw>>>30)&1)return null; // oeuf
   const r5=k=>(ivw>>>(5*k))&31,iv=[r5(0),r5(1),r5(2),r5(4),r5(5),r5(3)],e6=[...Array(6).keys()].map(k=>E.getUint8(k)),ev=[e6[0],e6[1],e6[2],e6[4],e6[5],e6[3]];
-  const tid=otid&0xFFFF,sid=otid>>>16,shiny=((tid^sid^(pid>>>16)^(pid&0xFFFF))>>>0)<8;
+  const tid=otid&0xFFFF,sid=otid>>>16,shiny=((tid^sid^(pid>>>16)^(pid&0xFFFF))>>>0)<SHT;
   const nat=NAT3[pid%25];
   let lv=party&&b.length>=100?b[0x54]:1;
   if(!(party&&b.length>=100)){const t=EXPT[GROW[sp-1]-1];for(let l=1;l<=100;l++)if(t[l-1]<=exp)lv=l}
@@ -864,7 +869,7 @@ function parsePk4(b){
   const d=new DataView(blk.buffer),sp=d.getUint16(0,true);
   if(!sp||sp>493)return null;
   const ivw=d.getUint32(0x30,true);if((ivw>>>30)&1)return null;
-  const tid=d.getUint16(4,true),sid=d.getUint16(6,true),exp=d.getUint32(8,true),shiny=((tid^sid^(pid>>>16)^(pid&0xFFFF))>>>0)<8;
+  const tid=d.getUint16(4,true),sid=d.getUint16(6,true),exp=d.getUint32(8,true),shiny=((tid^sid^(pid>>>16)^(pid&0xFFFF))>>>0)<SHT;
   const r5=k=>(ivw>>>(5*k))&31,iv=[r5(0),r5(1),r5(2),r5(4),r5(5),r5(3)],e6=[0,1,2,3,4,5].map(k=>blk[0x10+k]),ev=[e6[0],e6[1],e6[2],e6[4],e6[5],e6[3]];
   const nat=NAT3[pid%25],gw=sp<=386?GROW[sp-1]:GW4[sp-387],gr=sp<=386?GR3[sp-1]:GR4[sp-387];
   const t=EXPT[gw-1];let lv=1;for(let l=1;l<=100;l++)if(t[l-1]<=exp)lv=l;
@@ -903,7 +908,7 @@ function parsePk5(b){
   const d=new DataView(blk.buffer),sp=d.getUint16(0,true);
   if(!sp||sp>649)return null;
   const ivw=d.getUint32(0x30,true);if((ivw>>>30)&1)return null;
-  const tid=d.getUint16(4,true),sid=d.getUint16(6,true),exp=d.getUint32(8,true),shiny=((tid^sid^(pid>>>16)^(pid&0xFFFF))>>>0)<8;
+  const tid=d.getUint16(4,true),sid=d.getUint16(6,true),exp=d.getUint32(8,true),shiny=((tid^sid^(pid>>>16)^(pid&0xFFFF))>>>0)<SHT;
   const r5=k=>(ivw>>>(5*k))&31,iv=[r5(0),r5(1),r5(2),r5(4),r5(5),r5(3)],e6=[0,1,2,3,4,5].map(k=>blk[0x10+k]),ev=[e6[0],e6[1],e6[2],e6[4],e6[5],e6[3]];
   const nat=NAT3[blk[0x39]<25?blk[0x39]:pid%25],gw=sp<=386?GROW[sp-1]:sp<=493?GW4[sp-387]:GW5[sp-494],gr=sp<=386?GR3[sp-1]:sp<=493?GR4[sp-387]:GR5[sp-494];
   const t=EXPT[gw-1];let lv=1;for(let l=1;l<=100;l++)if(t[l-1]<=exp)lv=l;
@@ -944,9 +949,14 @@ const famChain=sp=>{const c=[];for(let x=sp;x;x=EV[x-1])c.unshift(x);return c};
 const chainSel=(sp,i,def)=>{const c=famChain(sp);return c.length<2?'':`<div class="ocb"><div class="ocl">À quel stade l’as-tu capturé ? <small>La sauvegarde ne garde que sa forme actuelle : choisis le stade où tu l’as obtenu.</small></div><div class="ocr">${c.map(x=>`<label class="och"><input type="radio" name="imo${i}" data-imo="${i}" value="${x}"${x===(def||sp)?' checked':''}>${spr(x,'',44)}<span>${esc(P[x-1][1])}${x===sp?'<em>forme actuelle</em>':''}</span></label>`).join('')}</div></div>`};
 let IMP=null;
 const impKeys=()=>new Set(Object.values(S).flat().map(e=>e.imp).filter(Boolean));
+/* Rom hack avec un autre taux de shiny (3e à 5e gén.) : shiny si (ID ^ ID secret ^ PID) < 65536 / N (8 pour le taux officiel 1/8192). */
+let SHN=(()=>{try{const v=Math.round(+localStorage.getItem('shinydex-shr'));return v>=2&&v<=65536?v:8192}catch(e){return 8192}})();
+let SHT=Math.max(1,Math.round(65536/SHN));
+function shrSet(v){v=Math.round(+v);SHN=v>=2&&v<=65536?v:8192;SHT=Math.max(1,Math.round(65536/SHN));try{SHN===8192?localStorage.removeItem('shinydex-shr'):localStorage.setItem('shinydex-shr',SHN)}catch(e){}
+  if(IMP&&IMP.buf){const b=IMP.buf,fn=IMP.fname;try{IMP=parseSave(b.slice(0));IMP.buf=b;IMP.fname=fn;impRender()}catch(e){}}}
 function openImport(){
   IMP=null;const d=$('#dlg');
-  d.innerHTML=`<div class="dh"><h2>Importer une sauvegarde</h2><button class="btn" style="margin-left:auto" data-act="close">Fermer</button></div><div class="db"><p style="margin-top:0">Choisis le fichier <b>.sav</b> d’une cartouche GBA (Rubis, Saphir, Émeraude, Rouge Feu ou Vert Feuille), de Pokémon Cristal, ou d’une cartouche DS (Diamant, Perle, Platine, HeartGold, SoulSilver, Noir, Blanc, Noir 2, Blanc 2). Le fichier est lu dans ton navigateur et n’est envoyé nulle part. Seuls les Pokémon shiny sont proposés.</p><input type="file" id="sf" aria-label="Fichier de sauvegarde"><div id="imr"></div></div>`;
+  d.innerHTML=`<div class="dh"><h2>Importer une sauvegarde</h2><button class="btn" style="margin-left:auto" data-act="close">Fermer</button></div><div class="db"><p style="margin-top:0">Choisis le fichier <b>.sav</b> d’une cartouche GBA (Rubis, Saphir, Émeraude, Rouge Feu ou Vert Feuille), de Pokémon Cristal, ou d’une cartouche DS (Diamant, Perle, Platine, HeartGold, SoulSilver, Noir, Blanc, Noir 2, Blanc 2). Le fichier est lu dans ton navigateur et n’est envoyé nulle part. Seuls les Pokémon shiny sont proposés.</p><input type="file" id="sf" aria-label="Fichier de sauvegarde"><details class="shrw"${SHN!==8192?' open':''}><summary>Rom hack avec un autre taux de shiny ?</summary><label>Taux de shiny du jeu : 1 sur <input type="number" id="shr" min="2" max="65536" inputmode="numeric" placeholder="8192" value="${SHN!==8192?SHN:''}"></label><p class="hint">Pour une sauvegarde de rom hack (3e à 5e génération) qui rend les shiny plus fréquents, par exemple 1 sur 512. Laisse vide pour le taux officiel (1 sur 8192). Les Pokémon sont relus tout de suite.</p></details><div id="imr"></div></div>`;
   d.showModal()}
 /* Photo de profil : carré 256 px (WebP, ou JPEG si le navigateur ne sait pas), gardée dans le navigateur, l'export et le Drive */
 const clAV=v=>typeof v==='string'&&v.length<400000&&/^data:image\/(webp|jpeg|png);base64,[A-Za-z0-9+\/]+=*$/.test(v)?v:'';
@@ -1273,11 +1283,11 @@ function insUI(){const b=$('#insb'),l=$('#insl'),l2=$('#insl2');if(l)l.hidden=is
 const WEL=[
  ['Ton Pokédex shiny','Les 649 Pokémon des générations 1 à 5, avec leurs sprites shiny animés de chaque jeu. Clique sur un Pokémon pour ajouter une capture : jeu, Poké Ball, date, rencontres, méthode, lieu, nature, talent, IV/EV, capacités… Talent et attaques se choisissent dans un menu (sans souci d’accents, type de chaque attaque en couleur). Pour le <b>lieu</b>, ShinyDex propose les endroits du jeu choisi, en premier ceux où ce Pokémon apparaît à l’état sauvage, puis les lieux que tu as déjà utilisés (tu peux aussi écrire ce que tu veux). Tout est facultatif. Un badge <b>×2</b> indique plusieurs exemplaires d’un même shiny : ils ne comptent qu’une fois dans les espèces, mais le compteur <b>Shiny totaux</b> compte tout.'],
  ['Vitrine, recherche et filtres','La <b>Vitrine</b> montre toutes tes captures. La <b>recherche</b> (touche <b>/</b> pour y aller, Échap pour l’effacer) comprend plusieurs mots (« pikachu cristal », « route 1 »), les numéros (« 25 », « 025 », « n°25 »), corrige les fautes de frappe (« Tu voulais dire Pikachu ? ») et propose les Pokémon dans un menu : Entrée ouvre leur fiche. Filtre par génération, <b>type</b>, jeu, Poké Ball, méthode, nature, sexe… (le nombre de résultats est à côté de chaque choix) : les filtres actifs s’affichent au-dessus de la grille, un clic sur × les retire. Mode <b>Classique</b> ou <b>Living dex</b> (seule la forme actuelle compte).'],
- ['Importer un .sav','Importe la sauvegarde de ta cartouche ou de ton émulateur (Cristal, Rubis, Saphir, Émeraude, Rouge Feu, Vert Feuille, Diamant, Perle, Platine, HeartGold, SoulSilver, Noir, Blanc, Noir 2, Blanc 2) : tes shiny sont ajoutés avec toutes leurs infos. ShinyDex reconnaît ta partie, devine la version et complète les shiny que tu avais ajoutés à la main.'],
+ ['Importer un .sav','Importe la sauvegarde de ta cartouche ou de ton émulateur (Cristal, Rubis, Saphir, Émeraude, Rouge Feu, Vert Feuille, Diamant, Perle, Platine, HeartGold, SoulSilver, Noir, Blanc, Noir 2, Blanc 2) : tes shiny sont ajoutés avec toutes leurs infos. ShinyDex reconnaît ta partie, devine la version et complète les shiny que tu avais ajoutés à la main. <b>Rom hack</b> avec plus de shiny ? Indique son taux (ex. 1 sur 512) pour que ses shiny soient reconnus.'],
  ['À shasser','Ce qu’il te reste à shasser, jeu par jeu, avec le Pokédex régional (dans son ordre) ou national. Le bouton <b>Shasser</b> lance une shasse en un clic.'],
- ['Shasses en cours','Compteur de rencontres (touche Espace ou +), chrono, taux selon la méthode et le Charme Chroma, chances de l’avoir déjà croisé. Plusieurs jeux et plusieurs shasses en même temps. En tapant le Pokémon shassé, le menu indique ★ ceux que tu as déjà en shiny et ceux déjà en shasse, et met en premier ceux du Pokédex régional des jeux cochés. « Je l’ai trouvé ! » ouvre la fiche de capture déjà remplie.'],
+ ['Shasses en cours','Compteur de rencontres (touche Espace ou +), chrono, taux selon la méthode et le Charme Chroma, chances de l’avoir déjà croisé. Au <b>Poké Radar</b> (Diamant, Perle, Platine), chaque rencontre allonge ta chaîne et les chances d’herbe shiny se mettent à jour (jusqu’à 1 sur 200 par herbe à 40), avec ton record et un bouton « Chaîne cassée ». Rom hack : mets ton propre taux (1 sur N). Plusieurs jeux et plusieurs shasses en même temps. En tapant le Pokémon shassé, le menu indique ★ ceux que tu as déjà en shiny et ceux déjà en shasse, et met en premier ceux du Pokédex régional des jeux cochés. « Je l’ai trouvé ! » ouvre la fiche de capture déjà remplie.'],
  ['Détection auto','ShinyDex compte tes rencontres tout seul en regardant ton jeu : carte d’acquisition, webcam ou fenêtre de l’émulateur. Plusieurs consoles par shasse, plusieurs shasses à la fois, zones de couleur (jaune = image de référence, bleu = écran de fin, qui peut être ailleurs à l’écran), et une mini-fenêtre par-dessus ton jeu. Image fluide jusqu’à 60 images/s (réglable si ton émulateur saccade). La vidéo ne quitte jamais ton appareil.'],
- ['Statistiques et partage','Graphiques de tes captures, records de rencontres, moyennes… et une image de ta vitrine à partager : bouton <b>✦ Créer mon image</b> en haut du panneau de gauche, puis clique sur les shiny que tu veux y voir (tous, un par espèce, tes épinglés…). Sur l’aperçu, <b>fais glisser un Pokémon</b> pour changer sa place (appui long sur téléphone). Au-delà de 96 shiny, l’appli fait plusieurs images, à télécharger une par une ou toutes d’un coup en .zip. Les compteurs, les statistiques et l’image suivent le mode choisi : en <b>Classique</b>, un shiny capturé en Arcko puis évolué en Massko compte pour 2 (et l’image propose les 2).'],
+ ['Statistiques et partage','Graphiques de tes captures, records de rencontres, moyennes… (le graphique de chance tient compte de la méthode : Masuda, Charme Chroma, Poké Radar, taux personnalisé) et une image de ta vitrine à partager : bouton <b>✦ Créer mon image</b> en haut du panneau de gauche, puis clique sur les shiny que tu veux y voir (tous, un par espèce, tes épinglés…). Sur l’aperçu, <b>fais glisser un Pokémon</b> pour changer sa place (appui long sur téléphone). Au-delà de 96 shiny, l’appli fait plusieurs images, à télécharger une par une ou toutes d’un coup en .zip. Les compteurs, les statistiques et l’image suivent le mode choisi : en <b>Classique</b>, un shiny capturé en Arcko puis évolué en Massko compte pour 2 (et l’image propose les 2).'],
  ['Sauvegardes','Tes données restent dans ton navigateur. Exporte-les en fichier, synchronise-les avec <b>Google Drive</b> (et tes .sav avec, ainsi que tes réglages : thème, fond, façon de compter, Détection auto, choix de ton image : tu retrouves tout pareil sur un autre appareil), reviens en arrière grâce aux <b>points de restauration</b> (gardés 30 jours, les 3 derniers toujours), retrouve les 2 dernières versions de chaque partie.'],
  ['Ton profil','Un pseudo et une photo de profil, affichés en haut à gauche : clique sur la photo pour ouvrir ton profil et les changer. Le petit bouton <b>soleil / lune</b> en haut à droite de la page passe du thème sombre au thème clair (ton choix est gardé). Dans ton profil, tu peux aussi choisir le <b>fond</b> de l’appli : les étoiles qui scintillent autour d’un shiny en combat, selon la génération que tu préfères.'],
  ['Partout, même hors ligne','Installe ShinyDex comme une appli sur ton ordinateur (il s’ouvre dans sa propre fenêtre, à côté de ton émulateur) ou ton téléphone : lien <b>Installer l’appli</b> en bas de page. Il marche aussi sans internet. Le bouton retour de ta souris ou de ton téléphone ferme les fenêtres et revient à la page d’avant.']];
@@ -1473,17 +1483,22 @@ function statsHTML(){
   const need=[...ORG.keys()].filter(e=>!e.dt||isNaN(encOf(e)));
 
   /* ---- graphiques ---- */
-  const q0=1/8192,prb=v=>1-Math.pow(1-q0,v),pct=v=>(v*100).toFixed(v<.1?1:0).replace('.',',');
+  const q0=1/8192,prb=v=>1-Math.pow(1-q0,v),pct=v=>(v*100).toFixed(v<.1?1:0).replace('.',','),L0=-Math.log1p(-q0);
+  /* chaque capture ramenée en « rencontres au taux de base » selon sa méthode : Masuda (5/8192 en 4e gén., 6/8192 en 5e), ou les vraies chances
+     de sa shasse (hq : Charme Chroma, taux personnalisé, chaîne du Poké Radar). Poké Radar sans shasse : chaîne inconnue → pas sur le graphique. */
+  const eRate=e=>e.hm==='Œuf (méthode Masuda)'&&GENOF(e.game)>=4&&GENOF(e.game)<=5?(G5.includes(e.game)?6:5)/8192:1/8192;
+  const eqv=e=>+e.hq>0?e.hq/L0:e.hm===RADAR?NaN:encOf(e)*-Math.log1p(-eRate(e))/L0;
+  const EQ=E.map(x=>({x,v:encOf(x.e),q:eqv(x.e)})).filter(o=>!isNaN(o.q)),nRad=E.length-EQ.length,nAdj=EQ.filter(o=>Math.abs(o.q-o.v)>.5).length;
   let chH='';
-  if(E.length){const W=900,H=280,pl=48,pr2=16,pt=14,pb=38,mxE=Math.max(...en),xm=Math.max(12000,Math.ceil(mxE*1.1/2000)*2000),X=v=>pl+v/xm*(W-pl-pr2),Y=p=>H-pb-p*(H-pt-pb),st=xm>24000?6000:2000;
+  if(EQ.length){const W=900,H=280,pl=48,pr2=16,pt=14,pb=38,mxE=Math.max(...EQ.map(o=>o.q)),xm=Math.max(12000,Math.ceil(mxE*1.1/2000)*2000),X=v=>pl+v/xm*(W-pl-pr2),Y=p=>H-pb-p*(H-pt-pb),st=xm>24000?6000:2000;
     const pts=[];for(let i=0;i<=80;i++){const v=xm*i/80;pts.push(X(v).toFixed(1)+','+Y(prb(v)).toFixed(1))}
     let g='';for(const p of [0,.25,.5,.75,1])g+=`<line x1="${pl}" x2="${W-pr2}" y1="${Y(p)}" y2="${Y(p)}" stroke="var(--line)" ${p?'stroke-dasharray="3 4"':''}/><text x="${pl-8}" y="${Y(p)+4}" text-anchor="end" font-size="11" fill="var(--mut)">${p*100} %</text>`;
     for(let v=0;v<=xm;v+=st)g+=`<text x="${X(v)}" y="${H-pb+16}" text-anchor="middle" font-size="11" fill="var(--mut)">${fnum(v)}</text>`;
     const md=Math.round(Math.LN2/q0);
     g+=`<line x1="${X(md)}" x2="${X(md)}" y1="${Y(.5)}" y2="${H-pb}" stroke="var(--mut)" stroke-dasharray="2 4"/><text x="${X(md)+6}" y="${H-pb-6}" font-size="11" fill="var(--mut)">médiane théorique ${fnum(md)}</text>`;
-    const dots=E.map(x=>{const v=encOf(x.e),p=prb(v);return `<circle cx="${X(v).toFixed(1)}" cy="${Y(p).toFixed(1)}" r="6" fill="var(--acc)" stroke="var(--panel)" stroke-width="2"><title>${esc(nm(x))} : ${fnum(v)} rencontres. Plus rapide que ${pct(1-p)} % des shasses au taux de base.</title></circle>`}).join('');
+    const dots=EQ.map(({x,v,q})=>{const p=prb(q),adj=Math.abs(q-v)>.5;return `<circle cx="${X(q).toFixed(1)}" cy="${Y(p).toFixed(1)}" r="6" fill="var(--acc)" stroke="var(--panel)" stroke-width="2"><title>${esc(nm(x))} : ${fnum(v)} rencontres${adj?` · ${esc(x.e.hm||'taux de sa shasse')} : l’équivalent de ${fnum(Math.round(q))} rencontres au taux de base`:''}. Plus rapide que ${pct(1-p)} % des shasses avec les mêmes chances.</title></circle>`}).join('');
     chH=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block" role="img" aria-label="Chance : rencontres de chaque shiny sur la courbe de probabilité">${g}<polyline fill="none" stroke="var(--mut)" stroke-width="2" points="${pts.join(' ')}"/>${dots}<text x="${(pl+W-pr2)/2}" y="${H-4}" text-anchor="middle" font-size="11" fill="var(--mut)">Nombre de rencontres</text></svg>`}
-  const chP=`<div class="pn"><h3>Chance vs probabilité</h3><p class="hint">La courbe donne la probabilité d’avoir trouvé un shiny après N rencontres, au taux de base de 1/8192. Chaque point est une de tes captures : plus il est en bas à gauche, plus tu as été chanceux. Survole un point pour le détail. ${E.length} capture${E.length>1?'s':''} sur ${n} ${E.length>1?'ont':'a'} un nombre de rencontres. Charme chroma, Masuda et chaînes ne sont pas pris en compte.</p>${chH||'<p class="hint" style="margin:0">Renseigne le nombre de rencontres de tes captures pour voir ce graphique.</p>'}</div>`;
+  const chP=`<div class="pn"><h3>Chance vs probabilité</h3><p class="hint">La courbe donne la probabilité d’avoir trouvé un shiny après N rencontres, au taux de base de 1/8192. Chaque point est une de tes captures : plus il est en bas à gauche, plus tu as été chanceux. Survole un point pour le détail. ${E.length} capture${E.length>1?'s':''} sur ${n} ${E.length>1?'ont':'a'} un nombre de rencontres. Les méthodes plus rapides sont prises en compte : une capture faite avec de meilleures chances (Masuda, Charme Chroma, chaîne du Poké Radar suivie dans une shasse, taux personnalisé) est placée comme si elle avait été faite au taux de base${nAdj?` (${nAdj} capture${nAdj>1?'s':''} concernée${nAdj>1?'s':''})`:''}.${nRad?` ${nRad} capture${nRad>1?'s':''} au Poké Radar sans shasse suivie n’${nRad>1?'apparaissent':'apparaît'} pas : sa chaîne n’est pas connue.`:''}</p>${chH||'<p class="hint" style="margin:0">Renseigne le nombre de rencontres de tes captures pour voir ce graphique.</p>'}</div>`;
   const ivOk=V.filter(x=>[0,1,2,3,4,5].every(i=>hv(x.e['iv'+i])&&!isNaN(+x.e['iv'+i]))),fl1=v=>v.toFixed(1).replace('.',',');
   let ivP='';
   if(ivOk.length){const avg=SN.map((_,i)=>ivOk.reduce((a,x)=>a+ +x.e['iv'+i],0)/ivOk.length),W=330,H=300,cx=W/2,cy=150,R=100,pos=(i,r)=>[cx+Math.sin(i*Math.PI/3)*r,cy-Math.cos(i*Math.PI/3)*r];
@@ -1668,15 +1683,29 @@ const saveHU=()=>{try{localStorage.setItem(HUK,JSON.stringify(HU));localStorage.
 const CHARM=['Noir 2','Blanc 2'],G5=['Noir','Blanc','Noir 2','Blanc 2'];
 const hG=h=>Array.isArray(h.games)&&h.games.length?h.games:(h.game?[h.game]:[]);
 /* Plusieurs consoles en parallèle : taux moyen des jeux choisis (Masuda 5/8192 en 4e gén., 6/8192 en 5e ; Charme Chroma +2 sur Noir 2 / Blanc 2). */
-const hOdds=h=>{const G=hG(h);if(!G.length)return 1/8192;return G.reduce((a,g)=>a+(h.hm==='Œuf (méthode Masuda)'?(G5.includes(g)?6:5):1)+(h.sc&&CHARM.includes(g)?2:0),0)/G.length/8192};
+/* Taux personnalisé (rom hack) : « 1 sur N » remplace tout le reste. */
+const hOd=h=>{const v=Math.round(+h.od);return v>=2&&v<=1e6?v:0};
+/* Poké Radar (Diamant, Perle, Platine) : chance qu'une herbe qui bouge soit une herbe shiny, selon la chaîne c (Pokémon déjà enchaînés) :
+   arrondi supérieur de 65535 / (8200 − 200 × c) sur 65536, c plafonné à 40 → 1/8192 sans chaîne, ~1/200 à 40. Jusqu'à 4 herbes bougent à chaque fois.
+   Un shiny dans une herbe normale reste à 1/8192. Source : Bulbapedia (Poké Radar). */
+const RADAR='Poké Radar',radOn=h=>h.hm===RADAR,radRate=h=>radOn(h)&&!hOd(h);
+const radP=c=>Math.ceil(65535/(8200-200*Math.min(40,Math.max(0,+c||0))))/65536,radP4=c=>1-Math.pow(1-radP(c),4);
+const radInit=h=>{if(!(+h.lq>=0)||h.lq===''||h.lq==null)h.lq=+(((h.n||0)*-Math.log1p(-radP4(0))).toFixed(6));h.ch=Math.max(0,+h.ch||0);h.chb=Math.max(h.ch,+h.chb||0)};
+const hOdds=h=>{if(hOd(h))return 1/hOd(h);if(radRate(h))return radP4(h.ch||0);const G=hG(h);if(!G.length)return 1/8192;return G.reduce((a,g)=>a+(h.hm==='Œuf (méthode Masuda)'?(G5.includes(g)?6:5):1)+(h.sc&&CHARM.includes(g)?2:0),0)/G.length/8192};
 const cartsImg=G=>{G=G.filter(g=>CART[g]);return G.length?`<span class="cart${G.length>1?' multi':''}" title="${esc(G.map(g=>'Pokémon '+g).join(', '))}">${G.map(g=>`<img src="c/${CART[g]}.webp" alt="Cartouche ${esc(g)}" loading="lazy" decoding="async">`).join('')}</span>`:''};
 const hTime=h=>(h.ms||0)+(h.run?Date.now()-h.run:0);
 const hms=ms=>{const t=Math.floor(ms/1e3),h=Math.floor(t/3600),m=Math.floor(t/60)%60,x=t%60;return h+' h '+String(m).padStart(2,'0')+' min '+String(x).padStart(2,'0')+' s'};
-const hPct=h=>{const v=1-Math.pow(1-hOdds(h),h.n||0);return v*100};
+const hPct=h=>{if(radRate(h)){radInit(h);return(1-Math.exp(-h.lq))*100}const v=1-Math.pow(1-hOdds(h),h.n||0);return v*100};
+/* « rencontres-équivalent » d'une shasse au moment de la capture (somme de −ln(1−taux)) : sert au graphique des statistiques */
+const hHq=h=>+(radRate(h)?(radInit(h),h.lq):(h.n||0)*-Math.log1p(-hOdds(h))).toFixed(6);
 const pctTxt=v=>(v<10?v.toFixed(1):Math.round(v)+'').replace('.',',')+' %';
 const IC={play:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.9l10.2-6.5a1 1 0 0 0 0-1.7L9.5 4.6A1 1 0 0 0 8 5.5z"/></svg>',pause:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4.2" height="14" rx="1.2"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.2"/></svg>',rst:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/></svg>'};
 const hPlayBtn=h=>`<button class="btn hti${h.run?'':' pri'}" data-act="htime" title="${h.run?'Mettre le chrono en pause':'Démarrer le chrono'}" aria-label="${h.run?'Pause':'Démarrer'}">${h.run?IC.pause:IC.play}</button>`;
-const hNote=h=>h.hm==='Poké Radar'?' · chaîne non comptée':'';
+const hNote=h=>hOd(h)?' (taux personnalisé)':'';
+/* ligne des taux d'une carte de shasse */
+function hRateHTML(h){const o=hOdds(h),pc=hPct(h);
+  if(radRate(h)){const c=h.ch||0,p=radP(c);return `<span>Chaîne : <b data-hch>${fnum(c)}</b> · record <b data-hcb>${fnum(h.chb||0)}</b><button class="btn hbrk" data-act="hbrk" title="Ta chaîne s’est arrêtée (Pokémon différent, fuite, herbe qui ne bougeait pas…) : le compteur de chaîne repart à 0">Chaîne cassée</button></span><span data-hr>Herbe shiny à la prochaine utilisation : <b>1 sur ${fnum(1/p)}</b> par herbe, <b>1 sur ${fnum(1/radP4(c))}</b> si 4 herbes bougent${c>=40?' (taux maximal)':''}<br>Shiny dans une herbe normale : 1 sur 8 192</span><span data-hp><b>${pctTxt(pc)}</b> de chances d’avoir déjà vu une herbe shiny</span>`}
+  return `<span>Taux : <b>1 sur ${fnum(1/o)}</b>${!hOd(h)&&h.sc&&hG(h).some(g=>CHARM.includes(g))?' (Charme Chroma)':''}${hNote(h)}</span><span data-hp><b>${pctTxt(pc)}</b> de chances de l’avoir déjà croisé</span>`}
 /* ===== Détection automatique des rencontres (carte d'acquisition, webcam, fenêtre d'émulateur) =====
    Tout se passe dans le navigateur : la vidéo n'est jamais envoyée ni enregistrée.
    STR = sources vidéo ouvertes (une caméra / carte d'acquisition, ou une fenêtre / l'écran partagé).
@@ -1744,7 +1773,7 @@ function dtStatus(d){const h=HU.find(x=>x.id===d.h),ui=DET.ui===d.h;if(!dtS(d.s)
 function dtMeter(root){if(!root)return;root.querySelectorAll('[data-dtd]').forEach(el=>{const d=DS.find(x=>x.id===el.dataset.dtd);if(!d)return;const ok=d.ref&&d.sc>=d.t;
     el.querySelectorAll('[data-dtm]').forEach(m=>{m.classList.toggle('ok',!!ok);m.querySelector('i').style.width=d.sc+'%';m.querySelector('em').style.left=d.t+'%'});
     el.querySelectorAll('[data-dtp]').forEach(e=>e.textContent=d.ref&&dtS(d.s)?d.sc+' %':'–');el.querySelectorAll('[data-dtm2]').forEach(m=>{m.classList.toggle('ok',!!(d.ref2&&d.sc2>=d.t));m.querySelector('i').style.width=(d.ref2?d.sc2:0)+'%';m.querySelector('em').style.left=d.t+'%'});el.querySelectorAll('[data-dtp2]').forEach(e=>e.textContent=d.ref2&&dtS(d.s)?d.sc2+' %':'–');const s=dtStatus(d);el.querySelectorAll('[data-dts]').forEach(e=>{if(e.textContent!==s)e.textContent=s});el.querySelectorAll('[data-dtx]').forEach(e=>e.textContent=d.test)});
-  root.querySelectorAll('[data-dtn]').forEach(e=>{const h=HU.find(x=>x.id===e.dataset.dtn);e.textContent=fnum(h?h.n||0:0)})}
+  root.querySelectorAll('[data-dtn]').forEach(e=>{const h=HU.find(x=>x.id===e.dataset.dtn);e.textContent=fnum(h?h.n||0:0)});root.querySelectorAll('[data-dtch]').forEach(e=>{const h=HU.find(x=>x.id===e.dataset.dtch);e.textContent=fnum(h?h.ch||0:0)})}
 function dtShow(){dtMeter(document.body);if(DET.ui&&DET.ovl)DET.ovl();if(DET.ui){const dl=$('#dlg2');const q=dl.querySelector('#dtq'),d=dtCur();if(q&&d){const w=dtQual(d);if(q.textContent!==w)q.textContent=w;q.hidden=!w}}if(DET.pip)dtMeter(DET.pip.document.body)}
 function dtQual(d){const s=dtS(d.s),v=s&&s.v;if(!v||!v.videoWidth)return'';const m=[];if(v.videoHeight<360)m.push(`Image en basse définition (${v.videoWidth}×${v.videoHeight}) : choisis une zone assez grande.`);
   if(d.stw.length>=20&&Math.max(...d.stw)<.93)m.push('Image instable (webcam qui bouge, reflets ou lumière qui change) : la détection risque de se tromper. Fixe bien la webcam face à l’écran.');return m.join(' ')}
@@ -1867,7 +1896,7 @@ async function dtPip(){if(!window.documentPictureInPicture)return toast('Mini-fe
   D.addEventListener('click',e=>{const b=e.target.closest('[data-pa]'),h2=b&&HU.find(x=>x.id===b.dataset.ph);if(h2){huAdd(h2,+b.dataset.pa);dtShow()}});
   w.addEventListener('pagehide',()=>{DET.pip=null});dtPipBuild()}
 function dtPipBuild(){const w=DET.pip;if(!w)return;const H=HU.filter(h=>dtOn(h.id));if(!H.length){try{w.close()}catch(e){}DET.pip=null;return}
-  w.document.body.innerHTML=H.map(h=>{const st=+h.step>1?+h.step:1;return `<div class="dph"><div class="dpn"><span>${esc(P[h.sp-1][1])}</span><b data-dtn="${h.id}">${fnum(h.n||0)}</b></div>${dtOf(h.id).filter(d=>d.on).map(d=>`<div data-dtd="${d.id}"><div class="dtr">${dtOf(h.id).filter(x=>x.on).length>1||d.nm?`<span>${esc(dtName(d))}</span>`:''}<div class="dtm" data-dtm><i></i><em></em></div><b data-dtp>–</b></div><p data-dts></p></div>`).join('')}<div class="dpb"><button class="btn" data-pa="-1" data-ph="${h.id}">−</button><button class="btn pri" data-pa="1" data-ph="${h.id}">+${st}</button></div></div>`}).join('');
+  w.document.body.innerHTML=H.map(h=>{const st=+h.step>1?+h.step:1;return `<div class="dph"><div class="dpn"><span>${esc(P[h.sp-1][1])}</span><b data-dtn="${h.id}">${fnum(h.n||0)}</b></div>${radOn(h)?`<p class="dpc">Chaîne <b data-dtch="${h.id}">${fnum(h.ch||0)}</b></p>`:''}${dtOf(h.id).filter(d=>d.on).map(d=>`<div data-dtd="${d.id}"><div class="dtr">${dtOf(h.id).filter(x=>x.on).length>1||d.nm?`<span>${esc(dtName(d))}</span>`:''}<div class="dtm" data-dtm><i></i><em></em></div><b data-dtp>–</b></div><p data-dts></p></div>`).join('')}<div class="dpb"><button class="btn" data-pa="-1" data-ph="${h.id}">−</button><button class="btn pri" data-pa="1" data-ph="${h.id}">+${st}</button></div></div>`}).join('');
   // une colonne par shasse, côte à côte : la fenêtre s'élargit selon le nombre de compteurs
   try{const mx=Math.max(...H.map(h=>dtOf(h.id).filter(d=>d.on).length));w.resizeTo(Math.min(screen.availWidth-40,40+270*H.length),Math.min(700,150+46*mx))}catch(e){}dtShow()}
 $('#dlg2').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||!DET.ui)return;const a=b.dataset.act,d=dtCur();
@@ -1885,7 +1914,7 @@ function huCard(h){
   return `<div class="hu${HUS===h.id?' sel':''}${h.run?'':' stop'}" data-hu="${h.id}"><div class="huh"><div class="spw">${hsp(h.sp,h.game,h.fm||undefined)}</div><div class="hnm"><b>${esc(p[1])}${FM[h.sp]&&h.fm?` <small style="font-weight:600;color:var(--mut)">${esc(fmLab(h.sp,h.fm))}</small>`:''}</b><span>${esc(h.hm||'Méthode non précisée')}</span></div>${cartsImg(hG(h))}</div>
   <div class="hun"><button class="btn hum" data-act="hdec" title="Retirer ${st} (touche −)" aria-label="Retirer ${st}">−</button><b data-hn>${fnum(h.n||0)}</b><button class="btn pri hup" data-act="hinc" title="Ajouter ${st} (touche Espace ou +) : chrono lancé obligatoire">+${st}</button></div>
   <p class="hwait">Lance le chrono <b>▶</b> pour compter tes rencontres.</p>
-  <div class="huo"><span>Taux : <b>1 sur ${fnum(1/o)}</b>${h.sc&&hG(h).some(g=>CHARM.includes(g))?' (Charme Chroma)':''}${hNote(h)}</span><span data-hp><b>${pctTxt(pc)}</b> de chances de l’avoir déjà croisé</span></div>
+  <div class="huo${radRate(h)?' hrd':''}" data-ho>${hRateHTML(h)}</div>
   <div class="hbar"><i data-hb style="width:${Math.min(100,pc)}%"></i></div>
   <div class="hut">${hPlayBtn(h)}<button class="btn hti" data-act="hrst" title="Remettre le chrono à zéro" aria-label="Remettre le chrono à zéro">${IC.rst}</button><span>Temps : <b data-ht>${hms(hTime(h))}</b></span></div>
   ${dtOn(h.id)?`<div class="hdt"><div class="dtr"><i class="dtdot" aria-hidden="true"></i><b class="dtt">Détection auto</b></div>${dtOf(h.id).filter(d=>d.on).map((d,_,A)=>`<div class="dtc" data-dtd="${d.id}"><div class="dtr">${A.length>1||d.nm?`<span class="dtnm">${esc(dtName(d))}${dtGL(d,h)?` <small>· ${esc(dtGL(d,h))}</small>`:''}</span>`:'<span class="dtnm">Ressemblance</span>'}<div class="dtm" data-dtm><i></i><em style="left:${d.t}%"></em></div><b data-dtp>–</b></div><small data-dts>${esc(dtStatus(d))}</small></div>`).join('')}<div class="dtr">${window.documentPictureInPicture?'<button class="btn" data-act="dtpip" title="Petite fenêtre qui reste par-dessus ton jeu">Mini-fenêtre</button>':''}<button class="btn" data-act="hdet">Réglages</button><button class="btn" data-act="dtoff">Arrêter</button></div></div>`:''}
@@ -1895,10 +1924,13 @@ function huView(el){
   el.innerHTML=`<div class="huhd"><h2>Shasses en cours</h2><p class="hint">Clique sur une shasse pour la sélectionner : la touche <b>Espace</b> (ou <b>+</b>) ajoute une rencontre, <b>−</b> en retire une.</p><button class="btn pri" data-act="hnew">＋ Nouvelle shasse</button></div>`+
    (HU.length?`<div class="hug">${HU.map(huCard).join('')}</div>`:`<div class="hue"><p style="margin-top:0">Aucune shasse en cours.</p><p>Lance une shasse pour compter tes rencontres, chronométrer ta session et suivre tes chances de tomber sur le shiny.</p><button class="btn pri" data-act="hnew">＋ Commencer une shasse</button></div>`);
   hydrate()}
-function huUpd(h){const c=document.querySelector(`[data-hu="${h.id}"]`);if(!c)return;const pc=hPct(h);c.querySelector('[data-hn]').textContent=fnum(h.n||0);c.querySelector('[data-hp]').innerHTML=`<b>${pctTxt(pc)}</b> de chances de l’avoir déjà croisé`;c.querySelector('[data-hb]').style.width=Math.min(100,pc)+'%'}
+function huUpd(h){const c=document.querySelector(`[data-hu="${h.id}"]`);if(!c)return;const pc=hPct(h);c.querySelector('[data-hn]').textContent=fnum(h.n||0);const o=c.querySelector('[data-ho]');if(o)o.innerHTML=hRateHTML(h);c.querySelector('[data-hb]').style.width=Math.min(100,pc)+'%'}
 function huSel(id){HUS=id;document.querySelectorAll('[data-hu]').forEach(c=>c.classList.toggle('sel',c.dataset.hu===id))}
 function huNudge(h){const c=document.querySelector(`[data-hu="${h.id}"]`);if(!c)return;c.classList.remove('nudge');void c.offsetWidth;c.classList.add('nudge');clearTimeout(c._nt);c._nt=setTimeout(()=>c.classList.remove('nudge'),1300)}
-function huAdd(h,d){if(d>0&&!h.run)return huNudge(h);const st=+h.step>1?+h.step:1;h.n=Math.max(0,(h.n||0)+d*st);h.last=Date.now();saveHU();huUpd(h)}
+function huAdd(h,d){if(d>0&&!h.run)return huNudge(h);const st=+h.step>1?+h.step:1;
+  /* Poké Radar : chaque rencontre allonge la chaîne ; la chance de cette rencontre dépend de la chaîne d'avant */
+  if(radOn(h)){radInit(h);for(let i=0;i<st;i++){if(d>0){if(radRate(h))h.lq+=-Math.log1p(-radP4(h.ch));h.ch++;h.chb=Math.max(h.chb,h.ch)}else if((h.n||0)-i>0){if(h.ch>0){if(h.chb===h.ch&&h.chb>(+h.chm||0))h.chb--;h.ch--}if(radRate(h))h.lq=Math.max(0,h.lq+Math.log1p(-radP4(h.ch)))}}h.lq=+h.lq.toFixed(6)}
+  h.n=Math.max(0,(h.n||0)+d*st);h.last=Date.now();saveHU();huUpd(h)}
 setInterval(()=>{if(view!=='hu')return;HU.forEach(h=>{if(h.run){const e=document.querySelector(`[data-hu="${h.id}"] [data-ht]`);if(e)e.textContent=hms(hTime(h))}})},1000);
 const spGames=sp=>{const sg=GEN.findIndex(g=>sp>=g[0]&&sp<=g[1])+1;return GAMES.filter(g=>g!=='Autre'&&GENOF(g)>=sg)};
 const GN=['','1re','2e','3e','4e','5e'];
@@ -1909,6 +1941,8 @@ const hfFields=(h)=>{const sp=h.sp,G=sp?spGames(sp):GAMES.filter(g=>g!=='Autre')
   <label class="w">Méthode de shasse<select name="hm">${hmOpts(h.hm||'Rencontres aléatoires',g,true)}</select></label>
   <label>Rencontres déjà faites<input type="number" name="n" min="0" inputmode="numeric" value="${esc(h.n||0)}"></label>
   <label>Rencontres par clic<input type="number" name="step" min="1" max="99" inputmode="numeric" value="${esc(h.step||1)}"></label>
+  <label class="w" id="hrw"${h.hm===RADAR?'':' hidden'}>Chaîne en cours (Poké Radar)<input type="number" name="ch" min="0" max="9999" inputmode="numeric" value="${esc(h.ch||0)}"><span class="hint" style="font-size:12px">Nombre de Pokémon déjà enchaînés. Ensuite, chaque rencontre l’augmente de 1 ; le bouton « Chaîne cassée » la remet à 0. Les taux se mettent à jour à chaque rencontre.</span></label>
+  <details class="w hodw"${hOd(h)?' open':''}><summary>Rom hack ou taux de shiny différent ?</summary><label>Taux de shiny de ce jeu : 1 sur<input type="number" name="od" min="2" max="1000000" inputmode="numeric" placeholder="8192" value="${hOd(h)||''}"></label><span class="hint" style="font-size:12px">Laisse vide pour le taux officiel. Rempli, ce taux remplace tout le reste (Charme Chroma, Masuda, Poké Radar).</span></details>
   <label class="w"${sel.some(x=>CHARM.includes(x))?'':' hidden'} id="hcw"><span><input type="checkbox" name="sc"${h.sc?' checked':''}> J’ai le Charme Chroma sur Noir 2 / Blanc 2 (multiplie les chances par 3)</span></label>`};
 function openFoundPick(h,rc){const d=$('#dlg2'),rg=rc?dtGL(rc,h):'';
   d.innerHTML=`<div class="dh"><h2>✨ Bravo ! Sur quel jeu ?</h2><button class="btn" style="margin-left:auto" data-act="closef">Annuler</button></div><div class="db"><p class="hint" style="margin-top:0">Choisis le jeu où ${esc(P[h.sp-1][1])} shiny est apparu : la fiche de capture s’ouvrira avec ce jeu.${rg?` La dernière rencontre a été détectée sur <b>${esc(dtName(rc))}</b> (${esc(rg)}).`:''}</p><div class="hfp">${hG(h).map(g=>`<button class="btn${g===rg?' pri':''}" data-act="hfg" data-hid="${h.id}" data-hg="${esc(g)}">${CART[g]?`<img src="c/${CART[g]}.webp" alt="">`:''}<span>${esc(g)}</span>${g===rg?'<small style="font-weight:600">Dernière rencontre détectée</small>':''}</button>`).join('')}</div></div>`;
@@ -1974,8 +2008,9 @@ document.addEventListener('keydown',ev=>{if(!isHp(ev.target))return;const box=$(
   else if(ev.key==='Enter'||ev.key==='Tab'){if(i>=0){if(ev.key==='Enter')ev.preventDefault();hpPick(ev.target,+O[i].dataset.sp)}}
   else if(ev.key==='Escape'){ev.preventDefault();box.hidden=true}},true);
 const spFind=v=>{v=String(v||'').trim();const n=+v.replace('#','');if(n>=1&&n<=649&&/^#?\d+$/.test(v))return n;const q=plain(v);const p=P.find(p=>plain(p[1])===q);return p?p[0]:0};
-function hfSync(f,what){const gs=[...f.querySelectorAll('[name=games]:checked')].map(x=>x.value),cur0={id:f.dataset.id,sp:spFind(f.sp.value),games:gs,fm:f.fm?f.fm.value:'',hm:f.hm.value,n:f.n.value,step:f.step.value,sc:f.sc.checked};
+function hfSync(f,what){const gs=[...f.querySelectorAll('[name=games]:checked')].map(x=>x.value),cur0={id:f.dataset.id,sp:spFind(f.sp.value),games:gs,fm:f.fm?f.fm.value:'',hm:f.hm.value,n:f.n.value,step:f.step.value,sc:f.sc.checked,ch:f.ch.value,od:f.od.value};
   if(what==='sp'&&String(cur0.sp)===f.dataset.sp)return;if(what==='sp')f.dataset.sp=cur0.sp;if(what==='sp'||what==='games'){$('#hff').innerHTML=hfFields(cur0)}
+  {const w=f.querySelector('#hrw');if(w)w.hidden=f.hm.value!==RADAR}
   $('#hps').innerHTML=cur0.sp?spr(cur0.sp,gs[0]||'',56,(f.fm&&f.fm.value)||undefined):''}
 function form(e={},o=cur){
   const sp=spOf(e,o),sg=GEN.findIndex(g=>o>=g[0]&&o<=g[1])+1,AG=GAMES.filter(g=>g==='Autre'||GENOF(g)>=sg),lg=AG.includes(lastGame)?lastGame:'';
@@ -2017,6 +2052,8 @@ document.addEventListener('click',ev=>{
     if(a0==='htime'){if(h.run){h.ms=hTime(h);h.run=0}else{h.run=h.last=Date.now()}saveHU();t.closest('.hu').classList.toggle('stop',!h.run);t.outerHTML=hPlayBtn(h);const e=document.querySelector(`[data-hu="${h.id}"] [data-ht]`);if(e)e.textContent=hms(hTime(h));return}
     if(a0==='hrst'){if(!t.dataset.ok){t.dataset.ok=1;t.classList.add('cf');t.title='Clique encore pour confirmer';t.innerHTML=IC.rst+'<span>Remettre à zéro ?</span>';setTimeout(()=>{if(t.isConnected){delete t.dataset.ok;t.classList.remove('cf');t.title='Remettre le chrono à zéro';t.innerHTML=IC.rst}},4000);return}
       h.ms=0;if(h.run)h.run=Date.now();saveHU();delete t.dataset.ok;t.classList.remove('cf');t.title='Remettre le chrono à zéro';t.innerHTML=IC.rst;t.blur();const e=document.querySelector(`[data-hu="${h.id}"] [data-ht]`);if(e)e.textContent=hms(hTime(h));return}
+    if(a0==='hbrk'){if(!t.dataset.ok){t.dataset.ok=1;t.classList.add('cf');t.textContent='Confirmer ?';setTimeout(()=>{if(t.isConnected){delete t.dataset.ok;t.classList.remove('cf');t.textContent='Chaîne cassée'}},4000);return}
+      radInit(h);const c0=h.ch;h.ch=0;h.chm=h.chb;saveHU();huUpd(h);return toast(c0?'Chaîne de '+fnum(c0)+' terminée. Record : '+fnum(h.chb)+'.':'La chaîne est déjà à 0.')}
     if(a0==='hdet')return dtOpen(h);if(a0==='dtoff')return dtStop(h.id,'Détection arrêtée.');if(a0==='dtpip')return dtPip();
     if(a0==='hedit')return openHunt(h);
     if(a0==='hdel'){if(t.dataset.ok){snap('Shasse supprimée','Avant la suppression de la shasse de '+P[h.sp-1][1]+' ('+fnum(h.n||0)+' rencontres)');DS.forEach(d=>{if(d.h===h.id)d.on=0});DS=DS.filter(d=>d.h!==h.id);dtGc();delete DP[h.id];dtSave();HU=HU.filter(x=>x!==h);saveHU();render();return toast('Shasse supprimée.',true)}t.dataset.ok=1;t.textContent='Confirmer ?';return}
@@ -2119,13 +2156,15 @@ document.addEventListener('submit',ev=>{
   if(ev.target.id==='hf'){ev.preventDefault();const f=ev.target,sp=spFind(f.sp.value);if(!sp){f.sp.setCustomValidity('Choisis un Pokémon dans la liste');f.sp.reportValidity();return}
     const id=f.dataset.id,h=id?HU.find(x=>x.id===id):{id:uid(),n:0,ms:0,run:0,t0:Date.now(),last:Date.now()};if(!h)return;
     const gs=[...f.querySelectorAll('[name=games]:checked')].map(x=>x.value);if(!gs.length){const b=f.querySelector('[name=games]');if(b){b.setCustomValidity('Choisis au moins un jeu');b.reportValidity();setTimeout(()=>b.setCustomValidity(''),2000)}return}
-    Object.assign(h,{sp,games:gs,game:gs[0],fm:f.fm?f.fm.value:'',hm:f.hm.value,n:Math.max(0,+f.n.value||0),step:Math.min(99,Math.max(1,+f.step.value||1)),sc:gs.some(g=>CHARM.includes(g))&&f.sc.checked});lastGame=h.game;
+    const n1=Math.max(0,+f.n.value||0),od=Math.round(+f.od.value),ch1=Math.min(9999,Math.max(0,Math.round(+f.ch.value)||0));
+    if(f.hm.value===RADAR){h.hm=RADAR;radInit(h);if(radRate(h)&&n1!==(h.n||0))h.lq=Math.max(0,+(h.lq+(n1-(h.n||0))*-Math.log1p(-radP4(ch1))).toFixed(6));if(ch1!==h.ch){h.ch=ch1;h.chb=Math.max(h.chb,ch1)}}
+    Object.assign(h,{sp,games:gs,game:gs[0],fm:f.fm?f.fm.value:'',hm:f.hm.value,n:n1,step:Math.min(99,Math.max(1,+f.step.value||1)),sc:gs.some(g=>CHARM.includes(g))&&f.sc.checked,od:od>=2&&od<=1e6?od:''});lastGame=h.game;
     if(!id)HU.unshift(h);HUS=h.id;saveHU();$('#dlg2').close();$('#dlg').close();view='hu';render();if(!id)window.scrollTo({top:0,behavior:'smooth'});return toast(id?'Shasse modifiée.':'Shasse lancée. Bonne chance !')}
   ev.preventDefault();if(!ev.target.id||ev.target.id!=='f')return;snap(editing?'Modification de la capture':'Ajout de la capture');const f=Object.fromEntries(new FormData(ev.target));lastGame=f.game;
   if(f.sv==='__new'){const s={id:uid(),name:(f.svnew||'').trim()||f.game+' – partie '+(SV.length+1),game:f.game,games:[f.game],manual:true,created:Date.now()};SV.push(s);saveSV();f.sv=s.id}delete f.svnew;
   let ent;
-  if(editing){const[eo,e0]=findE(editing);ent=e0;let no=+f.org||eo;delete f.org;Object.assign(ent,f);if(no!==eo){const sp1=+ent.evo&&desc(eo).includes(+ent.evo)?+ent.evo:eo;if(!(sp1===no||desc(no).includes(sp1)))no=eo;else{S[eo]=S[eo].filter(x=>x!==ent);if(!S[eo].length)delete S[eo];(S[no]||(S[no]=[])).push(ent);ent.evo=sp1===no?'':String(sp1)}}}else{ent={id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),...f};(S[cur]||(S[cur]=[])).push(ent)}
-  const wasEdit=!!editing;let hEnd=false;if(!wasEdit&&HUF){const n0=HU.length;HU=HU.filter(x=>x.id!==HUF);hEnd=HU.length<n0;HUF=null;saveHU()}
+  if(editing){const[eo,e0]=findE(editing);ent=e0;let no=+f.org||eo;delete f.org;if(ent.hq!=null&&(String(f.enc||'')!==String(ent.enc||'')||(f.hm||'')!==(ent.hm||'')))delete ent.hq;Object.assign(ent,f);if(no!==eo){const sp1=+ent.evo&&desc(eo).includes(+ent.evo)?+ent.evo:eo;if(!(sp1===no||desc(no).includes(sp1)))no=eo;else{S[eo]=S[eo].filter(x=>x!==ent);if(!S[eo].length)delete S[eo];(S[no]||(S[no]=[])).push(ent);ent.evo=sp1===no?'':String(sp1)}}}else{ent={id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),...f};(S[cur]||(S[cur]=[])).push(ent)}
+  const wasEdit=!!editing;let hEnd=false;if(!wasEdit&&HUF){const hf=HU.find(x=>x.id===HUF);if(hf&&ent&&ent.game&&hG(hf).includes(ent.game)&&String(hf.n||'')===String(ent.enc||''))ent.hq=hHq(hf);const n0=HU.length;HU=HU.filter(x=>x.id!==HUF);hEnd=HU.length<n0;HUF=null;saveHU()}
   save();render();$('#dlg2').close();openDex(where(ent));toast(wasEdit?'Capture modifiée.':hEnd?'Bravo ! Capture ajoutée, shasse terminée.':'Capture ajoutée.',true);
 });
 $('#dlg2').addEventListener('close',()=>{editing=null;HUF=null;$('#dlg').classList.remove('under')});
@@ -2144,6 +2183,7 @@ document.addEventListener('change',ev=>{
   if(ev.target.id==='rsck'){$('#rsgo').disabled=!ev.target.checked;return}
   if(ev.target.id==='bf'){const f=ev.target.files[0];if(f)f.text().then(x=>{$('#tb').value=x;$('#m').style.color='';$('#m').textContent='Fichier lu : clique sur « Restaurer (remplace tout) ».'});return}
   if(ev.target.id==='sf'){loadSave(ev.target.files[0]);return}
+  if(ev.target.id==='shr'){shrSet(ev.target.value);return}
   if(ev.target.id==='mva'){mvAll=ev.target.checked;fillMv($('#f'));return}
   if(ev.target.id==='pn'){prevNat=ev.target.value;$('#bsb').innerHTML=bsRows(cur);return}
   if(ev.target.dataset.evsel!==undefined){const e=findE(ev.target.closest('.ent').dataset.e)[1];snap('Stade modifié');e.evo=ev.target.value;save();render();openDex(where(e));return toast('Stade modifié.',true)}
