@@ -22,14 +22,20 @@ G2=[art(s) for s in [
  ['.....##.....','.....##.....','....####....','...######...','.##########.','############','############','.##########.','...######...','....####....','.....##.....','.....##.....'],
  ['.......##.......','.......##.......','.......##.......','......####......','......####......','.....######.....','...##########...','################','################','...##########...','.....######.....','......####......','......####......','.......##.......','.......##.......','.......##.......'],
 ]]
-def spiral():
-  P=[];cx,cy=0,0
-  for i,(R,w,h) in enumerate(G2):
-    ang=math.radians(-90+i*72);r=2+i*7.8
-    x=cx+r*math.cos(ang);y=cy+r*math.sin(ang);P.append((R,round(x-w/2),round(y-h/2),w,h))
+def spiral(b=3.0,th0=1.2,gap=3.0):
+  # Spirale d'Archimède r=b*θ (sens horaire, en partant du haut) ; chaque étoile est posée pour que l'écart
+  # entre les bords de deux étoiles voisines soit toujours le même (gap), comme dans l'animation de Cristal.
+  pt=lambda t:(b*t*math.cos(t-math.pi/2-th0),b*t*math.sin(t-math.pi/2-th0))
+  C=[pt(th0)];t=th0
+  for i in range(1,len(G2)):
+    need=(G2[i-1][1]+G2[i][1])/2+gap;x0,y0=C[-1]
+    while math.hypot(pt(t)[0]-x0,pt(t)[1]-y0)<need:t+=0.001
+    C.append(pt(t))
+  P=[(R,round(x-w/2),round(y-h/2),w,h) for (R,w,h),(x,y) in zip(G2,C)]
   mx=min(p[1] for p in P);my=min(p[2] for p in P)
   d=''.join(rows2path(R,x-mx,y-my) for R,x,y,w,h in P)
   W=max(x-mx+w for R,x,y,w,h in P);H=max(y-my+h for R,x,y,w,h in P)
+  spiral.guide=(C,mx,my,pt,th0,t)
   return '<path d="%s"/>'%d,W,H
 # ---- Gen 3 (Zigzaton) : grandes et petites étoiles RSE
 BIG={0:[(7,8)],1:[(6,9)],2:[(6,9)],3:[(6,9)],4:[(6,9)],5:[(0,15)],6:[(1,14)],7:[(3,12)],8:[(4,11)],9:[(4,11)],10:[(4,11)],11:[(3,6),(9,12)],12:[(3,5),(10,12)],13:[(3,3),(12,12)]}
