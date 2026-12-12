@@ -31,6 +31,7 @@ def spiral(b=3.0,th0=1.2,gap=3.0):
     need=(G2[i-1][1]+G2[i][1])/2+gap;x0,y0=C[-1]
     while math.hypot(pt(t)[0]-x0,pt(t)[1]-y0)<need:t+=0.001
     C.append(pt(t))
+  C=[(-x,y) for x,y in C]  # symétrie verticale (miroir gauche-droite), comme sur la photo du Léviator
   P=[(R,round(x-w/2),round(y-h/2),w,h) for (R,w,h),(x,y) in zip(G2,C)]
   mx=min(p[1] for p in P);my=min(p[2] for p in P)
   d=''.join(rows2path(R,x-mx,y-my) for R,x,y,w,h in P)
