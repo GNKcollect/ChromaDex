@@ -423,7 +423,7 @@ p,li,.hint,label,dd,small,.msg{text-wrap:pretty}h1,h2,h3,h4{text-wrap:balance}
 .hun b.sm,.hu .hun b.sm{font-size:40px}
 @media (max-width:420px){.hu .hun{gap:10px}.hun .btn.hum,.hun .btn.hup{min-width:64px;padding:0 14px}}
 /* Pages sans barre de recherche ni modes (En cours) : le contenu remonte, son titre aligné avec « Créer mon image » */
-@media (min-width:1000px){body.onhu .lay{grid-template-areas:"img main" "side main"}body.onhu .lay{column-gap:52px}body.onhu main{grid-row:1/3}body.onhu .huhd{min-height:46px;margin-top:0}}
+@media (min-width:1000px){body.onhu .lay{grid-template-areas:"img main" "side main"}body.onhu main{grid-row:1/3}body.onhu .huhd{min-height:46px;margin-top:0}}
 /* Verre aussi sur les cartes « En cours », les cadres des statistiques (faux flou aligné par glAlign) et les panneaux de gauche
    (collés en haut au défilement : teinte de verre seulement, sans motif flouté, pour ne rien recalculer pendant le défilement). Fond un peu plus opaque : beaucoup de petit texte. */
 :root{--gcard2:color-mix(in srgb,var(--gbase) 86%,transparent)}
@@ -505,6 +505,10 @@ html.ns .hug .hu:has(.spw.nsp){--hc:var(--hcn)}html.ns .hug .hu .spw.nsp{opacity
 .vc{font-size:12px}.vc em{font-size:13px}
 /* pastille « Shiny totaux » : texte centré malgré le bouton « ! » posé sur le coin */
 #c2.tot{padding:5px 20px 7px}
+/* espace entre l'en-tête (menu du haut) et le contenu, le même sur toutes les pages */
+:root{--top:30px}@media (max-width:999px){:root{--top:18px}}
+/* (padding et pas margin : la marge du bas de l'en-tête et celle-ci fusionneraient) */
+.lay{padding-top:var(--top)}body.onstats #sp{padding-top:calc(18px + var(--top))}
 /* boutons orange pleins : survol bien marqué (orange plus clair et lumineux, léger soulèvement, lueur) */
 .btn.pri{transition:background-color .15s,box-shadow .15s,transform .15s,filter .15s}
 @media (hover:hover){.btn.pri:not(:disabled):hover{background:var(--gbhi2),#ffa54d;border-color:#ffc07f;transform:translateY(-1px);box-shadow:0 0 0 1px rgba(255,192,127,.55),0 6px 18px -6px rgba(255,138,31,.85)}
