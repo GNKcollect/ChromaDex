@@ -262,7 +262,8 @@ header{max-width:1800px;padding:22px 28px 10px}
 .hbtn{display:flex;flex-wrap:wrap;gap:8px;width:auto;justify-content:flex-end}.hbtn #rb{grid-column:auto}.hbtn .btn{padding:9px 14px}
 .lay{display:grid;grid-template-columns:290px minmax(0,1fr);gap:0 28px;max-width:1800px;margin:0 auto;padding:6px 28px 0;align-items:start}
 .side{position:sticky;top:14px;display:flex;flex-direction:column;gap:14px;max-height:calc(100vh - 28px);overflow-y:auto;padding-bottom:20px}
-.sbk{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px}.sh2{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--mut);margin:0 0 10px}
+.sbk{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.hlp{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.hlp .btn{flex:1 1 auto;justify-content:center}.hlp .btn[hidden]{display:none}.sh2{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--mut);margin:0 0 10px}
 .vw{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}.vw .chip{padding:7px 2px;text-align:center;font-size:13.5px}
 .sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}.sf{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--mut)}.sf[hidden]{display:none}.sf select,.side #fp select{width:100%;padding:7px 8px;font-size:13.5px;color:var(--ink)}
 .side #fp{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:none;margin:12px 0 0;padding:12px 0 0;border-top:1px solid var(--line)}.side #fp[hidden]{display:none}.side #fp label{font-size:12px;color:var(--mut)}.side #fp label:last-child{grid-column:1/-1}
@@ -404,6 +405,7 @@ a.btn{color:var(--ink);text-decoration:none;display:inline-flex;align-items:cent
     <button class="chip" data-v="mq" aria-pressed="false" title="Les espèces dont tu n’as pas encore de shiny">À shasser</button>
     <button class="chip" data-v="hu" aria-pressed="false" title="Tes shasses en cours : compteur de rencontres, chrono et probabilités">En cours</button>
   </div></div>
+  <div class="sbk"><div class="sh2">Aide</div><div class="hlp"><button type="button" class="btn" data-act="welcome">Découvrir ShinyDex</button><button type="button" class="btn" id="insl2" data-act="insguide">Installer l’appli</button></div></div>
   <div class="sbk"><div class="sh2">Filtrer</div>
     <div class="sg"><label class="sf">Génération<select id="gens"></select></label><label class="sf" id="svw" hidden>Partie<select id="svs"></select></label><label class="sf">Type<select id="tys"></select></label><label class="sf" id="mqw" hidden title="Le nombre = espèces du Pokédex régional que tu as déjà en shiny dans ces jeux-là">Jeu<select id="mqs"></select></label></div>
     <div id="fr2">
@@ -1253,7 +1255,7 @@ function openInstall(){const d=$('#dlg2'),p=insPlat(),pc=!['ios','and'].includes
   <details class="insx"><summary>Autres appareils</summary>${Object.keys(INSP).filter(k=>k!==p).map(k=>`<p><b>${INSP[k][0]} :</b> ${INSP[k][1]}</p>`).join('')}</details></div>`;
   if(!d.open)d.showModal()}
 /* bandeau discret : une fois l'appli utilisée (une capture ou une shasse), jamais en même temps que le rappel de sauvegarde, ni sur Firefox ordinateur (installation impossible) */
-function insUI(){const b=$('#insb'),l=$('#insl');if(l)l.hidden=isApp();if(!b)return;const st=lss0(INSK),p=insPlat(),z=st[0]==='z'?+st.slice(1):0;
+function insUI(){const b=$('#insb'),l=$('#insl'),l2=$('#insl2');if(l)l.hidden=isApp();if(l2)l2.hidden=isApp();if(!b)return;const st=lss0(INSK),p=insPlat(),z=st[0]==='z'?+st.slice(1):0;
   const show=!isApp()&&st!=='done'&&st!=='no'&&Date.now()>=z&&p!=='ff'&&(nReal()>0||HU.length>0)&&$('#bkr').hidden;b.hidden=!show;if(!show)return;const pc=!['ios','and'].includes(p);
   const h=`<span>${pc?'💻':'📱'} <b>${pc?'Installe ShinyDex sur ton ordinateur':'Ajoute ShinyDex à ton écran d’accueil'}</b> : ${pc?'il s’ouvre dans sa propre fenêtre comme un vrai logiciel, à côté de ton émulateur':'il s’ouvre en plein écran comme une vraie appli'}, et marche même sans internet.</span><span class="rb"><button class="btn pri" data-act="install">${DEFI?'⤓ Installer':'Comment faire ?'}</button><button class="btn" data-act="inssnz">Plus tard</button><button class="btn" data-act="insno">Non merci</button></span>`;if(b.innerHTML!==h)b.innerHTML=h}
 const WEL=[
