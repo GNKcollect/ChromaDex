@@ -625,6 +625,14 @@ footer.cred{padding-top:32px;padding-bottom:32px;border-image:linear-gradient(va
 .hu .huh .hnm .cart.multi img{height:34px}
 .hu .huh .hnm .cart.multi img+img{margin-left:-14px}
 @media (max-width:520px){.hu .huh .hnm .cart.multi img{height:28px}.hu .huh .hnm .cart.multi img+img{margin-left:-12px}}
+
+/* Réglages de la webcam : aperçu à côté des curseurs (à droite, dessous sur téléphone) */
+.cam:has(.camp){display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,340px);gap:var(--s4);align-items:center}
+.camk{display:flex;flex-direction:column;gap:8px;min-width:0}
+.camp{position:relative;border-radius:10px;overflow:hidden;background:#000;aspect-ratio:16/9}
+.camp video{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.camp span{position:absolute;left:6px;top:6px;padding:2px 7px;border-radius:6px;background:rgba(0,0,0,.6);color:#f2f2f2;font-size:11.5px;font-weight:600}
+@media (max-width:640px){.cam:has(.camp){grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -2166,7 +2174,7 @@ function camUI(s){if(s.src!=='cam')return'';const cap=camCap(s);
   const g=camGet(s),row=(k,lab,fix,tip)=>{if(!camOk(cap,k))return'';const K=CAMK2[k],man=g[K[0]]==='manual',r=cap[K[1]],v=typeof g[K[1]]==='number'?g[K[1]]:(r.min+r.max)/2;
     return `<div class="camr"><span title="${tip}">${lab}</span><div class="camc"><button class="chip" data-act="camm" data-s="${s.id}" data-k="${k}" data-cm="continuous" aria-pressed="${!man}">Auto</button><button class="chip" data-act="camm" data-s="${s.id}" data-k="${k}" data-cm="manual" aria-pressed="${man}">${fix}</button></div><input type="range" data-camr="${k}" data-s="${s.id}" min="${r.min}" max="${r.max}" step="${r.step||(r.max-r.min)/100}" value="${v}"${man?'':' disabled'} aria-label="${lab}"></div>`};
   const R=row('f','Mise au point','Manuelle','En automatique, la webcam peut chercher la netteté et rendre l’image floue un instant : mets-la en manuel et règle le curseur jusqu’à ce que le texte du jeu soit net.')+row('e','Exposition','Fixe','En automatique, la webcam change sa luminosité quand l’écran flashe : fixe-la pour une image stable.');
-  return R?`<div class="cam"><b class="camt">Réglages de ${esc(s.name)}</b>${R}<p class="hint" style="margin:0;font-size:12px">Mets la mise au point en <b>Manuelle</b> et règle le curseur jusqu’à ce que le texte du jeu soit bien net. Gardé pour cette caméra.</p></div>`:`<p class="hint camn">${esc(s.name)} : pas de réglage de mise au point ni d’exposition pour cette caméra.</p>`}
+  return R?`<div class="cam"><div class="camk"><b class="camt">Réglages de ${esc(s.name)}</b>${R}<p class="hint" style="margin:0;font-size:12px">Mets la mise au point en <b>Manuelle</b> et règle le curseur en regardant l’aperçu, jusqu’à ce que le texte du jeu soit bien net. Gardé pour cette caméra.</p></div><div class="camp"><video data-camv="${s.id}" muted playsinline autoplay disablepictureinpicture aria-label="Aperçu de ${esc(s.name)}"></video><span>Aperçu</span></div></div>`:`<p class="hint camn">${esc(s.name)} : pas de réglage de mise au point ni d’exposition pour cette caméra.</p>`}
 async function camMode(s,k,m){const K=CAMK2[k],g=camGet(s),c={[K[2]]:m};if(m==='manual'&&typeof g[K[1]]==='number')c[K[3]]=g[K[1]];await camApply(s,c);camSave(s,c);dtDlg()}
 let CAMQ=0;function camVal(s,k,v){const K=CAMK2[k],c={[K[2]]:'manual',[K[3]]:v};camSave(s,c);if(CAMQ)return;CAMQ=1;requestAnimationFrame(async()=>{CAMQ=0;await camApply(s,CAM[s.did]||c)})}
 async function dtAdd(src){const d=dtCur();
@@ -2223,6 +2231,7 @@ function dtDlg(){if(!DET.ui)return;const dl=$('#dlg2'),h=HU.find(x=>x.id===DET.u
   dl.scrollTop=sc0[0];{const db=dl.querySelector('.db');if(db)db.scrollTop=sc0[1]}
   const fp=dl.querySelector('#dtfps');if(fp)fp.onchange=()=>dtFps(fp.value);
   if(keepV){const nv=dl.querySelector('#dtvid');if(nv)nv.replaceWith(keepV)}
+  dl.querySelectorAll('[data-camv]').forEach(v=>{const x=STR.find(q=>String(q.id)===v.dataset.camv);if(x&&x.st){v.srcObject=x.st;v.play().catch(()=>{})}});/* aperçu à côté des réglages de la webcam */
   dl.querySelectorAll('[data-dtdev]').forEach(s=>s.onchange=()=>dtDev(s.dataset.dtdev,s.value));
   const nmI=dl.querySelector('#dtnm');nmI.oninput=()=>{d.nm=clStr(nmI.value.trim()).slice(0,24);const t=dl.querySelector(`[data-dtnm="${d.id}"]`);if(t)t.textContent=dtName(d);};nmI.onchange=()=>{if(dtOn(h.id)){dtSaveP(h);if(view==='hu')render();dtPipBuild()}};
   const gm=dl.querySelector('#dtgm');if(gm)gm.onchange=()=>{d.g=gm.value;if(dtOn(h.id)){dtSaveP(h);if(view==='hu')render();dtPipBuild()}};
