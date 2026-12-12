@@ -346,7 +346,10 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
    Pokédex : contour orange gardé pour repérer les capturées, sans teinte orange du fond */
 .grid .card.on,.vit .card.on{background-image:var(--gtint),var(--gpatb);background-size:100% 100%,var(--gts,320px) var(--gts,320px);background-position:0 0,var(--gx,0) var(--gy,0)}
 .vit .card.on{border-color:var(--gbd)}.vit .card.on img{filter:none}.vit .card.on.pn{border-color:rgba(255,154,61,.75)}
-@media (hover:hover){.grid .card.on:hover,.vit .card.on:hover{border-color:#ffb066}}
+/* Survol : contour et halo léger de la couleur principale du shiny (--hc, lue sur son sprite par hcOf()) ; silhouettes non capturées : halo neutre (blanc en sombre, gris en clair) */
+.grid .card.on,.vit .card.on{--hc:255,176,102}
+@media (hover:hover){.grid .card.on:hover,.vit .card.on:hover{border-color:rgb(var(--hc));box-shadow:var(--gsh),0 0 0 1px rgba(var(--hc),.45),0 0 14px -3px rgba(var(--hc),.38)}
+  .grid .card.off:hover{border-color:color-mix(in srgb,var(--ink) 45%,transparent);box-shadow:var(--gsh),0 0 0 1px color-mix(in srgb,var(--ink) 14%,transparent),0 0 14px -3px color-mix(in srgb,var(--ink) 22%,transparent)}}
 </style>
 <style>.bgpk{gap:10px;flex-wrap:wrap}.bgc{display:flex;flex-direction:column;gap:6px;width:132px;padding:6px;border:1.5px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);font:inherit;cursor:pointer;text-align:center}.bgc:hover{border-color:rgba(255,154,61,.7)}.bgc[aria-pressed="true"]{border-color:var(--glow);box-shadow:0 0 0 2px rgba(255,138,31,.35)}.bgt{display:grid;place-items:center;height:74px;border-radius:8px;background-color:var(--bg);background-repeat:no-repeat;background-position:center;background-size:contain;font-size:12px;color:var(--mut)}.bgn{font-size:12px;line-height:1.25;font-weight:600}.bgj{font-size:11px;line-height:1.25;color:var(--mut);margin-top:-4px}
 .psp{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}.psp h3{margin:0 0 10px;font-size:16px}.psr{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;margin:8px 0}.psr>span{min-width:130px;font-weight:600;font-size:14px}.psr .row{gap:8px}.h1r{display:flex;align-items:center;gap:14px}/* Interrupteur nuit / jour : à droite de « Tout réinitialiser », à 60 px du bord comme la photo de profil à gauche */.thsw{position:relative;flex:none;display:inline-flex;align-items:center;justify-content:space-between;width:68px;height:34px;padding:0 7px;border:1px solid var(--line);border-radius:999px;background:var(--panel);cursor:pointer;align-self:center}.thsw svg{position:relative;z-index:1;width:18px;height:18px;color:var(--mut);transition:color .2s}.thsw .thm{fill:currentColor}.thsw .ths{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}.thsw .ths circle{fill:currentColor}.thsw .k{position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:var(--glow);transition:transform .2s}.thsw .thm{color:#1b1b1b}.thsw[aria-checked="true"] .k{transform:translateX(34px)}.thsw[aria-checked="true"] .thm{color:var(--mut)}.thsw[aria-checked="true"] .ths{color:#1b1b1b}.thsw:hover{border-color:var(--glow)}.thsw:focus-visible{outline:2px solid var(--glow);outline-offset:2px}@media (prefers-reduced-motion:reduce){.thsw .k,.thsw svg{transition:none}}@media (min-width:1000px) and (max-width:1399px){header .hbtn{justify-content:flex-start}}@media (min-width:1400px){header .tbx{position:absolute;right:60px;margin-top:3px}header{padding-right:max(240px,calc((100vw - 1800px)/2 + 28px))}}h1 a#home{color:inherit;text-decoration:none;cursor:pointer}h1 a#home:hover{opacity:.85}h1 a#home:focus-visible{outline:2px solid currentColor;outline-offset:4px;border-radius:4px}</style>
@@ -2184,6 +2187,21 @@ if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
    Chaque fenêtre ouverte et chaque changement de page (Pokédex, Vitrine, À shasser, En cours, statistiques) ajoute une étape
    à l'historique du navigateur : « retour » ferme la fenêtre du dessus, ou revient à la page d'avant, au lieu de quitter le site.
    Fenêtre fermée autrement (bouton, Échap) : on retire son étape tout de suite (NAV.wait), pour qu'un retour ne soit jamais « perdu ». */
+/* Couleur principale d'un shiny (survol des cartes) : sprite réduit en 32×32, on ignore le transparent, les contours sombres, les reflets
+   et le gris ; la teinte la plus présente (12 tranches de 30°, une voix par pixel, voisines comptées à moitié) donne la moyenne de ses pixels, éclaircie.
+   Calculée une fois par image (HCC), seulement au premier survol. Pokémon sans couleur nette : gris clair. */
+const HCC=new Map();
+function hcOf(img){const k=img.currentSrc||img.src;if(HCC.has(k))return HCC.get(k);if(!img.complete||!img.naturalWidth)return '';
+  let v='225,225,225';try{const n=32,c=document.createElement('canvas');c.width=c.height=n;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(img,0,0,n,n);
+    const d=x.getImageData(0,0,n,n).data,B=Array.from({length:12},()=>[0,0,0,0]);
+    for(let i=0;i<d.length;i+=4){if(d[i+3]<128)continue;const r=d[i]/255,g=d[i+1]/255,b=d[i+2]/255,mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2,dl=mx-mn;
+      if(l<.16||l>.92||dl<.12)continue;const s=dl/(1-Math.abs(2*l-1));if(s<.2)continue;
+      const h=((mx===r?((g-b)/dl)%6:mx===g?(b-r)/dl+2:(r-g)/dl+4)*60+360)%360,q=B[Math.floor(h/30)%12];q[0]++;q[1]+=d[i];q[2]+=d[i+1];q[3]+=d[i+2]}
+    let best=null;B.forEach((q,i)=>{const t=q[0]+.5*(B[(i+11)%12][0]+B[(i+1)%12][0]);if(q[0]>4&&(!best||t>best.t))best={t,q}});
+    if(best){const m=[1,2,3].map(z=>best.q[z]/best.q[0]),mx=Math.max(...m),f=mx<215?215/mx:1;v=m.map(z=>Math.min(255,Math.round(z*f))).join(',')}}catch(e){}
+  HCC.set(k,v);return v}
+document.addEventListener('mouseover',e=>{const c=e.target.closest&&e.target.closest('.grid .card.on,.vit .card.on');if(!c||c.dataset.hc)return;
+  const im=c.querySelector('.sw img'),v=im&&hcOf(im);if(v){c.style.setProperty('--hc',v);c.dataset.hc='1'}});
 const NAV={pop:0,wait:0,ready:0};try{history.scrollRestoration='manual'}catch(e){}
 const navCur=()=>({sd:1,v:view,st:document.body.classList.contains('onstats')?1:0,d:['dlg','dlg2'].filter(i=>{const x=document.getElementById(i);return x&&x.open}).join(',')});
 function navSync(){if(!NAV.ready||NAV.pop||NAV.wait)return;const c=history.state&&history.state.sd?history.state:null,k=navCur();if(!c){history.replaceState(k,'');return}
