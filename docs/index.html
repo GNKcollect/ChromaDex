@@ -481,14 +481,12 @@ html.ns .nsp img,html.ns .nsp .fa{filter:var(--sil)!important}html.ns .nsp{--nsp
 :root[data-theme="light"] .hu .act .btn.pri[data-act="hfound"]{color:#8a3d00}
 /* icône œil barré du mode no spoil */
 .nsi{width:17px;height:17px;vertical-align:-3px;margin-right:7px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-/* ===== Halo de couleur derrière les sprites : couleur principale du shiny (--hc, comme le survol), neutre pour les non capturés ===== */
-.grid .card .sw,.vit .card .sw{position:relative}
-.grid .card .sw::before,.vit .card .sw::before{content:"";position:absolute;inset:6%;z-index:-1;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(var(--hc),var(--hlo2)) 0,rgba(var(--hc),calc(var(--hlo2)*.6)) 38%,rgba(var(--hc),0) 70%)}
+/* ===== Halo de couleur autour des sprites : il suit la forme du Pokémon (drop-shadow sur l'image), couleur principale du shiny (--hc, comme le survol) ===== */
 .grid .card.off{--hc:var(--hcn)}
 :root{--hcn:120,120,120}:root[data-theme="dark"]{--hcn:235,235,235}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--hcn:235,235,235}}
-.grid .card.off .sw::before{opacity:.45}
-.grid .card.on img,.vit .card.on img{filter:drop-shadow(0 0 3px rgba(var(--hc),.22))}
-.hug .hu .spw,.ch .spw{background:radial-gradient(circle,rgba(var(--hc,255,176,102),var(--hlo)) 0,rgba(var(--hc,255,176,102),0) 68%)}
+:root{--hsa:.55;--hsb:.3}:root[data-theme="dark"]{--hsa:.45;--hsb:.24}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--hsa:.45;--hsb:.24}}
+.grid .card.on .sw>img,.grid .card.on .sw>.fa,.vit .card.on .sw>img,.vit .card.on .sw>.fa,.hug .hu .spw img,.hug .hu .spw .fa,.ch .spw img,.ch .spw .fa{filter:drop-shadow(0 0 2px rgba(var(--hc,255,176,102),var(--hsa))) drop-shadow(0 0 7px rgba(var(--hc,255,176,102),var(--hsb)))}
+.hug .hu .spw,.ch .spw{background:none}
 html.ns .hug .hu:has(.spw.nsp){--hc:var(--hcn)}html.ns .hug .hu .spw.nsp{opacity:1}
 /* carte « En cours » choisie : contour de la couleur du shiny (plus d'orange fixe) */
 .hug .hu.sel{border-color:rgb(var(--hc));box-shadow:var(--gsh),0 0 0 1px rgba(var(--hc),.6),0 0 14px -4px rgba(var(--hc),.45)}
@@ -814,7 +812,7 @@ function csClose(sel,f){const c=sel&&sel._cs;if(!c||c.l.hidden)return;c.l.hidden
 function csOpen(sel){document.querySelectorAll('.cs.op>select').forEach(x=>x!==sel&&csClose(x));const c=sel._cs,cur=CSD.i.get.call(sel);let h='';
   [...sel.children].forEach(n=>{const one=(o,i)=>`<button type="button" class="cso" role="option" data-i="${i}" aria-selected="${i===cur}"${o.disabled?' disabled':''}>${esc(o.textContent)}</button>`;
     if(n.tagName==='OPTGROUP')h+=`<div class="csg">${esc(n.label)}</div>`+[...n.children].map(o=>one(o,o.index)).join('');else if(n.tagName==='OPTION'&&!n.hidden)h+=one(n,n.index)});
-  c.l.innerHTML=h;c.l.hidden=false;c.w.classList.add('op');c.b.setAttribute('aria-expanded','true');const s=c.l.querySelector('[aria-selected="true"]')||c.l.querySelector('.cso');if(s)s.focus({preventScroll:true})}
+  c.l.innerHTML=h;c.l.hidden=false;c.w.classList.add('op');c.b.setAttribute('aria-expanded','true');const s=c.l.querySelector('[aria-selected="true"]')||c.l.querySelector('.cso');if(s){s.focus({preventScroll:true});const l=c.l;l.scrollTop=s===l.querySelector('.cso')?0:Math.max(0,s.offsetTop-l.offsetTop-l.clientHeight/2+s.offsetHeight/2)}}
 function csWrap(sel){if(sel._cs||sel.multiple)return;const w=document.createElement('div');w.className='cs';const b=document.createElement('button');b.type='button';b.className='csb';b.setAttribute('aria-haspopup','listbox');b.setAttribute('aria-expanded','false');b.innerHTML='<span></span><i aria-hidden="true"></i>';
   const l=document.createElement('div');l.className='csl';l.setAttribute('role','listbox');l.hidden=true;sel.before(w);w.append(sel,b,l);sel.tabIndex=-1;sel.setAttribute('aria-hidden','true');sel._cs={w,b,l};
   for(const[k,d]of[['value',CSD.v],['selectedIndex',CSD.i]])Object.defineProperty(sel,k,{configurable:true,get(){return d.get.call(this)},set(v){d.set.call(this,v);csLab(this)}});
