@@ -1912,7 +1912,7 @@ function hRateHTML(h){const o=hOdds(h),pc=hPct(h);
    ~10 fois par seconde : zone réduite en 32×24 gris, corrélation avec la référence (insensible à la luminosité
    de la webcam). Ressemblance au-dessus du seuil = +1 à la shasse de la console, puis plus rien tant que l'image
    n'est pas redevenue différente (fin du combat, nouveau soft reset). */
-const DTK='shinydex-det-v1',DW=32,DH=24,DTMAX=8;
+const DTK='shinydex-det-v1',DW=32,DH=24,DTMAX=8,DTMS=50;// analyse toutes les 50 ms (20 fois par seconde)
 function dtCl1(p){if(!p||typeof p!=='object')return null;const z=Array.isArray(p.z)&&p.z.length===4&&p.z.every(v=>typeof v==='number'&&v>=0&&v<=1)?p.z:null;if(!z||typeof p.r!=='string'||!/^[A-Za-z0-9+/]{1,1100}={0,2}$/.test(p.r))return null;
   return{z,r:p.r,t:Math.min(97,Math.max(60,Math.round(+p.t)||80)),src:p.src==='scr'?'scr':'cam',dev:clStr(String(p.dev||'')).slice(0,100),nm:clStr(String(p.nm||'')).slice(0,24),g:clStr(String(p.g||'')).slice(0,30),z2:Array.isArray(p.z2)&&p.z2.length===4&&p.z2.every(v=>typeof v==='number'&&v>=0&&v<=1)?p.z2:null,did:typeof p.did==='string'&&/^[A-Za-z0-9+/=_-]{1,200}$/.test(p.did)?p.did:'',r2:typeof p.r2==='string'&&/^[A-Za-z0-9+/]{1,1100}={0,2}$/.test(p.r2)?p.r2:'',k:p.k===0?0:1}}
 function dtClean(o){const r={};if(!o||typeof o!=='object')return r;Object.keys(o).slice(0,300).forEach(k=>{if(k.length>120||/^(__proto__|constructor|prototype)$/.test(k))return;const p=o[k];
@@ -1991,29 +1991,31 @@ async function dtTick1(){
   [...new Set(DS.filter(d=>d.on&&!HU.some(x=>x.id===d.h)).map(d=>d.h))].forEach(hid=>dtStop(hid,'Shasse terminée : détection arrêtée.'));
   const L=DS.slice(),Z=L.map(d=>d.z+'|'+d.z2+'|'+d.s),[G,G2]=await Promise.all([Promise.all(L.map(d=>dtGrab(d).catch(()=>null))),Promise.all(L.map(d=>d.ref2&&d.z2?dtGrab(d,d.z2).catch(()=>null):null))]);
   const TR=[],TR2=[];for(let i=0;i<L.length;i++){const d=L[i];if(!d.k||!d.ref||!G[i]||DET.drag||!DS.includes(d)||Z[i]!==d.z+'|'+d.z2+'|'+d.s)continue;
-    try{if(dtNcc(G[i],d.ref)*100<d.t&&(d.tc=(d.tc||0)+1)%2===0){TR[i]=await dtTrack(d,1);if(d.ref2&&!(TR[i]&&TR[i].v*100>=d.t)){const g2=d.z2?G2[i]:G[i];if(g2&&dtNcc(g2,d.ref2)*100<d.t)TR2[i]=await dtTrack(d,2)}}}catch(e){}}
+    try{if(dtNcc(G[i],d.ref)*100<d.t&&(d.tc=(d.tc||0)+1)%3===0){TR[i]=await dtTrack(d,1);if(d.ref2&&!(TR[i]&&TR[i].v*100>=d.t)){const g2=d.z2?G2[i]:G[i];if(g2&&dtNcc(g2,d.ref2)*100<d.t)TR2[i]=await dtTrack(d,2)}}}catch(e){}}
   const now=Date.now();
   L.forEach((d,i)=>{if(!DS.includes(d)||Z[i]!==d.z+'|'+d.z2+'|'+d.s)return;// zone ou source changée pendant l'analyse : image ignorée
     const g=G[i];if(!g){d.sc=0;return}
-    if(d.prev){d.stw.push(dtNcc(g,d.prev));if(d.stw.length>20)d.stw.shift()}d.prev=g;if(!d.ref){d.sc=0;return}
+    if(d.prev){d.stw.push(dtNcc(g,d.prev));if(d.stw.length>40)d.stw.shift()}d.prev=g;if(!d.ref){d.sc=0;return}
     let sc=Math.round(Math.max(0,dtNcc(g,d.ref))*100),s2x=-1;const t=d.t,h=HU.find(x=>x.id===d.h);
     // l'élément a bougé : la zone le suit
     const tr=TR[i],tr2=TR2[i];if(tr&&tr.v*100>=t){const a=d.z;dtMove(d,a,tr.z);sc=Math.round(tr.v*100);if(d.on&&h)dtSaveP(h)}else if(tr2&&tr2.v*100>=t){const a=d.z2||d.z;dtMove(d,a,tr2.z);s2x=Math.round(tr2.v*100);if(d.on&&h)dtSaveP(h)}
     d.sc=sc;
-    if(sc>=t){d.hit++;d.low=0;if(d.arm&&d.hit>=2&&now-d.last>1500){d.arm=0;d.last=now;if(DET.ui===d.h)d.test++;else if(d.on&&h&&h.run){huAdd(h,1);dtFlash(h.id)}}}
-    else{d.hit=0;if(sc<t-20){if(++d.low>=3&&!d.ref2)d.arm=1}else d.low=0}
+    if(sc>=t){d.hit++;d.low=0;if(d.arm&&d.hit>=3&&now-d.last>(d.ref2?900:1500)){d.arm=0;d.m2=0;d.last=now;if(DET.ui===d.h)d.test++;else if(d.on&&h&&h.run){huAdd(h,1);dtFlash(h.id)}}}
+    else{d.hit=0;if(sc<t-20){if(++d.low>=6&&!d.ref2)d.arm=1}else d.low=0}
     // Écran de fin (facultatif) : on ne recompte qu'après l'avoir vu (évite le +1 au retour d'un menu du combat)
-    const g2=d.z2?G2[i]:g;if(d.ref2&&(g2||s2x>=0)){const s2=d.sc2=s2x>=0?s2x:Math.round(Math.max(0,dtNcc(g2,d.ref2))*100);if(s2>=t&&sc<t){if(++d.h2>=2&&!d.arm){d.arm=1;d.end=now}}else d.h2=0}else d.sc2=0});
+    const g2=d.z2?G2[i]:g;if(d.ref2&&(g2||s2x>=0)){const s2=d.sc2=s2x>=0?s2x:Math.round(Math.max(0,dtNcc(g2,d.ref2))*100);if(!d.arm&&sc<t)d.m2=Math.max(d.m2||0,s2);
+      // écran de fin plus tolérant (souvent bref, texte qui s'écrit lettre par lettre, image sombre) : 1 image au-dessus du seuil, ou 2 de suite à 10 points sous le seuil
+      if(s2>=t-10&&sc<t){d.h2++;if(!d.arm&&(s2>=t||d.h2>=2)){d.arm=1;d.end=now}}else d.h2=0}else d.sc2=0});
   dtShow()}
 function dtTicker(){const on=STR.length>0;if(on===!!DET.tk)return;DET.tk=on?1:0;
   if(DET.wk){DET.wk.postMessage(0);DET.wk.terminate();DET.wk=null}clearInterval(DET.iv);if(!on)return;
-  try{DET.wk=new Worker('det-tick.js');DET.wk.onmessage=dtTick;DET.wk.onerror=()=>{DET.wk=null;clearInterval(DET.iv);DET.iv=setInterval(dtTick,100)};DET.wk.postMessage(100)}catch(e){DET.iv=setInterval(dtTick,100)}}
+  try{DET.wk=new Worker('det-tick.js');DET.wk.onmessage=dtTick;DET.wk.onerror=()=>{DET.wk=null;clearInterval(DET.iv);DET.iv=setInterval(dtTick,DTMS)};DET.wk.postMessage(DTMS)}catch(e){DET.iv=setInterval(dtTick,DTMS)}}
 const now0=()=>Date.now();
 function dtStatus(d){const h=HU.find(x=>x.id===d.h),ui=DET.ui===d.h;if(!dtS(d.s))return'Pas de vidéo : choisis sa source.';if(!d.z)return'Entoure une zone sur l’image.';if(!d.ref)return'Prends une référence.';if(!ui&&h&&!h.run)return'En pause : lance le chrono ▶.';
-  if(Date.now()-d.last<1600)return ui?'Détecté ! (test, rien n’est compté)':'Rencontre détectée : +1 !';if(!d.arm)return d.ref2?'Rencontre en cours… J’attends l’écran de fin.':'Rencontre en cours… J’attends que l’écran change.';if(d.ref2&&now0()-(d.end||0)<1600)return'Écran de fin vu : prêt pour la prochaine rencontre.';return ui?'Je regarde… Fais apparaître l’écran de rencontre pour tester.':'Je surveille…'}
+  if(Date.now()-d.last<1600)return ui?'Détecté ! (test, rien n’est compté)':'Rencontre détectée : +1 !';if(!d.arm)return d.ref2?'Rencontre en cours… J’attends l’écran de fin'+(d.m2?` (vu au mieux à ${d.m2} %, il faut ${d.t-10} %)`:'')+'.':'Rencontre en cours… J’attends que l’écran change.';if(d.ref2&&now0()-(d.end||0)<1600)return'Écran de fin vu : prêt pour la prochaine rencontre.';return ui?'Je regarde… Fais apparaître l’écran de rencontre pour tester.':'Je surveille…'}
 function dtMeter(root){if(!root)return;root.querySelectorAll('[data-dtd]').forEach(el=>{const d=DS.find(x=>x.id===el.dataset.dtd);if(!d)return;const ok=d.ref&&d.sc>=d.t;
     el.querySelectorAll('[data-dtm]').forEach(m=>{m.classList.toggle('ok',!!ok);m.querySelector('i').style.width=d.sc+'%';m.querySelector('em').style.left=d.t+'%'});
-    el.querySelectorAll('[data-dtp]').forEach(e=>e.textContent=d.ref&&dtS(d.s)?d.sc+' %':'–');el.querySelectorAll('[data-dtm2]').forEach(m=>{m.classList.toggle('ok',!!(d.ref2&&d.sc2>=d.t));m.querySelector('i').style.width=(d.ref2?d.sc2:0)+'%';m.querySelector('em').style.left=d.t+'%'});el.querySelectorAll('[data-dtp2]').forEach(e=>e.textContent=d.ref2&&dtS(d.s)?d.sc2+' %':'–');const s=dtStatus(d);el.querySelectorAll('[data-dts]').forEach(e=>{if(e.textContent!==s)e.textContent=s});el.querySelectorAll('[data-dtx]').forEach(e=>e.textContent=d.test)});
+    el.querySelectorAll('[data-dtp]').forEach(e=>e.textContent=d.ref&&dtS(d.s)?d.sc+' %':'–');el.querySelectorAll('[data-dtm2]').forEach(m=>{m.classList.toggle('ok',!!(d.ref2&&d.sc2>=d.t-10));m.querySelector('i').style.width=(d.ref2?d.sc2:0)+'%';m.querySelector('em').style.left=(d.t-10)+'%'});el.querySelectorAll('[data-dtp2]').forEach(e=>e.textContent=d.ref2&&dtS(d.s)?d.sc2+' %':'–');const s=dtStatus(d);el.querySelectorAll('[data-dts]').forEach(e=>{if(e.textContent!==s)e.textContent=s});el.querySelectorAll('[data-dtx]').forEach(e=>e.textContent=d.test)});
   root.querySelectorAll('[data-dtn]').forEach(e=>{const h=HU.find(x=>x.id===e.dataset.dtn);e.textContent=fnum(h?h.n||0:0)});root.querySelectorAll('[data-dtch]').forEach(e=>{const h=HU.find(x=>x.id===e.dataset.dtch);e.textContent=fnum(h?h.ch||0:0)})}
 function dtShow(){dtMeter(document.body);if(DET.ui&&DET.ovl)DET.ovl();if(DET.ui){const dl=$('#dlg2');const q=dl.querySelector('#dtq'),d=dtCur();if(q&&d){const w=dtQual(d);if(q.textContent!==w)q.textContent=w;q.hidden=!w}}if(DET.pip)dtMeter(DET.pip.document.body)}
 function dtQual(d){const s=dtS(d.s),v=s&&s.v;if(!v||!v.videoWidth)return'';const m=[];if(v.videoHeight<360)m.push(`Image en basse définition (${v.videoWidth}×${v.videoHeight}) : choisis une zone assez grande.`);
@@ -2110,7 +2112,7 @@ function dtCanvas(d){const dl=$('#dlg2'),c=dl.querySelector('#dtc'),vid=dl.query
   const draw=()=>{DET.raf=0;if(!DET.ui||!c.isConnected)return;const s=dtS(d.s),r=c.getBoundingClientRect(),dpr=Math.min(2,devicePixelRatio||1),W=Math.max(1,Math.round(r.width*dpr)),H=Math.max(1,Math.round(r.height*dpr));
     // deux zones de couleurs différentes : référence (jaune, verte quand elle est reconnue) et écran de fin (bleue, bleu clair quand il est reconnu)
     const m2=dtM2(d),dz=DET.drag?[Math.min(DET.drag[0],DET.drag[2]),Math.min(DET.drag[1],DET.drag[3]),Math.abs(DET.drag[2]-DET.drag[0]),Math.abs(DET.drag[3]-DET.drag[1])]:null,
-      z=dz&&!m2?dz:d.z,z2=dz&&m2?dz:d.z2,ok=!!(d.ref&&d.sc>=d.t),ok2=!!(d.ref2&&d.sc2>=d.t),
+      z=dz&&!m2?dz:d.z,z2=dz&&m2?dz:d.z2,ok=!!(d.ref&&d.sc>=d.t),ok2=!!(d.ref2&&d.sc2>=d.t-10),
       oth=s?DS.filter(o=>o!==d&&o.s===d.s&&o.z):[],k=[W,H,!!s,z&&z.join(),z2&&z2.join(),m2,ok,ok2,oth.map(o=>o.z.join()+(o.h===d.h?dtName(o):'')).join(';')].join('|');
     if(k===sig)return;sig=k;if(c.width!==W||c.height!==H){c.width=W;c.height=H}x.clearRect(0,0,W,H);if(!s)return;
     const lw=Math.max(2,W/320),fs=Math.max(12,Math.round(W/55));x.font=`bold ${fs}px sans-serif`;
