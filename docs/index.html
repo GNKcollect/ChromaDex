@@ -615,6 +615,16 @@ footer.cred{padding-top:32px;padding-bottom:32px;border-image:linear-gradient(va
 .cso:disabled{opacity:.45;cursor:default}
 .csg{padding:8px 10px 3px;font-size:11px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
 .kt small{white-space:normal;overflow:visible;line-height:1.35}
+
+/* Carte « En cours » : en-tête qui s'adapte au nombre de cartouches. 1 jeu : cartouche à droite ; plusieurs jeux : petites cartouches sous le nom et la méthode (sinon elles ne tiennent pas à côté du sprite) */
+.hu .huh{flex-wrap:wrap;row-gap:var(--s3)}
+.hu .huh .hnm{min-width:min-content}.hu .huh .hnm b{white-space:nowrap}
+.hu .huh>.cart{padding:10px 12px}.hu .huh>.cart img{height:48px}
+@media (max-width:520px){.hu .huh>.cart{padding:6px 8px}.hu .huh>.cart img{height:34px}}
+.hu .huh .hnm .cart.multi{display:inline-flex;margin:var(--s2) 0 0;padding:6px 9px;border-radius:10px}
+.hu .huh .hnm .cart.multi img{height:34px}
+.hu .huh .hnm .cart.multi img+img{margin-left:-14px}
+@media (max-width:520px){.hu .huh .hnm .cart.multi img{height:28px}.hu .huh .hnm .cart.multi img+img{margin-left:-12px}}
 </style>
 </head>
 <body>
@@ -1979,7 +1989,7 @@ const RADAR='Poké Radar',radOn=h=>h.hm===RADAR,radRate=h=>radOn(h)&&!hOd(h);
 const radP=c=>Math.ceil(65535/(8200-200*Math.min(40,Math.max(0,+c||0))))/65536,radP4=c=>1-Math.pow(1-radP(c),4);
 const radInit=h=>{if(!(+h.lq>=0)||h.lq===''||h.lq==null)h.lq=+(((h.n||0)*-Math.log1p(-radP4(0))).toFixed(6));h.ch=Math.max(0,+h.ch||0);h.chb=Math.max(h.ch,+h.chb||0)};
 const hOdds=h=>{if(hOd(h))return 1/hOd(h);if(radRate(h))return radP4(h.ch||0);const G=hG(h);if(!G.length)return 1/8192;return G.reduce((a,g)=>a+(h.hm==='Œuf (méthode Masuda)'?(G5.includes(g)?6:5):1)+(h.sc&&CHARM.includes(g)?2:0),0)/G.length/8192};
-const cartsImg=G=>{G=G.filter(g=>CART[g]);return G.length?`<span class="cart${G.length>1?' multi':''}" title="${esc(G.map(g=>'Pokémon '+g).join(', '))}">${G.map(g=>`<img src="c/${CART[g]}.webp" alt="Cartouche ${esc(g)}" loading="lazy" decoding="async">`).join('')}</span>`:''};
+const cartsImg=G=>{G=G.filter(g=>CART[g]);return G.length?`<span class="cart${G.length>1?' multi':''}" data-n="${G.length}" title="${esc(G.map(g=>'Pokémon '+g).join(', '))}">${G.map(g=>`<img src="c/${CART[g]}.webp" alt="Cartouche ${esc(g)}" loading="lazy" decoding="async">`).join('')}</span>`:''};
 const hTime=h=>(h.ms||0)+(h.run?Date.now()-h.run:0);
 const hms=ms=>{const t=Math.floor(ms/1e3),h=Math.floor(t/3600),m=Math.floor(t/60)%60,x=t%60;return h+' h '+String(m).padStart(2,'0')+' min '+String(x).padStart(2,'0')+' s'};
 const hPct=h=>{if(radRate(h)){radInit(h);return(1-Math.exp(-h.lq))*100}const v=1-Math.pow(1-hOdds(h),h.n||0);return v*100};
@@ -2329,7 +2339,7 @@ $('#dlg2').addEventListener('keydown',e=>{if(!GV.h||!$('#dlg2').querySelector('.
 $('#dlg2').addEventListener('close',()=>{if(!GV.h)return;GV.h='';if(GV.ro){GV.ro.disconnect();GV.ro=null}if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});$('#dlg2').querySelectorAll('.gvv video').forEach(v=>v.srcObject=null);if(view==='hu')document.querySelectorAll('.hgv .gvv').forEach(gvApply)});
 function huCard(h){
   const p=P[h.sp-1],o=hOdds(h),pc=hPct(h),st=+h.step>1?+h.step:1;
-  return `<div class="hu${HUS===h.id?' sel':''}${h.run?'':' stop'}" data-hu="${h.id}"><div class="huh"><div class="spw${nsp(h.sp)}">${hsp(h.sp,h.game,h.fm||undefined)}</div><div class="hnm"><b>${esc(p[1])}${FM[h.sp]&&h.fm?` <small style="font-weight:600;color:var(--mut)">${esc(fmLab(h.sp,h.fm))}</small>`:''}</b><span>${esc(h.hm||'Méthode non précisée')}</span></div>${cartsImg(hG(h))}</div>
+  return `<div class="hu${HUS===h.id?' sel':''}${h.run?'':' stop'}" data-hu="${h.id}"><div class="huh"><div class="spw${nsp(h.sp)}">${hsp(h.sp,h.game,h.fm||undefined)}</div><div class="hnm"><b>${esc(p[1])}${FM[h.sp]&&h.fm?` <small style="font-weight:600;color:var(--mut)">${esc(fmLab(h.sp,h.fm))}</small>`:''}</b><span>${esc(h.hm||'Méthode non précisée')}</span>${hG(h).length>1?cartsImg(hG(h)):''}</div>${hG(h).length>1?'':cartsImg(hG(h))}</div>
   <div class="hun"><button class="btn hum" data-act="hdec" title="Retirer ${st} (touche −)" aria-label="Retirer ${st}">−</button><b data-hn>${fnum(h.n||0)}</b><button class="btn pri hup" data-act="hinc" title="Ajouter ${st} (touche Espace ou +) : le chrono démarre tout seul s’il est arrêté">+${st}</button></div>
   <div class="hmd"><div class="huo${radRate(h)?' hrd':''}" data-ho>${hRateHTML(h)}</div>
   <div class="hbar"><i data-hb style="width:${Math.min(100,pc)}%"></i></div>
