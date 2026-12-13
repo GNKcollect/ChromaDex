@@ -3,3 +3,6 @@ tools/tables.json
 __pycache__/
 *.pyc
 .DS_Store
+
+# captures de test (jamais dans le dépôt)
+/*.png
