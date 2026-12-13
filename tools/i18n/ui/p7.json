@@ -93,5 +93,8 @@
 "Compteur modifié : {} → {}.": "Counter changed: {} → {}.",
 "Compteur modifié": "Counter changed",
 "Avant la modification du compteur de {} ({} rencontres)": "Before changing the {} counter ({} encounters)",
-"Clique sur le nombre pour le taper au clavier.": "Click the number to type it in."
+"Clique sur le nombre pour le taper au clavier.": "Click the number to type it in.",
+"↻ Rouvrir mes caméras ({})": "↻ Reopen my cameras ({})",
+"caméra": "camera",
+"Tes webcams de la dernière fois se rouvrent toutes seules (ou d’un clic sur « Rouvrir mes caméras »).": "Your webcams from last time reopen by themselves (or with one click on “Reopen my cameras”)."
 }
