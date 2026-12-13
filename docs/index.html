@@ -7,7 +7,8 @@
 <title>ShinyDex</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#1b1b1b">
-<link rel="icon" type="image/png" href="favicon.png">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -36,8 +37,8 @@ try{bgApply();matchMedia('(prefers-color-scheme: dark)').addEventListener('chang
 <style>
 :root{--bg:#f2f2f2;--panel:#fff;--ink:#1b1b1b;--mut:#5f5f5f;--line:#dcdcdc;--acc:#a84e00;--accbg:#ffe8d4;--glow:#ff8a1f;--sil:brightness(0) opacity(.14);--shelf:#d0d0d0;--ok:#2d7d5b;--bad:#b3362f;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b1b1b;--panel:#282828;--ink:#f2f2f2;--mut:#a8a8a8;--line:#3a3a3a;--acc:#ff9a3d;--accbg:#3d2512;--glow:#ff8a1f;--sil:brightness(0) invert(1) opacity(.08);--shelf:#353535;--ok:#59d19b;--bad:#ff7a70}}
-:root[data-theme="dark"]{--bg:#1b1b1b;--panel:#282828;--ink:#f2f2f2;--mut:#a8a8a8;--line:#3a3a3a;--acc:#ff9a3d;--accbg:#3d2512;--glow:#ff8a1f;--sil:brightness(0) invert(1) opacity(.08);--shelf:#353535;--ok:#59d19b;--bad:#ff7a70}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b1b1b;--panel:#282828;--ink:#f2f2f2;--logo:#f4f4f4;--mut:#a8a8a8;--line:#3a3a3a;--acc:#ff9a3d;--accbg:#3d2512;--glow:#ff8a1f;--sil:brightness(0) invert(1) opacity(.08);--shelf:#353535;--ok:#59d19b;--bad:#ff7a70}}
+:root[data-theme="dark"]{--bg:#1b1b1b;--panel:#282828;--ink:#f2f2f2;--logo:#f4f4f4;--mut:#a8a8a8;--line:#3a3a3a;--acc:#ff9a3d;--accbg:#3d2512;--glow:#ff8a1f;--sil:brightness(0) invert(1) opacity(.08);--shelf:#353535;--ok:#59d19b;--bad:#ff7a70}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.45 var(--font,system-ui,sans-serif)}
@@ -445,7 +446,11 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
   .grid .card.off:hover{border-color:color-mix(in srgb,var(--ink) 45%,transparent);box-shadow:var(--gsh),0 0 0 1px color-mix(in srgb,var(--ink) 14%,transparent),0 0 14px -3px color-mix(in srgb,var(--ink) 22%,transparent)}}
 </style>
 <style>.bgpk{gap:10px;flex-wrap:wrap}.bgc{display:flex;flex-direction:column;gap:6px;width:132px;padding:6px;border:1.5px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);font:inherit;cursor:pointer;text-align:center}.bgc:hover{border-color:rgba(255,154,61,.7)}.bgc[aria-pressed="true"]{border-color:var(--glow);box-shadow:0 0 0 2px rgba(255,138,31,.35)}.bgt{display:grid;place-items:center;height:74px;border-radius:8px;background-color:var(--bg);background-repeat:no-repeat;background-position:center;background-size:contain;font-size:12px;color:var(--mut)}.bgn{font-size:12px;line-height:1.25;font-weight:600}.bgj{font-size:11px;line-height:1.25;color:var(--mut);margin-top:-4px}
-.psp{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}.psp h3{margin:0 0 10px;font-size:16px}.psr{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;margin:8px 0}.psr>span{min-width:130px;font-weight:600;font-size:14px}.psr .row{gap:8px}.h1r{display:flex;align-items:center;gap:14px}/* Interrupteur nuit / jour : à droite de « Tout réinitialiser », à 60 px du bord comme la photo de profil à gauche */.thsw{position:relative;flex:none;display:inline-flex;align-items:center;justify-content:space-between;width:68px;height:34px;padding:0 7px;border:1px solid var(--line);border-radius:999px;background:var(--panel);cursor:pointer;align-self:center}.thsw svg{position:relative;z-index:1;width:18px;height:18px;color:var(--mut);transition:color .2s}.thsw .thm{fill:currentColor}.thsw .ths{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}.thsw .ths circle{fill:currentColor}.thsw .k{position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:var(--glow);transition:transform .2s}.thsw .thm{color:#1b1b1b}.thsw[aria-checked="true"] .k{transform:translateX(34px)}.thsw[aria-checked="true"] .thm{color:var(--mut)}.thsw[aria-checked="true"] .ths{color:#1b1b1b}.thsw:hover{border-color:var(--glow)}.thsw:focus-visible{outline:2px solid var(--glow);outline-offset:2px}@media (prefers-reduced-motion:reduce){.thsw .k,.thsw svg{transition:none}}@media (min-width:1000px) and (max-width:1399px){header .hbtn{justify-content:flex-start}}@media (min-width:1400px){header .tbx{position:absolute;right:60px;margin-top:3px}header{padding-right:max(240px,calc((100vw - 1800px)/2 + 28px))}}h1 a#home{color:inherit;text-decoration:none;cursor:pointer}h1 a#home:hover{opacity:.85}h1 a#home:focus-visible{outline:2px solid currentColor;outline-offset:4px;border-radius:4px}</style>
+.psp{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}.psp h3{margin:0 0 10px;font-size:16px}.psr{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;margin:8px 0}.psr>span{min-width:130px;font-weight:600;font-size:14px}.psr .row{gap:8px}.h1r{display:flex;align-items:center;gap:14px}/* Interrupteur nuit / jour : à droite de « Tout réinitialiser », à 60 px du bord comme la photo de profil à gauche */.thsw{position:relative;flex:none;display:inline-flex;align-items:center;justify-content:space-between;width:68px;height:34px;padding:0 7px;border:1px solid var(--line);border-radius:999px;background:var(--panel);cursor:pointer;align-self:center}.thsw svg{position:relative;z-index:1;width:18px;height:18px;color:var(--mut);transition:color .2s}.thsw .thm{fill:currentColor}.thsw .ths{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}.thsw .ths circle{fill:currentColor}.thsw .k{position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:var(--glow);transition:transform .2s}.thsw .thm{color:#1b1b1b}.thsw[aria-checked="true"] .k{transform:translateX(34px)}.thsw[aria-checked="true"] .thm{color:var(--mut)}.thsw[aria-checked="true"] .ths{color:#1b1b1b}.thsw:hover{border-color:var(--glow)}.thsw:focus-visible{outline:2px solid var(--glow);outline-offset:2px}@media (prefers-reduced-motion:reduce){.thsw .k,.thsw svg{transition:none}}@media (min-width:1000px) and (max-width:1399px){header .hbtn{justify-content:flex-start}}@media (min-width:1400px){header .tbx{position:absolute;right:60px;margin-top:3px}header{padding-right:max(240px,calc((100vw - 1800px)/2 + 28px))}}h1 a#home{color:var(--logo,var(--ink));text-decoration:none;cursor:pointer;display:block;line-height:0}
+/* Logo ShinyDex (dessiné par l’utilisateur, pixel art) : hauteur multiple de 16 px = pixels nets (grille de 16 lignes) */
+#home .lgo{display:block;height:64px;width:auto;shape-rendering:crispEdges}
+body.hsc #home .lgo{height:48px}
+@media (max-width:520px){#home .lgo{height:40px}body.hsc #home .lgo{height:32px}}h1 a#home:hover{opacity:.85}h1 a#home:focus-visible{outline:2px solid currentColor;outline-offset:4px;border-radius:4px}</style>
 <style>
 .sh2{font-family:var(--font-titre);font-size:20px;font-weight:400;letter-spacing:.02em;text-transform:none;color:var(--ink);margin:0 0 12px;line-height:1}
 .hbtn .hgo{display:inline-flex;align-items:center;gap:7px}
@@ -650,7 +655,7 @@ html.ns .spw.nsp>*{filter:none!important}
   <div class="hg">
     <div class="hl">
       <button class="av" id="av" type="button" title="Ton profil : photo, pseudo, fond" aria-label="Ton profil"><img id="avi" alt="" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="4" fill="currentColor"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z" fill="currentColor"/></svg><i>+</i></button>
-      <div class="hlt"><div class="h1r"><h1><a href="./" id="home" title="Revenir à l’accueil">ShinyDex</a></h1></div>
+      <div class="hlt"><div class="h1r"><h1><a href="./" id="home" title="Revenir à l’accueil" aria-label="ShinyDex"><svg class="lgo" xmlns="http://www.w3.org/2000/svg" viewBox="62.95 54.87 1637.04 293.59" aria-hidden="true" focusable="false"><g fill="currentColor"><rect x="139.92" y="286.93" width="175.38" height="61.53"></rect><polygon points="81.62 54.87 81.62 75.15 62.95 75.15 62.95 327.73 81.62 327.73 81.62 346.16 118.95 346.16 118.95 54.87 81.62 54.87"></polygon><polygon points="315.3 75.15 315.3 54.87 163.94 54.87 160.2 54.87 139.92 54.87 139.92 75.15 139.92 77.34 139.92 245.11 139.92 247.99 139.92 268.32 163.13 268.32 163.13 268.27 315.3 268.27 315.3 286.93 335.58 286.93 335.58 247.99 335.58 75.15 315.3 75.15"></polygon><path d="M1350.24,267.78h-121.08v-134.53h121.08v13.44h13.44v13.47h13.44v80.71h-13.44v13.47h-13.44v13.44ZM1309.86,160.16h-26.89v80.71h26.89v-13.44h13.47v-53.82h-13.47v-13.44Z"></path><path d="M1404.04,254.33h-13.44v-107.64h13.44v-13.44h134.53v26.91h-94.15v26.91h40.35v26.89h-40.35v26.91h94.15v26.91h-134.53v-13.44Z"></path><path d="M1552.03,227.42h13.44v-13.47h13.47v-26.89h-13.47v-13.47h-13.44v-40.35h40.35v13.44h13.47v13.47h13.44v13.44h13.44v-13.44h13.47v-13.47h13.44v-13.44h40.35v40.35h-13.44v13.47h-13.44v26.89h13.44v13.47h13.44v40.35h-40.35v-13.44h-13.44v-13.47h-13.47v-13.44h-13.44v13.44h-13.44v13.47h-13.47v13.44h-40.35v-40.35Z"></path></g><g fill="#ff8c1d"><polygon points="247.62 230.4 227.89 230.47 227.9 191.05 208.19 191.05 208.19 171.34 169.82 171.35 169.82 152.67 208.19 152.68 208.19 132.97 227.9 132.97 227.89 93.56 247.61 93.56 247.6 132.96 266.27 132.97 266.27 152.68 305.67 152.67 305.67 171.35 266.27 171.33 266.27 191.05 247.59 191.04 247.62 230.4"></polygon><path d="M422,240.87h94.17v-26.91h-80.73v-13.44h-13.44v-53.82h13.44v-13.44h134.53v26.91h-94.15v26.91h80.71v13.44h13.44v53.82h-13.44v13.44h-134.53v-26.91Z"></path><path d="M637.26,267.78h-53.82v-134.53h53.82v53.82h40.35v-53.82h53.8v134.53h-53.8v-53.82h-40.35v53.82Z"></path><path d="M744.87,133.25h134.53v26.91h-40.35v80.71h40.35v26.91h-134.53v-26.91h40.35v-80.71h-40.35v-26.91Z"></path><path d="M946.66,267.78h-53.82v-134.53h53.82v13.44h13.44v13.47h13.44v13.44h13.47v-40.35h53.8v134.53h-53.8v-40.35h-13.47v-13.47h-13.44v-13.44h-13.44v67.26Z"></path><path d="M1054.28,133.25h53.82v40.35h13.44v13.47h26.91v-13.47h13.44v-40.35h53.82v53.82h-13.47v13.44h-13.44v13.44h-26.91v53.82h-53.8v-53.82h-26.91v-13.44h-13.47v-13.44h-13.44v-53.82Z"></path></g></svg></a></h1></div>
       <div class="prog"><span class="count"><span id="psh"></span><b id="c1">0</b> / 649 espèces shiny</span><div class="bar"><i id="pb"></i></div><i class="pbr"></i><span class="tot" id="c2" title="Toutes tes captures shiny, y compris les doublons (plusieurs exemplaires d’une même espèce)"></span></div></div>
     </div>
     <div class="hr"><div class="hbtn"><button class="btn pri hgo" data-act="hnew" title="Lancer une nouvelle shasse : compteur de rencontres, chrono et probabilités"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>Démarrer une shasse</button><button class="btn" id="stb">Mes statistiques</button><button class="btn" id="ib">Importer un .sav</button>
@@ -1615,8 +1620,10 @@ const WEL=[
    À chaque publication : APPV = même numéro que VERSION dans sw.js (1.2.3 : 1er chiffre = grosse refonte, 2e = nouvelle
    fonctionnalité, 3e = correction / retouche), et une entrée en tête de NEWS : [version, date, [lignes HTML], discret].
    discret = 1 : pas de fenêtre automatique (petite correction invisible), visible seulement dans l'historique. */
-const APPV='1.1.0';
+const APPV='1.2.0';
 const NEWS=[
+ ['1.2.0','13 décembre 2026',[
+  '<b>Nouveau logo !</b> ShinyDex a maintenant son logo en pixel art : un carnet avec l’étincelle shiny. Il est dans l’en-tête, sur tes images de partage et sur l’icône de l’appli.']],
  ['1.1.0','13 décembre 2026',[
   '<b>Détection auto : zoom sur l’image</b> pour entourer une zone précise. Molette de la souris (vers l’endroit visé), boutons + / − et « Image entière » en haut à droite de l’image, ou 2 doigts sur téléphone. Le bouton <b>Déplacer</b> (ou le clic droit maintenu) fait glisser l’image ; il devient <b>Sélection</b> pour revenir au tracé d’une zone.',
   '<b>Réglages de la webcam : zoom</b> (et gauche / droite, haut / bas) pour les webcams qui le permettent, dans Chrome ou Edge. Cadre l’écran de ta console avant de prendre la référence.']],
@@ -1892,6 +1899,10 @@ async function drawSpr(c,id,game,fm,x,y,sz,sex){
 const FF='Inter, system-ui, -apple-system, "Segoe UI", sans-serif';
 function fitTxt(c,t,mw,px,w){let p=px;do{c.font=`${w} ${p}px ${FF}`;p-=2}while(c.measureText(t).width>mw&&p>14);return t}
 function pill(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+// Logo de l'en-tête en image (version fond sombre) pour les images de partage
+let LGI=null;const lgImg=()=>LGI||(LGI=new Promise(r=>{const s=document.querySelector('#home .lgo');if(!s)return r(null);const im=new Image();im.onload=()=>r(im);im.onerror=()=>r(null);
+  im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s.outerHTML.replace(/currentColor/g,'#f4f4f4').replace(/ class="lgo"| aria-hidden="true"| focusable="false"/g,'').replace('<svg ','<svg width="1637" height="294" '))}));
+async function lgDraw(c,cx,y,h,al){const im=await lgImg();if(!im)return false;const w=h*im.width/im.height;c.save();c.globalAlpha=al||1;c.imageSmoothingEnabled=false;c.drawImage(im,Math.round(cx-w/2),y,Math.round(w),h);c.restore();return true}
 async function shareOne(eid){
   const[o,e]=findE(eid);if(!e)return;const sp=spOf(e,o),nm=P[sp-1][1],fl=fmOf(e,sp),W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
   try{await document.fonts.ready}catch(x){}
@@ -1906,7 +1917,7 @@ async function shareOne(eid){
   for(let i=0;i<items.length;i++){const x=x0+(i%2)*(bw+gx),y=960+Math.floor(i/2)*(bh+16);c.fillStyle='rgba(255,255,255,.07)';pill(c,x,y,bw,bh,22);c.fill();c.textAlign='left';c.fillStyle='#a8a8a8';c.font=`600 22px ${FF}`;c.fillText(items[i][0].toUpperCase(),x+26,y+36);c.fillStyle='#f2f2f2';let tx=x+26;
     if(items[i][0]==='Poké Ball'){const b=BI[BM[e.ball]||e.ball];if(b){try{c.drawImage(await loadImg(b[2]),x+22,y+48,44,44);tx=x+76}catch(z){}}}
     fitTxt(c,items[i][1],bw-(tx-x)-24,34,700);c.fillText(items[i][1],tx,y+80)}
-  c.textAlign='center';c.fillStyle='rgba(239,234,255,.45)';c.font=`600 24px ${FF}`;c.fillText('ShinyDex',W/2,H-34);
+  c.textAlign='center';c.fillStyle='rgba(239,234,255,.45)';c.font=`600 24px ${FF}`;if(!await lgDraw(c,W/2,H-66,32,.7))c.fillText('ShinyDex',W/2,H-34);
   shareDlg(cv,'shiny-'+plainName(e.nick||nm)+'.png','Image de partage · '+(e.nick||nm))}
 const plainName=s=>String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'').toLowerCase()||'shiny';
 /* ===== Image de ma vitrine : le joueur choisit les shiny (cartes cliquables), plusieurs images de 96 si besoin, tout en .zip ===== */
@@ -1934,7 +1945,7 @@ async function vCanvas(list,pg,pgs,A){
   const n=list.length,nl=pgs>1?VCAP:n,cols=nl<=6?3:nl<=12?4:nl<=30?6:8,cell=cols===3?300:cols===4?260:cols===6?190:150,pad=50,W=cols*cell+pad*2,rows=Math.ceil(n/cols),top=210,H=top+rows*(cell+14)+(pgs>1?90:60),cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
   const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#2c2c2c');g.addColorStop(1,'#141414');c.fillStyle=g;c.fillRect(0,0,W,H);
   const ns=new Set(A.map(x=>x.sp)).size;
-  c.textAlign='center';c.fillStyle='#ff9a3d';c.font=`700 66px ${FF}`;c.fillText('✦ ShinyDex ✦',W/2,100);
+  c.textAlign='center';c.fillStyle='#ff9a3d';c.font=`700 66px ${FF}`;if(!await lgDraw(c,W/2,40,64))c.fillText('✦ ShinyDex ✦',W/2,100);c.textAlign='center';
   c.fillStyle='#f2f2f2';const sub=(PS?PS+' · ':'')+`${ns} espèce${ns>1?'s':''} shiny · ${A.length} shiny`;fitTxt(c,sub,W-2*pad,32,500);c.fillText(sub,W/2,156);
   c.imageSmoothingEnabled=false;const sz=cell*0.78;
   for(let i=0;i<n;i++){const x=pad+(i%cols)*cell,y=top+Math.floor(i/cols)*(cell+14),it=list[i];

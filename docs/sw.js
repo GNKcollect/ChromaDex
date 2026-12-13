@@ -1,9 +1,9 @@
 /* Service worker de ShinyDex : fonctionnement hors ligne.
    Réseau : toujours « no-cache » (le navigateur revérifie auprès du serveur) pour ne jamais figer une ancienne version dans le cache.
    Pour forcer une mise à jour chez tout le monde, change VERSION à CHAQUE publication : APPV d'index.html + « -n » (compteur caché, ex. 1.1.0-2). APPV (numéro visible) ne change que pour une vraie nouveauté (voir NEWS). */
-const VERSION = '1.1.0-4'; // = APPV d'index.html + « -n » (petites retouches, invisible)
+const VERSION = '1.2.0'; // = APPV d'index.html (+ « -n » pour les petites retouches, invisible)
 const CACHE = 'shinydex-' + VERSION;
-const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png', 'favicon.png', 'p/u.png', 'fonts/fonts.css', 'fonts/bricolage-latin.woff2', 'fonts/bricolage-latin-ext.woff2', 'fonts/upheavtt.ttf', 'det-tick.js', 'lieux.json'];
+const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png', 'favicon.png', 'favicon.svg', 'p/u.png', 'fonts/fonts.css', 'fonts/bricolage-latin.woff2', 'fonts/bricolage-latin-ext.woff2', 'fonts/upheavtt.ttf', 'det-tick.js', 'lieux.json'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
