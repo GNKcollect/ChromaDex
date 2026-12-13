@@ -1,4 +1,0 @@
-Sauvegarde de ShinyDex 1.2.0 avant l'optimisation du code (13/12/2026).
-Commit d'origine : f028e7d (aussi sur la branche main).
-Pour revenir en arrière : recopier index.html et sw.js dans docs/, puis monter VERSION dans docs/sw.js.
-Ou : git checkout f028e7d -- docs/
