@@ -79,5 +79,9 @@
 "Le petit drapeau en haut à droite passe ShinyDex en anglais (ou en français). Les noms des Pokémon, attaques, talents, natures, objets et lieux sont les noms officiels de chaque langue. Tes données restent les mêmes : tu peux changer de langue quand tu veux, même entre deux appareils synchronisés.": "The little flag at the top right switches ShinyDex to English (or French). Pokémon, move, ability, nature, item and place names are the official names in each language. Your data stays the same: you can switch language whenever you like, even between two synced devices.",
 "ShinyDex en anglais !": "ShinyDex in English!",
 "Le petit drapeau en haut à droite passe l’appli en anglais (ou en français), avec les noms officiels des Pokémon, attaques, talents, natures et lieux. Tes données ne changent pas.": "The little flag at the top right switches the app to English (or French), with the official names of Pokémon, moves, abilities, natures and places. Your data doesn’t change.",
-"13 décembre 2026": "December 13, 2026"
+"13 décembre 2026": "December 13, 2026",
+"Il est resté {} : saisir ses stats ici (⚠ la sauvegarde indique {})": "It stayed a {}: enter its stats here (⚠ the save says {})",
+": elle indique": ": it says",
+", alors que ce Pokémon est enregistré ici comme": ", while this Pokémon is recorded here as",
+"Rétablir {}": "Restore {}"
 }
