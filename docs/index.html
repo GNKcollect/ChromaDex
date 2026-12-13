@@ -23,7 +23,7 @@
 <script>/* Langue (clé shinydex-lang : fr / en ; sinon anglais si le navigateur n’est pas en français et qu’aucune donnée n’existe encore). En anglais : en-data.js + en.js traduisent l’affichage (tools/i18n/README.md) */
 var LG='fr';try{LG=localStorage.getItem('shinydex-lang')||(/^fr/i.test(navigator.language||'fr')||localStorage.getItem('shinydex-v1')||localStorage.getItem('shinydex-psask')||localStorage.getItem('shinydex-fresh')?'fr':'en');if(LG!=='en')LG='fr'}catch(e){}
 document.documentElement.lang=LG;if(LG==='en')document.write('<script src="en-data.js"><\/script><script src="en.js"><\/script>');</script>
-<script>/* Thème choisi avec le bouton soleil/lune (sinon celui de l’appareil), appliqué avant l’affichage */try{const t=localStorage.getItem('shinydex-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script>/* Thème choisi avec le bouton soleil/lune (sinon nuit par défaut), appliqué avant l’affichage */var t='dark';try{t=localStorage.getItem('shinydex-theme')==='light'?'light':'dark'}catch(e){}document.documentElement.setAttribute('data-theme',t)</script>
 <script>/* Fond d’étoiles shiny au choix (clé shinydex-bg : g2…g5 ou none ; défaut g3). Motifs = étoiles des animations shiny en combat,
    redessinées d’après des captures de l’utilisateur en gardant leurs positions. Tuile SVG fabriquée ici, avant l’affichage (pas de flash),
    en version nette (--gpat, fond de page) et pré-floutée (--gpatb, cartes en verre), taille --gts. Refait par thSet() et au changement de thème de l’appareil. */
