@@ -31,7 +31,7 @@ Il faut un **identifiant client OAuth** (public, ce n'est pas un secret), à met
 6. **Audience** → **Publier l'application** → Confirmer (sinon seuls les « utilisateurs test » ajoutés à la main peuvent se connecter).
 7. **Clients** → **Créer un client** :
    - Type : **Application Web** ; nom : `ShinyDex site`.
-   - **Origines JavaScript autorisées** : `https://giganoka.github.io` (adresse GitHub Pages ; ajouter aussi l'adresse Cloudflare Pages si le site y est publié, et `http://localhost:8000` pour les tests).
+   - **Origines JavaScript autorisées** : `https://gnkcollect.github.io` (adresse GitHub Pages ; ajouter aussi l'adresse Cloudflare Pages si le site y est publié, et `http://localhost:8000` pour les tests).
    - URI de redirection : rien.
    - Créer → copier l'**ID client** (il finit par `.apps.googleusercontent.com`).
 8. Le coller dans `docs/index.html` (`const GCID='…';`), augmenter `VERSION` dans `docs/sw.js`, publier.
