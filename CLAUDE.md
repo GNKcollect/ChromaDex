@@ -10,6 +10,7 @@ Nom affiché : **ShinyDex** (aussi dans `<title>` et le manifeste). **Logo** (pi
 L'utilisateur parle **français** : réponds-lui en français, interface de l'appli en français.
 
 ## Préférences de l'utilisateur (à respecter)
+- **Extension Ponytail** activée pour le projet (`.claude/settings.json` : marketplace GitHub `DietrichGebert/ponytail`, MIT ; règle « le moins de code qui marche », commandes `/ponytail-review`, `/ponytail-audit`…). Ses règles en anglais ne changent pas les préférences ci-dessous (réponses en français, etc.).
 - Toujours écrire « **shasse / shasser / Shassé** » avec un **s** (jamais « chasse »), sauf pour la capacité « Chasse-Neige ».
 - Toujours des sprites **shiny**.
 - Ne pas renvoyer un fichier HTML autonome sauf demande explicite.
@@ -121,5 +122,8 @@ Noms, données et sprites de Pokémon appartiennent à Nintendo / Game Freak / T
 ## À faire / idées
 - Détection auto : reconnaître le shiny lui-même (couleur), profils partagés entre appareils (Drive). Ne jamais copier le code d'Encounty (licence AGPL-3.0).
 - Version anglaise.
+- **Détection auto : réouvrir les webcams tout seul** (idée proposée, pas encore validée par l’utilisateur) : à l’ouverture de la fenêtre, si `navigator.permissions.query({name:'camera'})` = `granted`, rouvrir les caméras de la dernière fois (`did` gardé dans `DP`, `dtMatch`) sans clic ; sinon un bouton « Rouvrir mes caméras (<noms>) ». Impossible pour une fenêtre d’émulateur / l’écran (`getDisplayMedia` demande toujours) : seulement rappeler quelle fenêtre choisir.
+- **Icône d’appli** : version « fond sombre » (carnet blanc + étincelle orange sur #1b1b1b) mise par défaut, **pas encore validée** par l’utilisateur ; autre choix proposé : fond orange #ff8c1d avec carnet foncé (l’étincelle = trou qui laisse voir l’orange). Refaire avec `tools/logo/icones.js`.
+- **Nom de l’appli** : l’utilisateur garde « ShinyDex » pour l’instant (« tout le monde comprend direct »), peut-être à revoir plus tard (mot courant chez les joueurs, « Dex » rappelle « Pokédex »). Idées proposées, sans marque Pokémon : Glowbook, Chroma (les shiny = « chromatiques » en français), Lumi, Sparkbox, Sparklog, Kira / Kirameki, Prism, Nova, Shinyvault, Spritebook, Odds, Éclat, Lueur. Vérifier qu’un nom n’est pas déjà pris avant de choisir ; garder l’adresse du site (sinon l’appli installée casse) et les clés `shinydex-*`.
 - Tester l'import Diamant/Perle avec une vraie sauvegarde ; ajouter Or/Argent. Aucun vrai shiny de 5e gén. testé (sauvegardes sans shiny : test fait avec une copie modifiée).
 - Éventuellement appliquer les dos animés aux générations 1 à 3 et 5 si des sources existent.
