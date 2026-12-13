@@ -292,7 +292,8 @@ body.shdrag,body.shdrag *{cursor:grabbing!important;user-select:none}.shn .btn.d
 header{padding:24px 20px 12px}
 .hg{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,1.25fr) minmax(0,1fr);gap:18px 32px;align-items:center}
 .hl{min-width:min(100%,520px)}.prog{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px}.prog .pbr{flex-basis:100%;height:0;margin-bottom:-10px}
-.btn.shimg{display:inline-flex;align-items:center;gap:7px;padding:8px 16px;border:0;font-weight:700;color:#fff;background:linear-gradient(120deg,#6d4dff,#b45cff 55%,#ff6fae);box-shadow:0 4px 16px -5px rgba(180,92,255,.75);text-shadow:0 1px 1px rgba(0,0,0,.2)}.btn.shimg span{color:#ffe27a;font-size:15px}.btn.shimg:hover{filter:brightness(1.08);box-shadow:0 6px 20px -5px rgba(180,92,255,.9)}.prog .bar{flex:1 1 120px;min-width:80px;max-width:240px;height:9px}
+.btn.shimg{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;font-weight:700}
+.btn.shimg svg{width:19px;height:19px;flex:none}.prog .bar{flex:1 1 120px;min-width:80px;max-width:240px;height:9px}
 .hc{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}.hc #modes{display:flex;gap:8px;justify-content:center}.hc input[type=search]{width:100%;max-width:520px;flex:none;padding:12px 16px;border-radius:14px;font-size:15px}.hc .hint{margin:0;max-width:460px;font-size:12.5px}
 .hr{display:flex;justify-content:flex-end}.hbtn{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:min(100%,370px);margin-left:0}.hbtn .btn{padding:9px 10px;font-size:14px;white-space:nowrap}.hbtn #rb{grid-column:1/-1}
 .bar2>div{max-width:1500px}.bar2 select{width:auto;max-width:100%}.bar2 .vsep{width:1px;height:22px;background:var(--line);margin:0 4px}#fr2{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-left:auto}#fr2[hidden]{display:none}
@@ -672,7 +673,7 @@ html.ns .spw.nsp>*{filter:none!important}
   <div class="rem ins" id="insb" hidden></div>
 </header>
 <div class="lay">
-<button class="btn shimg limg" data-act="sharevit" title="Fabriquer une image de tes shiny à partager (tu choisis lesquels et leur ordre)"><span aria-hidden="true">✦</span>Créer mon image</button>
+<button class="btn pri shimg limg" data-act="sharevit" title="Fabriquer une image de tes shiny à partager (tu choisis lesquels et leur ordre)"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="9.5" r="1.8"/><path d="m21 16-5-5-8.5 9"/></svg>Créer mon image</button>
 <aside class="side">
   <div class="sbk"><div class="sh2">Affichage</div><div class="vw">
     <button class="chip" data-v="dex" aria-pressed="true">Pokédex</button>
