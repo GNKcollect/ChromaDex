@@ -512,7 +512,8 @@ p,li,.hint,label,dd,small,.msg{text-wrap:pretty}h1,h2,h3,h4{text-wrap:balance}
 .hug .hu.sel{border-color:var(--glow);box-shadow:var(--gsh),0 0 0 1px var(--glow)}
 .side .sbk{background-color:var(--gcard2);background-image:var(--gtint);border-color:var(--gbd);box-shadow:var(--gsh)}
 /* Mode no spoil : silhouettes pour les espèces pas encore capturées */
-html.ns .nsp img,html.ns .nsp .fa{filter:var(--sil)!important}html.ns .nsp{--nsp:1}
+html.ns .nsp img,html.ns .nsp canvas,html.ns .nsp .fa{filter:var(--sil)!important}
+.hsp canvas{image-rendering:pixelated}.hsp img.acvh{display:none!important}html.ns .nsp{--nsp:1}
 .nsb{margin-top:10px;width:100%}.nsb[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 /* Cartes « En cours » au survol : contour + halo léger de la couleur du shiny (--hc lu sur son sprite), neutres en no spoil */
 .hug .hu{--hc:255,176,102;transition:border-color .18s,box-shadow .18s,transform .18s}
@@ -804,9 +805,22 @@ function pauseAnim(buf,mode){try{const u=new Uint8Array(buf.slice(0)),P=ANIM_PAU
       parts.push(u.subarray(iend));const o=cat(parts),ov=new DataView(o.buffer);ov.setUint32(ac+8,nf+1);ov.setUint32(ac+16,crc32(o,ac+4,ac+16));return o.buffer}
     setD(fc[fc.length-1],P);return u.buffer}
   return buf}catch(e){return buf}}
+/* Chrome : les GIF/APNG y sont animés à part du reste de la page, et le halo (drop-shadow) se retrouvait coupé ou en rectangle
+   autour de l'image. Dans les cartes « En cours » et les fiches, l'animation est donc rejouée par ShinyDex dans un canvas
+   (mêmes classes, même place, même halo CSS) ; l'<img> reste cachée (couleur du shiny). Firefox garde l'<img>. */
+const BLD={},ACV=new Map(),ACVOK=!!navigator.userAgentData&&typeof ImageDecoder==='function'&&typeof createImageBitmap==='function';
+function acvFrames(u){let p=ACV.get(u);if(!p){p=(async()=>{const b=BLD[u];if(!b)return null;const d=new ImageDecoder({data:b,type:new Uint8Array(b,0,1)[0]===137?'image/png':'image/gif'});
+  try{await d.tracks.ready;const n=d.tracks.selectedTrack.frameCount;if(n<2)return null;const F=[];
+    for(let i=0;i<n;i++){const {image}=await d.decode({frameIndex:i});const ms=(image.duration||0)/1000;F.push([await createImageBitmap(image),ms<=10?100:ms]);image.close()}return F}finally{d.close()}})().catch(()=>null);ACV.set(u,p)}return p}
+async function acvSwap(im){if(!ACVOK||im.dataset.acv)return;im.dataset.acv=1;const u=im.src,F=await acvFrames(u);await new Promise(r=>requestAnimationFrame(r));
+  if(!F||!im.isConnected||im.src!==u)return;const c=document.createElement('canvas');c.width=F[0][0].width;c.height=F[0][0].height;c.className=im.className+' acv';c.style.cssText=im.style.cssText;
+  im.classList.add('acvh');im.after(c);const x=c.getContext('2d');let i=0;
+  const step=()=>{if(!c.isConnected||!im.isConnected||im.src!==u){c.remove();im.classList.remove('acvh');delete im.dataset.acv;return}
+    x.clearRect(0,0,c.width,c.height);x.drawImage(F[i][0],0,0);const t=F[i][1];i=(i+1)%F.length;setTimeout(step,t)};step()}
+document.addEventListener('load',e=>{const im=e.target;if(im.tagName==='IMG'&&im.classList.contains('an')&&BLD[im.src]&&im.closest('.hug .hu .spw,.ch .spw'))acvSwap(im)},true);
 function hydrate(){document.querySelectorAll('.hsp img[data-an]').forEach(async im=>{if(im.dataset.done)return;im.dataset.done=1;
   try{const id=im.dataset.an,ak=im.dataset.ak,[T,px,sc]=ANS[ak],e=T[id],fr=(FRT[ak]||{})[id];if(!e&&!fr)return;
-    const blob=(key,buf,mime,pt)=>BLB[key]||(BLB[key]=URL.createObjectURL(new Blob([pauseAnim(buf,animFix(ak,pt,id))],{type:mime})));
+    const blob=(key,buf,mime,pt)=>{if(BLB[key])return BLB[key];const o=pauseAnim(buf,animFix(ak,pt,id)),u=URL.createObjectURL(new Blob([o],{type:mime}));BLD[u]=o;return BLB[key]=u};
     const mt=b=>new Uint8Array(b,0,1)[0]===137?'image/png':'image/gif';
     const pf=n=>px==='p'?n.slice(1):n; /* les lots de 5e génération s'appellent p/0.gif…p/19.gif (sans préfixe) */
     const grow=i=>{if(sc!==1)i.onload=()=>{i.style.width=Math.round(i.naturalWidth*sc)+'px';i.style.height='auto'}};
