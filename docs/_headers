@@ -1,0 +1,9 @@
+# Réglages lus par Cloudflare Pages (ignorés par GitHub Pages).
+# CSP limitée à frame-ancestors : le reste de la CSP est dans la balise <meta> des pages.
+/*
+  Content-Security-Policy: frame-ancestors 'none'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin
+  Permissions-Policy: geolocation=(), microphone=(), payment=()
+/sw.js
+  Cache-Control: no-cache
