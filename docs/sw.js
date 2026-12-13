@@ -1,7 +1,7 @@
 /* Service worker de ChromaDex : fonctionnement hors ligne.
    Réseau : toujours « no-cache » (le navigateur revérifie auprès du serveur) pour ne jamais figer une ancienne version dans le cache.
    Pour forcer une mise à jour chez tout le monde, change VERSION à CHAQUE publication : APPV d'index.html + « -n » (compteur caché, ex. 1.1.0-2). APPV (numéro visible) ne change que pour une vraie nouveauté (voir NEWS). */
-const VERSION = '1.4.0'; // = APPV d'index.html (+ « -n » pour les petites retouches, invisible)
+const VERSION = '1.4.0-1'; // = APPV d'index.html (+ « -n » pour les petites retouches, invisible)
 const CACHE = 'shinydex-' + VERSION;
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png?v=2', 'icon-512.png?v=2', 'icon-maskable-512.png?v=2', 'apple-touch-icon.png?v=2', 'favicon.png?v=2', 'favicon.svg?v=2', 'p/u.png', 'fonts/fonts.css', 'fonts/bricolage-latin.woff2', 'fonts/bricolage-latin-ext.woff2', 'fonts/upheavtt.ttf', 'det-tick.js', 'lieux.json', 'en-data.js', 'en.js'];
 
