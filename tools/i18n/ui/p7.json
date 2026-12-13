@@ -96,5 +96,18 @@
 "Clique sur le nombre pour le taper au clavier.": "Click the number to type it in.",
 "↻ Rouvrir mes caméras ({})": "↻ Reopen my cameras ({})",
 "caméra": "camera",
-"Tes webcams de la dernière fois se rouvrent toutes seules (ou d’un clic sur « Rouvrir mes caméras »).": "Your webcams from last time reopen by themselves (or with one click on “Reopen my cameras”)."
+"Tes webcams de la dernière fois se rouvrent toutes seules (ou d’un clic sur « Rouvrir mes caméras »).": "Your webcams from last time reopen by themselves (or with one click on “Reopen my cameras”).",
+"✨ Bravo ! Quel shiny ?": "✨ Congrats! Which shiny?",
+"{}, ma cible !": "{}, my target!",
+"La fiche de capture s’ouvre, puis la shasse se termine.": "The capture form opens, then the hunt ends.",
+"Un autre shiny ? Phase {}": "Another shiny? Phase {}",
+"Il est ajouté à tes captures avec {} rencontres, puis ta shasse de {} continue avec le compteur à 0.": "It is added to your captures with {} encounters, then your {} hunt goes on with the counter at 0.",
+"Pokémon shiny trouvé": "Shiny Pokémon found",
+"Phaser": "Phase",
+"Phase {}": "Phase {}",
+"Phase d’avant :": "Previous phase:",
+"au total": "in total",
+"Phase {} – {} – {} rencontres": "Phase {} – {} – {} encounters",
+"Phase {} enregistrée : {}. Ta shasse de {} continue, compteur à 0.": "Phase {} saved: {}. Your {} hunt goes on, counter at 0.",
+": un autre shiny que ta cible ? « Je l’ai trouvé ! » → « Phaser » : il rejoint tes captures, la shasse continue avec le compteur à 0, et la carte rappelle la phase d’avant et le total.": ": another shiny than your target? “I found it!” → “Phase”: it joins your captures, the hunt goes on with the counter at 0, and the card shows the previous phase and the total."
 }
