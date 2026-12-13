@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fabrique les lieux de capture (noms français) pour ShinyDex, à partir des CSV de PokeAPI.
+"""Fabrique les lieux de capture (noms français) pour ChromaDex, à partir des CSV de PokeAPI.
 
 Usage : python3 build_lieux.py <dossier des CSV PokeAPI> > lieux.json
 CSV nécessaires (https://github.com/PokeAPI/pokeapi/tree/master/data/v2/csv) :

@@ -1,4 +1,4 @@
-/* ShinyDex : métronome de la détection automatique.
+/* ChromaDex : métronome de la détection automatique.
    Un « worker » n'est presque pas ralenti quand l'onglet est en arrière-plan, contrairement à la page :
    il envoie un signal toutes les N millisecondes et la page analyse alors l'image. */
 let t = 0;

@@ -1,4 +1,4 @@
-/* ShinyDex en anglais : traduit à l'affichage tous les textes de la page (chargé seulement si la langue est l'anglais, après en-data.js).
+/* ChromaDex en anglais : traduit à l'affichage tous les textes de la page (chargé seulement si la langue est l'anglais, après en-data.js).
    Les données restent en français (captures, Drive, export) : seul ce qui est affiché change. Mode d'emploi : tools/i18n/README.md */
 (function(){
 var SB=/[.!?…](?<!(?:^|[\s(+−])(?:Att|Déf|Mr|Niv|Lv|Préc|Puiss|Gén|ex|Exp|Spé|Sp|Min|Max|n°)\.)\s+[A-ZÀ-ÝÉ0-9«(]/,EX=new Map(),G=new Map(),PAT=[],GEN=[],MISS=new Set(),OUT=new Set(),k;
