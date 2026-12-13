@@ -447,7 +447,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .vit .card.on{border-color:var(--gbd)}.vit .card.on img{filter:none}.vit .card.on.pn{border-color:rgba(255,154,61,.75)}
 /* Survol : contour et halo léger de la couleur principale du shiny (--hc, lue sur son sprite par hcOf()) ; silhouettes non capturées : halo neutre (blanc en sombre, gris en clair) */
 .grid .card.on,.vit .card.on{--hc:255,176,102}
-.vit .card .sw{margin-bottom:10px} /* grands sprites (Feurisson…) : air entre le sprite et le texte */
+.vit .card .sw,.grid .card .sw{margin-bottom:10px} /* grands sprites (Feurisson…) : air entre le sprite et le texte */
 @media (hover:hover){.grid .card.on:hover,.vit .card.on:hover{border-color:rgb(var(--hc));box-shadow:var(--gsh),0 0 0 1px rgba(var(--hc),.45),0 0 14px -3px rgba(var(--hc),.38)}
   .grid .card.off:hover{border-color:color-mix(in srgb,var(--ink) 45%,transparent);box-shadow:var(--gsh),0 0 0 1px color-mix(in srgb,var(--ink) 14%,transparent),0 0 14px -3px color-mix(in srgb,var(--ink) 22%,transparent)}}
 </style>
