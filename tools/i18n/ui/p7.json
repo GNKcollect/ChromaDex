@@ -114,5 +114,17 @@
 "🔇 Son du +1 coupé": "🔇 +1 sound off",
 "Petit son à chaque rencontre ajoutée": "Small sound for each encounter added",
 "Génération du jeu (2e gén. d’abord)": "Game generation (Gen 2 first)",
-"Un petit « tic » à chaque rencontre ajoutée (bouton « Son du +1 » pour le couper).": "A small “tick” for each encounter added (“+1 sound” button to turn it off)."
+"Un petit « tic » à chaque rencontre ajoutée (bouton « Son du +1 » pour le couper).": "A small “tick” for each encounter added (“+1 sound” button to turn it off).",
+"Rouge / Bleu / Jaune": "Red / Blue / Yellow",
+"Rubis / Saphir / Émeraude": "Ruby / Sapphire / Emerald",
+"Rouge Feu / Vert Feuille": "FireRed / LeafGreen",
+"Diamant / Perle / Platine": "Diamond / Pearl / Platinum",
+"HeartGold / SoulSilver · Noir / Blanc": "HeartGold / SoulSilver · Black / White",
+"Selon le jeu de la capture": "Based on the capture’s game",
+"Aucun son": "No sound",
+"Écouter": "Listen",
+"Écouter : {}": "Listen: {}",
+"Son de capture": "Capture sound",
+": joué quand tu enregistres un nouveau shiny. ▶ pour écouter.": ": played when you save a new shiny. ▶ to listen.",
+"Un son de capture quand tu enregistres un shiny, celui de son jeu ou celui de ton choix (Ton profil, bouton ▶ pour écouter).": "A capture sound when you save a shiny, from its game or one of your choice (Your profile, ▶ button to listen)."
 }
