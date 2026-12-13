@@ -1,0 +1,6 @@
+// Cloudflare (Workers, fichiers statiques) : publie le dossier docs/ tel quel, sans build.
+{
+  "name": "chromadex",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./docs" }
+}
