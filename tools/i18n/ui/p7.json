@@ -109,5 +109,10 @@
 "au total": "in total",
 "Phase {} – {} – {} rencontres": "Phase {} – {} – {} encounters",
 "Phase {} enregistrée : {}. Ta shasse de {} continue, compteur à 0.": "Phase {} saved: {}. Your {} hunt goes on, counter at 0.",
-": un autre shiny que ta cible ? « Je l’ai trouvé ! » → « Phaser » : il rejoint tes captures, la shasse continue avec le compteur à 0, et la carte rappelle la phase d’avant et le total.": ": another shiny than your target? “I found it!” → “Phase”: it joins your captures, the hunt goes on with the counter at 0, and the card shows the previous phase and the total."
+": un autre shiny que ta cible ? « Je l’ai trouvé ! » → « Phaser » : il rejoint tes captures, la shasse continue avec le compteur à 0, et la carte rappelle la phase d’avant et le total.": ": another shiny than your target? “I found it!” → “Phase”: it joins your captures, the hunt goes on with the counter at 0, and the card shows the previous phase and the total.",
+"🔊 Son du +1": "🔊 +1 sound",
+"🔇 Son du +1 coupé": "🔇 +1 sound off",
+"Petit son à chaque rencontre ajoutée": "Small sound for each encounter added",
+"Génération du jeu (2e gén. d’abord)": "Game generation (Gen 2 first)",
+"Un petit « tic » à chaque rencontre ajoutée (bouton « Son du +1 » pour le couper).": "A small “tick” for each encounter added (“+1 sound” button to turn it off)."
 }
