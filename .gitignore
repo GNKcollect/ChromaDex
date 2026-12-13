@@ -6,3 +6,4 @@ __pycache__/
 
 # captures de test (jamais dans le dépôt)
 /*.png
+.wrangler/
