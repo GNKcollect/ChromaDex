@@ -83,5 +83,8 @@
 "Il est resté {} : saisir ses stats ici (⚠ la sauvegarde indique {})": "It stayed a {}: enter its stats here (⚠ the save says {})",
 ": elle indique": ": it says",
 ", alors que ce Pokémon est enregistré ici comme": ", while this Pokémon is recorded here as",
-"Rétablir {}": "Restore {}"
+"Rétablir {}": "Restore {}",
+"Signaler un bug / une idée": "Report a bug / an idea",
+"Ton avis compte": "Your feedback counts",
+"Un bug, quelque chose de pas clair, une idée ? Le lien « Signaler un bug / une idée » en bas de la page ouvre un petit formulaire, sans compte à créer. La version de l’appli et ton type d’appareil sont ajoutés tout seuls pour aider à corriger.": "A bug, something unclear, an idea? The “Report a bug / an idea” link at the bottom of the page opens a short form, no account needed. The app version and your device type are added automatically to help fix things."
 }
