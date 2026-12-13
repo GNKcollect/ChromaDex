@@ -126,5 +126,11 @@
 "Écouter : {}": "Listen: {}",
 "Son de capture": "Capture sound",
 ": joué quand tu enregistres un nouveau shiny. ▶ pour écouter.": ": played when you save a new shiny. ▶ to listen.",
-"Un son de capture quand tu enregistres un shiny, celui de son jeu ou celui de ton choix (Ton profil, bouton ▶ pour écouter).": "A capture sound when you save a shiny, from its game or one of your choice (Your profile, ▶ button to listen)."
+"Un son de capture quand tu enregistres un shiny, celui de son jeu ou celui de ton choix (Ton profil, bouton ▶ pour écouter).": "A capture sound when you save a shiny, from its game or one of your choice (Your profile, ▶ button to listen).",
+"Volume": "Volume",
+"Volume du son de capture": "Capture sound volume",
+"Nouveau : son de capture": "New: capture sound",
+"Quand tu enregistres un nouveau shiny, ShinyDex peut jouer le son de capture des jeux Pokémon. Choisis celui que tu préfères (▶ pour écouter) et son volume :": "When you save a new shiny, ShinyDex can play the capture sound from the Pokémon games. Pick the one you like (▶ to listen) and its volume:",
+"Tu pourras le changer à tout moment dans ton profil (clic sur ta photo, en haut à gauche).": "You can change it any time in your profile (click your picture, top left).",
+"C’est bon": "OK"
 }
