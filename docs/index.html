@@ -2194,7 +2194,7 @@ function dtShow(){dtMeter(document.body);if(DET.ui&&DET.ovl)DET.ovl();if(DET.ui)
 function dtQual(d){const s=dtS(d.s),v=s&&s.v;if(!v||!v.videoWidth)return'';const m=[];if(v.videoHeight<360)m.push(`Image en basse définition (${v.videoWidth}×${v.videoHeight}) : choisis une zone assez grande.`);
   if(d.stw.length>=20&&Math.max(...d.stw)<.93)m.push(d.k?'Image instable (webcam qui bouge, reflets ou lumière qui change) : ShinyDex suit l’élément s’il se déplace, mais une webcam bien fixée face à l’écran reste plus fiable.':'Image instable (webcam qui bouge, reflets ou lumière qui change) : la détection risque de se tromper. Fixe bien la webcam face à l’écran, ou coche « Suivre l’élément s’il bouge ».');return m.join(' ')}
 function dtFlash(hid){const c=document.querySelector(`[data-hu="${hid}"]`);if(!c)return;c.classList.remove('hit');void c.offsetWidth;c.classList.add('hit');clearTimeout(c._dt);c._dt=setTimeout(()=>c.classList.remove('hit'),900)}
-function dtKill(s){s.st.getTracks().forEach(t=>t.stop());s.v.srcObject=null;STR=STR.filter(x=>x!==s);DS.forEach(d=>{if(d.s===s.id)dtBind(d,null)})}
+function dtKill(s){camOff(s.st,s.did);s.v.srcObject=null;STR=STR.filter(x=>x!==s);DS.forEach(d=>{if(d.s===s.id)dtBind(d,null)})}
 // Ferme les sources qui ne servent plus (ni à une console lancée, ni à la fenêtre de réglages ouverte)
 function dtGc(){STR.filter(s=>!DS.some(d=>d.s===s.id&&(d.on||d.h===DET.ui))).forEach(dtKill);dtTicker()}
 function dtStop(hid,msg){DS.forEach(d=>{if(d.h===hid)d.on=0});if(!HU.some(x=>x.id===hid))DS=DS.filter(d=>d.h!==hid);dtGc();if(view==='hu')render();if(DET.ui===hid)dtDlg();dtPipBuild();if(msg)toast(msg)}
@@ -2226,9 +2226,18 @@ async function camApply(s,c){const t=camTr(s),cap=camCap(s);if(!t||!cap||!c)retu
   // Zoom, gauche / droite, haut / bas (caméras qui le permettent) : une seule valeur, pas de mode
   const a={};CAMZ.forEach(([k,n,ck])=>{if(camZok(cap,k)&&typeof c[ck]==='number'){const r=cap[n];a[n]=Math.min(r.max,Math.max(r.min,c[ck]))}});
   if(Object.keys(a).length)try{await t.applyConstraints({advanced:[a]})}catch(e){}}
+// La webcam garde elle-même zoom, mise au point… même après ShinyDex (autres navigateurs, autres logiciels, Firefox qui ne sait pas les changer) :
+// avant de la fermer, on remet ses réglages d'origine ; ceux de l'utilisateur sont remis à la prochaine ouverture (dtAdd, dtDev)
+async function camReset(t,c){if(!t||!c||!t.getCapabilities||t.readyState!=='live')return;let cap;try{cap=t.getCapabilities()}catch(e){return}const a={};
+  if(c.fm&&(cap.focusMode||[]).includes('continuous'))a.focusMode='continuous';if(c.em&&(cap.exposureMode||[]).includes('continuous'))a.exposureMode='continuous';
+  CAMZ.forEach(([k,n,ck])=>{const r=cap[n];if(typeof c[ck]==='number'&&r&&typeof r.min==='number')a[n]=k==='z'?r.min:Math.min(r.max,Math.max(r.min,0))});
+  if(Object.keys(a).length)try{await t.applyConstraints({advanced:[a]})}catch(e){}}
+function camOff(st,did){const T=st.getTracks(),t=st.getVideoTracks()[0],c=did&&CAM[did];if(!c)return T.forEach(x=>x.stop());
+  Promise.race([camReset(t,c),new Promise(r=>setTimeout(r,800))]).finally(()=>T.forEach(x=>x.stop()))}
+addEventListener('pagehide',()=>{try{STR.forEach(s=>{if(s.src==='cam'&&CAM[s.did])camReset(s.st.getVideoTracks()[0],CAM[s.did])})}catch(e){}});
 function camSave(s,c){if(!s.did)return;CAM[s.did]=Object.assign(CAM[s.did]||{},c);try{localStorage.setItem(CAMK,JSON.stringify(CAM))}catch(e){}}
 function camUI(s){if(s.src!=='cam')return'';const cap=camCap(s);
-  if(!cap)return`<p class="hint camn">Réglages de la caméra (mise au point, exposition, zoom) : impossible dans ce navigateur. Ouvre ShinyDex dans <b>Chrome</b> ou <b>Edge</b> pour les avoir.</p>`;
+  if(!cap)return`<p class="hint camn">Réglages de la caméra (mise au point, exposition, zoom) : impossible dans ce navigateur. Ouvre ShinyDex dans <b>Chrome</b> ou <b>Edge</b> pour les avoir. Image zoomée ou floue ici ? La webcam a peut-être gardé des réglages d’une autre appli : ouvre-la une fois dans ShinyDex sous Chrome ou Edge et ferme la Détection auto, elle reprend ses réglages d’origine.</p>`;
   const g=camGet(s),row=(k,lab,fix,tip)=>{if(!camOk(cap,k))return'';const K=CAMK2[k],man=g[K[0]]==='manual',r=cap[K[1]],v=typeof g[K[1]]==='number'?g[K[1]]:(r.min+r.max)/2;
     return `<div class="camr"><span title="${tip}">${lab}</span><div class="camc"><button class="chip" data-act="camm" data-s="${s.id}" data-k="${k}" data-cm="continuous" aria-pressed="${!man}">Auto</button><button class="chip" data-act="camm" data-s="${s.id}" data-k="${k}" data-cm="manual" aria-pressed="${man}">${fix}</button></div><input type="range" data-camr="${k}" data-s="${s.id}" min="${r.min}" max="${r.max}" step="${r.step||(r.max-r.min)/100}" value="${v}"${man?'':' disabled'} aria-label="${lab}"></div>`};
   const R=row('f','Mise au point','Manuelle','En automatique, la webcam peut chercher la netteté et rendre l’image floue un instant : mets-la en manuel et règle le curseur jusqu’à ce que le texte du jeu soit net.')+row('e','Exposition','Fixe','En automatique, la webcam change sa luminosité quand l’écran flashe : fixe-la pour une image stable.');
@@ -2250,7 +2259,7 @@ async function dtAdd(src){const d=dtCur();
     const n=STR.filter(x=>x.src===src).length+1,s={id:'s'+(++DTN),src,st:o.st,v:o.v,dev:o.dev,did:o.did,name:''};s.name=dtSName(s,n);STR.push(s);dtWatch(s);if(src==='cam'&&CAM[s.did])await camApply(s,CAM[s.did]);
     if(d)dtBind(d,s);dtOf(DET.ui).forEach(x=>{if(!x.s&&x.src===src&&dtMatch(x)===s)dtBind(x,s)});dtTicker();
   }catch(e){toast(dtErr(e))}dtDlg()}
-async function dtDev(sid,devId){const s=dtS(sid);if(!s)return;try{const o=await dtOpenStream('cam',devId),old=s.st;s.st=o.st;s.v.srcObject=null;s.v=o.v;s.dev=o.dev;s.did=o.did;s.name=dtSName(s);dtWatch(s);if(CAM[s.did])await camApply(s,CAM[s.did]);old.getTracks().forEach(t=>t.stop());DS.forEach(d=>{if(d.s===s.id){d.dev=s.dev;d.did=s.did;d.prev=null;d.stw=[]}})}catch(e){toast(dtErr(e))}dtDlg()}
+async function dtDev(sid,devId){const s=dtS(sid);if(!s)return;try{const odid=s.did,o=await dtOpenStream('cam',devId),old=s.st;s.st=o.st;s.v.srcObject=null;s.v=o.v;s.dev=o.dev;s.did=o.did;s.name=dtSName(s);dtWatch(s);if(CAM[s.did])await camApply(s,CAM[s.did]);camOff(old,odid);DS.forEach(d=>{if(d.s===s.id){d.dev=s.dev;d.did=s.did;d.prev=null;d.stw=[]}})}catch(e){toast(dtErr(e))}dtDlg()}
 function dtOpen(h){DET.ui=h.id;DET.zm=1;let L=dtOf(h.id);if(!L.length){const p=DP[h.id]||DP[dtGk(h)];(p?p.ds:[null]).forEach(x=>dtNew(h.id,x));L=dtOf(h.id)}
   L.forEach(d=>{d.test=0;if(!d.s){const s=dtMatch(d);if(s)dtBind(d,s)}});dtGDef(h);if(!L.some(d=>d.id===DET.cur))DET.cur=L[0].id;
   const dl=$('#dlg2');if(!dl.open)dl.showModal();dtDlg()}
