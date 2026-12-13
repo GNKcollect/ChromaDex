@@ -1,7 +1,7 @@
 /* Service worker de ShinyDex : fonctionnement hors ligne.
    Réseau : toujours « no-cache » (le navigateur revérifie auprès du serveur) pour ne jamais figer une ancienne version dans le cache.
-   Pour forcer une mise à jour chez tout le monde, change le numéro de VERSION. */
-const VERSION = 'v162';
+   Pour forcer une mise à jour chez tout le monde, change le numéro de VERSION (= APPV dans index.html, voir NEWS). */
+const VERSION = '1.0.0'; // même numéro que APPV dans index.html
 const CACHE = 'shinydex-' + VERSION;
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png', 'favicon.png', 'p/u.png', 'fonts/fonts.css', 'fonts/bricolage-latin.woff2', 'fonts/bricolage-latin-ext.woff2', 'fonts/upheavtt.ttf', 'det-tick.js', 'lieux.json'];
 
