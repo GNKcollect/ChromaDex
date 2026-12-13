@@ -909,7 +909,7 @@ const MVREN={"Ailes d’Acier":"Aile d’Acier","Ailes d'Acier": "Aile d'Acier",
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let persistAsked=false;
-const keepData=()=>{if(persistAsked)return;persistAsked=true;try{if(navigator.storage&&navigator.storage.persist&&navigator.storage.persisted)navigator.storage.persisted().then(p=>{if(!p)return navigator.storage.persist()}).catch(()=>{})}catch(e){}};
+const keepData=()=>{if(persistAsked)return;persistAsked=true;try{if(navigator.storage&&navigator.storage.persist&&navigator.storage.persisted)navigator.storage.persisted().then(p=>{if(p)return;if(/firefox/i.test(navigator.userAgent))toast('Pour le bon fonctionnement de ShinyDex, Firefox va te demander de conserver tes données : clique sur « Autoriser » et coche « Se souvenir de cette décision ».');return navigator.storage.persist()}).catch(()=>{})}catch(e){}};
 /* Enregistrement impossible (mémoire du navigateur pleine ou bloquée) : on prévient au lieu de perdre les données en silence */
 const lsFail=()=>{if(Date.now()-(lsFail.t||0)<60000)return;lsFail.t=Date.now();setTimeout(()=>toast('⚠ Enregistrement impossible : la mémoire de ce navigateur est pleine ou bloquée. Tes dernières modifications seront perdues si tu recharges la page : exporte tes données maintenant (Sauvegardes › Télécharger un fichier .json).'),350)};
 const save=()=>{build();try{localStorage.setItem(KEY,JSON.stringify(S));localStorage.setItem('shinydex-chg',(+localStorage.getItem('shinydex-chg')||0)+1);localStorage.setItem('shinydex-mt',Date.now());keepData()}catch(e){lsFail()}if(typeof drvSoon==='function')drvSoon()};
