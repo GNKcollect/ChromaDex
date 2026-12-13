@@ -1,11 +1,11 @@
-# Logo ChromaDex
+# Logo PrismaDex
 
-Logo en pixel art dessiné par l'auteur de ChromaDex (ancien nom : ShinyDex) : un carnet avec l'étincelle shiny, « CHROMA » en orange et « DEX » de la couleur du carnet.
+Logo en pixel art dessiné par l'auteur de PrismaDex (anciens noms : ShinyDex, puis ChromaDex) : un carnet avec l'étincelle shiny, « PRISMA » en orange et « DEX » de la couleur du carnet.
 
-- `chromadex-fond-sombre.svg` : carnet et « DEX » en #f4f4f4 (pour un fond sombre).
-- `chromadex-fond-clair.svg` : carnet et « DEX » en #1b1b1b (pour un fond clair).
+- `prismadex-fond-sombre.svg` : carnet et « DEX » en #f4f4f4 (pour un fond sombre).
+- `prismadex-fond-clair.svg` : carnet et « DEX » en #1b1b1b (pour un fond clair).
 - `symbole-fond-*.svg` : le carnet seul, dans un carré.
-- Orange : #ff8c1d. Fichiers = exports Illustrator de l'auteur (14/12/2026, nouveau nom ChromaDex). Dans l'appli, le SVG de l'en-tête en est tiré (classes remplacées par `fill`, cadre resserré au contenu : viewBox `62.95 54.87 1825.25 293.59`).
+- Orange : #ff8c1d. Fichiers = exports Illustrator de l'auteur (14/12/2026, nouveau nom PrismaDex). Dans l'appli, le SVG de l'en-tête en est tiré (classes remplacées par `fill`, cadre resserré au contenu : viewBox `62.95 54.87 1825.25 293.59`).
 
 Dans l'appli : le logo est écrit directement dans `docs/index.html` (en-tête `#home .lgo`, `fill="currentColor"` pour le carnet et « DEX », couleur `--logo` en thème sombre, `--ink` en thème clair ; hauteurs 64 / 48 / 40 / 32 px, multiples de 8 pour des pixels nets). Les images de partage le dessinent avec `lgDraw()`.
 

@@ -1,10 +1,10 @@
-# Version anglaise de ChromaDex
+# Version anglaise de PrismaDex
 
 L'appli est écrite en français. En anglais, `docs/en-data.js` (dictionnaire) et `docs/en.js` (moteur) traduisent **à l'affichage** tout ce que la page montre : textes, infobulles (`title`), `placeholder`, `aria-label`, textes dessinés dans les images de partage (canvas) et listes de saisie (talents, attaques, lieux).
 Les **données restent en français** (captures, parties, shasses, export .json, Google Drive) : un appareil en français et un en anglais partagent les mêmes données. Au moment d'enregistrer une capture, les champs Talent, Attaques et Lieu tapés en anglais sont remis en français (`I18N.back`).
 
 ## Langue
-- Clé `shinydex-lang` (`fr` / `en`). Sans choix : anglais si le navigateur n'est pas en français **et** qu'aucune donnée ChromaDex n'existe encore (les utilisateurs actuels restent en français).
+- Clé `shinydex-lang` (`fr` / `en`). Sans choix : anglais si le navigateur n'est pas en français **et** qu'aucune donnée PrismaDex n'existe encore (les utilisateurs actuels restent en français).
 - Interrupteur à drapeaux `#lgb` (`data-act="lang"`) à côté de l'interrupteur nuit / jour : enregistre la langue et recharge la page.
 - `LG` (langue, petit script en tête de page), `LGL` (`en-US` / `fr-FR`, dates et nombres).
 

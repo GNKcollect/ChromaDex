@@ -1,6 +1,6 @@
 const {chromium}=require('playwright');const fs=require('fs');const D=require('os').tmpdir()+'/';  // lancer depuis docs/ avec le serveur local sur le port 8000
 const store=new Map();let nid=0;const log=[];
-if(process.env.OLD){store.set('old',{name:'ShinyDex',parents:['root'],appProperties:{k:'root'},data:Buffer.alloc(0)});store.set('oldrd',{name:'À lire.txt',parents:['old'],appProperties:{k:'readme',v:'3'},data:Buffer.from('Ce dossier est géré par ShinyDex.')})} // OLD=1 : dossier créé par une ancienne version (nom ShinyDex), doit être renommé ChromaDex
+if(process.env.OLD){store.set('old',{name:'ShinyDex',parents:['root'],appProperties:{k:'root'},data:Buffer.alloc(0)});store.set('oldrd',{name:'À lire.txt',parents:['old'],appProperties:{k:'readme',v:'3'},data:Buffer.from('Ce dossier est géré par ShinyDex.')})} // OLD=1 : dossier créé par une ancienne version (nom ShinyDex), doit être renommé PrismaDex
 async function drive(route){const req=route.request(),u=new URL(req.url()),m=req.method();log.push(m+' '+u.pathname.replace(/\/files\/[^/]+/,'/files/ID'));
   const json=o=>route.fulfill({status:200,contentType:'application/json',body:JSON.stringify(o)});
   const pub=(id,f)=>({id,name:f.name,parents:f.parents,appProperties:f.appProperties});
