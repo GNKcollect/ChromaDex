@@ -1,6 +1,8 @@
-// Cloudflare (Workers, fichiers statiques) : publie le dossier docs/ tel quel, sans build.
+// Cloudflare (Workers) : publie le dossier docs/ tel quel, sans build.
+// worker.js ne sert que pour les lots de sprites p/* (découpage des requêtes « Range »).
 {
   "name": "chromadex",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./docs" }
+  "main": "worker.js",
+  "assets": { "directory": "./docs", "binding": "ASSETS", "run_worker_first": ["/p/*"] }
 }
