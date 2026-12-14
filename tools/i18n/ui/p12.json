@@ -84,5 +84,12 @@
  "en cours": "in progress",
  "rencontres au total": "encounters in total",
  "{} attaques apprenables par {}.": "{} moves learnable by {}.",
- "{} attaques apprenables par {} dans {}.": "{} moves learnable by {} in {}."
+ "{} attaques apprenables par {} dans {}.": "{} moves learnable by {} in {}.",
+ "Clique pour entrer le temps à la main (temps estimé, ex. une shasse commencée avant PrismaDex)": "Click to enter the time by hand (estimated time, e.g. a hunt started before PrismaDex)",
+ "Heures": "Hours",
+ "Minutes": "Minutes",
+ "Chrono modifié": "Timer changed",
+ "Avant la modification du chrono de {} ({})": "Before changing the {} timer ({})",
+ "Temps modifié : {} → {}.": "Time changed: {} → {}.",
+ "min": "min"
 }
