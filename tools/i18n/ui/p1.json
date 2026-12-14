@@ -355,5 +355,9 @@
 "{} shiny déjà dans ta collection rangés sous leur bon stade d’évolution.": "{} shiny already in your collection moved to their right evolution stage.",
 "1 shiny déjà dans ta collection rangé sous son bon stade d’évolution.": "1 shiny already in your collection moved to its right evolution stage.",
 "La sauvegarde ne dit pas à quel stade un Pokémon a été capturé : PrismaDex le devine grâce au niveau de rencontre quand c’est sûr (sinon il propose sa forme actuelle) : vérifie l’encadré orange de chaque Pokémon évolué.": "The save doesn’t say at which stage a Pokémon was caught: PrismaDex guesses it from the met level when it is certain (otherwise it suggests its current form). Check the orange box of each evolved Pokémon.",
-"rencontré niv. {}": "met at Lv. {}"
+"rencontré niv. {}": "met at Lv. {}",
+"Moyenne des IV :": "IV average:",
+"Moyenne des DV :": "DV average:",
+"Moyenne de toutes les stats": "Average of all stats",
+"Moyenne de {} stats sur 6": "Average of {} stats out of 6"
 }
