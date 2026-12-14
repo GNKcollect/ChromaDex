@@ -1416,7 +1416,7 @@ function impAdd(fin){
     m.moves.forEach((x,i)=>e['mv'+i]=x);if(m.org!==m.sp)e.evo=String(m.sp);(S[m.org]||(S[m.org]=[])).push(e);ids.push(e.id)});
   /* shiny déjà importés : rangés sous le bon stade (évolué depuis, ou attrapé avant d’évoluer d’après le niveau de rencontre) */
   let reo=0;IMP.mons.forEach(m=>{if(!m.shiny)return;let o,e;for(const k in S){e=S[k].find(x=>x.imp===m.key);if(e){o=+k;break}}
-    if(!e||!famChain(m.sp).includes(o))return;const g=orgGuess(m),t=g!==m.sp&&famChain(o).includes(g)?g:o,ev=t!==m.sp?String(m.sp):undefined;
+    if(!e||ids.includes(e.id)||mgd.includes(e.id)||!famChain(m.sp).includes(o))return;const g=orgGuess(m),t=g!==m.sp&&famChain(o).includes(g)?g:o,ev=t!==m.sp?String(m.sp):undefined;
     if(t===o&&e.evo===ev)return;if(t!==o){S[o]=S[o].filter(x=>x!==e);if(!S[o].length)delete S[o];(S[t]=S[t]||[]).push(e)}if(ev)e.evo=ev;else delete e.evo;e.isp=String(m.sp);reo++});
   IMP.added=ids;IMP.merged=mgd;save();render();
   if(reo)setTimeout(()=>toast(reo>1?reo+' shiny déjà dans ta collection rangés sous leur bon stade d’évolution.':'1 shiny déjà dans ta collection rangé sous son bon stade d’évolution.'),2600);
