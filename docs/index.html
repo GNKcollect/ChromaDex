@@ -1553,8 +1553,8 @@ function sbHash(){const h=location.hash.slice(1);if(!/(^|&)(access_token|error)=
   if(!lss0('shinydex-sbret'))return 0;
   if(q.get('error')){try{localStorage.removeItem('shinydex-sbret')}catch(e){}}
   if(q.get('error')){const ec=q.get('error_code')||'',ed=(q.get('error_description')||q.get('error')).replace(/\+/g,' ');toast(/identity_already_exists|already linked/i.test(ec+ed)?'Ce compte est déjà relié à un autre profil PrismaDex : connecte-toi avec lui et supprime ce compte-là d’abord.':/manual_linking_disabled|linking.*disabled/i.test(ec+ed)?'Relier des comptes n’est pas encore activé.':'Connexion impossible : '+ed.slice(0,120));return 1}
-  SB={at:q.get('access_token'),rt:q.get('refresh_token')||'',exp:Date.now()+(+q.get('expires_in')||3600)*1000};sbSave();
-  sbUser().then(sbMine).then(()=>{if(lss0('shinydex-sbret')){try{localStorage.removeItem('shinydex-sbret')}catch(e){}openProfile()}}).catch(()=>toast('Connexion impossible : réessaie dans un moment.'));return 1}
+  const o=SB;SB={at:q.get('access_token'),rt:q.get('refresh_token')||'',exp:Date.now()+(+q.get('expires_in')||3600)*1000};sbSave();
+  sbUser().then(()=>{if(o&&o.auto&&o.uid===SB.uid){SB.auto=true;sbSave()}}).then(sbMine).then(()=>{if(lss0('shinydex-sbret')){try{localStorage.removeItem('shinydex-sbret')}catch(e){}openProfile()}}).catch(()=>toast('Connexion impossible : réessaie dans un moment.'));return 1}
 /* mon compte : services reliés (identities) et nom ; relier Twitch remplit la chaîne Twitch */
 async function sbUser(){const u=await sbReq('/auth/v1/user'),m=u.user_metadata||{};SB.uid=u.id;SB.prov=(u.app_metadata||{}).provider||'';SB.who=clStr(String(m.full_name||m.name||m.preferred_username||m.user_name||'')).slice(0,40);
   SB.ids=(u.identities||[]).filter(i=>SBP.some(x=>x[0]===i.provider)).map(i=>({p:i.provider,id:String(i.identity_id||i.id||''),n:clStr(String((i.identity_data||{}).nickname||(i.identity_data||{}).preferred_username||(i.identity_data||{}).full_name||(i.identity_data||{}).name||'')).slice(0,40)}));
