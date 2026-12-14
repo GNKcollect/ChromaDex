@@ -46,11 +46,15 @@ function bgDark(){var t=document.documentElement.getAttribute('data-theme');retu
 function bgSvg(id,col,op,blur){var m=BGM[id],T=m.t,g='';m.o.forEach(function(p){g+='<g transform="translate('+p[0]+' '+p[1]+') scale('+m.k+')">'+m.d+'</g>'});
   return '<svg xmlns="http://www.w3.org/2000/svg" width="'+T+'" height="'+T+'" viewBox="0 0 '+T+' '+T+'">'+(blur?'<defs><filter id="b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="'+blur+'"/></filter></defs>':'')+'<g fill="'+col+'" fill-opacity="'+op+'"'+(blur?' filter="url(#b)"':'')+(m.px?' shape-rendering="crispEdges"':'')+'>'+g+'</g></svg>'}
 function bgUrl(s){return "url('data:image/svg+xml,"+encodeURIComponent(s).replace(/'/g,'%27')+"')"}
-function bgApply(){var r=document.documentElement.style,id=bgCur();if(id==='none'){r.setProperty('--gpat','none');r.setProperty('--gpatb','none');return}
-  var d=bgDark(),c=d?'#fff':'#000',m=BGM[id],o=m.px?1:1.3,n=bgApply.n=(bgApply.n||0)+1,a=bgSvg(id,c,(d?.026:.024)*o,0),b=bgSvg(id,c,(d?.036:.03)*o,7);r.setProperty('--gts',m.t+'px');r.setProperty('--gpat',bgUrl(a));r.setProperty('--gpatb',bgUrl(b));bgPng('--gpat',a,m.t,n);bgPng('--gpatb',b,m.t,n)}
+function bgApply(){var r=document.documentElement.style,id=bgCur();if(id==='none'){r.setProperty('--gpat','none');r.setProperty('--gpatb','none');hxApply();return}
+  var d=bgDark(),c=d?'#fff':'#000',m=BGM[id],o=m.px?1:1.3,n=bgApply.n=(bgApply.n||0)+1,a=bgSvg(id,c,(d?.026:.024)*o,0),b=bgSvg(id,c,(d?.036:.03)*o,7);r.setProperty('--gts',m.t+'px');r.setProperty('--gpat',bgUrl(a));r.setProperty('--gpatb',bgUrl(b));bgPng('--gpat',a,m.t,n);bgPng('--gpatb',b,m.t,n);hxApply()}
 /* Le SVG (surtout flouté) était redessiné sans cesse au défilement (saccades, surtout Firefox) : même tuile convertie une fois en image PNG. */
 function bgPng(v,s,T,n){var im=new Image();im.onload=function(){try{var k=Math.min(2,Math.ceil(window.devicePixelRatio||1)),cv=document.createElement('canvas');cv.width=cv.height=T*k;cv.getContext('2d').drawImage(im,0,0,T*k,T*k);
   cv.toBlob(function(bl){if(!bl||bgApply.n!==n)return;var U=bgPng.u||(bgPng.u={}),u=URL.createObjectURL(bl);document.documentElement.style.setProperty(v,"url('"+u+"')");if(U[v])URL.revokeObjectURL(U[v]);U[v]=u},'image/png')}catch(e){}};im.src='data:image/svg+xml,'+encodeURIComponent(s)}
+/* Firefox : halo qui défile (pas de calque fixe), répété tous les 100vh ; chaque dégradé copié 1 écran plus haut et plus bas pour que les répétitions se raccordent sans couture */
+function hxApply(){try{if(!CSS.supports('-moz-appearance','none'))return;var e=document.documentElement,g=getComputedStyle(e).getPropertyValue('--ghalo').match(/radial-gradient\((?:[^()]|\([^()]*\))*\)/g);if(!g)return;var o=[];
+  g.forEach(function(x){[0,-100,100].forEach(function(k){o.push(x.replace(/at\s+(\S+)\s+(-?[\d.]+)%/,function(m,a,b){return 'at '+a+' '+(+b+k)+'%'}))})});e.style.setProperty('--ghalof',o.join(','))}catch(x){}}
+document.addEventListener('DOMContentLoaded',hxApply);
 try{bgApply();matchMedia('(prefers-color-scheme: dark)').addEventListener('change',bgApply)}catch(e){}
 </script>
 <style>
@@ -130,7 +134,7 @@ img{image-rendering:pixelated}.hsp{position:relative;outline:0}.hsp img{image-re
 @media (max-width:480px){.sg{grid-template-columns:repeat(3,1fr)}}
 .mvg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mv{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:12px;margin:6px 4px 0 0;background:var(--bg)}
 .mvt{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.mva{flex-direction:row;align-items:center;gap:6px;color:var(--ink)}.mva input{width:auto}
-.svb{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 12px;background:var(--bg);line-height:1.5}.svb.ok{background:var(--accbg);border-color:transparent}.svb input{margin-top:6px;width:100%}.cred{max-width:none!important}.cred .seo{max-width:1200px;margin:24px auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 32px;text-align:left;font-size:13px}.cred .seo h2{grid-column:1/-1;margin:0;font-size:20px;text-align:left;color:var(--ink)}.cred .seo p{margin:0}@media (max-width:800px){.cred .seo{grid-template-columns:1fr}}/* présentation lisible par Google */
+.svb{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 12px;background:var(--bg);line-height:1.5}.svb.ok{background:var(--accbg);border-color:transparent}.svb input{margin-top:6px;width:100%}.cred{max-width:none!important}.cred .seo{max-width:1560px;margin:24px auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 72px;text-align:left;font-size:13px}.cred .seo h2{grid-column:1/-1;margin:0;font-size:20px;text-align:left;color:var(--ink)}.cred .seo p{margin:0}@media (max-width:800px){.cred .seo{grid-template-columns:1fr;gap:14px}}/* présentation lisible par Google */
 .cred .lnks{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 28px;margin:0 0 10px}.lnks .lnk{margin:0}
 #dlg2 .nws .nwi{margin:0 0 var(--s4)}#dlg2 .nwv{margin:0 0 var(--s5)}#dlg2 .nwv h3{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:0 0 var(--s2);font-family:var(--font-titre);font-size:20px;font-weight:400;color:var(--acc)}#dlg2 .nwv h3 span{font-family:var(--font);font-size:13px;color:var(--mut)}#dlg2 .nwv ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:var(--s2)}#dlg2 .nwv li{line-height:1.5}
 .rem.drk,.rem.ins{background:color-mix(in srgb,#3b8bff 14%,var(--panel));border-color:color-mix(in srgb,#3b8bff 55%,transparent);color:var(--ink)}
@@ -686,10 +690,10 @@ html.ns .spw.nsp>*{filter:none!important}
 .hug .hu .spw .hsp .an,.ch .spw .hsp .an{box-sizing:content-box;padding:18px}
 /* ===== Firefox seulement : défilement fluide (mesuré dans Firefox 162 : pire image ~240 ms → ~80 ms).
    Firefox re-mélange à chaque image tout ce qui est translucide au-dessus d'un calque fixe : le halo de couleur défile donc avec la page
-   (en haut seulement : répété, il faisait des coutures), et les cartes perdent leur ombre floue (le verre et le flou restent). */
+   (répété tous les 100vh, raccordé sans couture par hxApply()), et les cartes perdent leur ombre floue (le verre et le flou restent). */
 @supports (-moz-appearance:none){
-  html{min-height:100%;background-image:var(--ghalo),var(--gpat);background-size:100% min(100%,300vh),100% min(100%,300vh),100% min(100%,300vh),100% min(100%,300vh),var(--gts,320px) var(--gts,320px);background-repeat:no-repeat,no-repeat,no-repeat,no-repeat,repeat}/* --ghalo = 4 dégradés */
-  body::before{display:none}
+  body{position:relative;min-height:100vh}
+  body::before{position:absolute;background-image:var(--ghalof,none);background-size:100% 100vh;background-repeat:repeat-y}/* --ghalof : hxApply() */
   html .grid .card,html .vit .card{--gsh:inset 0 1px 0 rgba(255,255,255,.14)}
   html .side{--gsh:inset 0 1px 0 rgba(255,255,255,.14);--gbsh:inset 0 1px 0 rgba(255,255,255,.08)}/* panneau collé : ombres floues redessinées au défilement */
 }
