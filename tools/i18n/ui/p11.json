@@ -6,5 +6,7 @@
 "Afficher « À shasser »": "Show “To hunt”",
 "(au survol d’une carte pas encore capturée, ou dans sa fiche) lance une shasse en un clic.": "button (when hovering a card you haven’t caught yet, or in its page) starts a hunt in one click.",
 "Aller tout en bas": "Go to the bottom",
-"ne garde que ce qu’il te reste (avec Génération et Type pour affiner). Le bouton": "keeps only what you still need (use Generation and Type to narrow it down). The"
+"ne garde que ce qu’il te reste (avec Génération et Type pour affiner). Le bouton": "keeps only what you still need (use Generation and Type to narrow it down). The",
+"Infos manquantes ou à vérifier": "Missing info or to check",
+"« À vérifier » = différence avec la sauvegarde importée, ou stats incompatibles avec les IV.": "“To check” = difference with the imported save, or stats that don’t match the IVs."
 }
