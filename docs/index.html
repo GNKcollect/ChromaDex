@@ -961,7 +961,7 @@ let persistAsked=false;
 const keepData=()=>{if(persistAsked)return;persistAsked=true;try{if(navigator.storage&&navigator.storage.persist&&navigator.storage.persisted)navigator.storage.persisted().then(p=>{if(p)return;if(/firefox/i.test(navigator.userAgent))toast('Pour le bon fonctionnement de PrismaDex, Firefox va te demander de conserver tes données : clique sur « Autoriser » et coche « Se souvenir de cette décision ».');return navigator.storage.persist()}).catch(()=>{})}catch(e){}};
 /* Enregistrement impossible (mémoire du navigateur pleine ou bloquée) : on prévient au lieu de perdre les données en silence */
 const lsFail=()=>{if(Date.now()-(lsFail.t||0)<60000)return;lsFail.t=Date.now();setTimeout(()=>toast('⚠ Enregistrement impossible : la mémoire de ce navigateur est pleine ou bloquée. Tes dernières modifications seront perdues si tu recharges la page : exporte tes données maintenant (Mes données › Télécharger un fichier .json).'),350)};
-const save=()=>{build();if(RO)return;try{localStorage.setItem(KEY,JSON.stringify(S));localStorage.setItem('shinydex-chg',(+localStorage.getItem('shinydex-chg')||0)+1);localStorage.setItem('shinydex-mt',Date.now());keepData()}catch(e){lsFail()}if(typeof drvSoon==='function')drvSoon()};
+const save=()=>{build();if(RO)return;try{localStorage.setItem(KEY,JSON.stringify(S));localStorage.setItem('shinydex-chg',(+localStorage.getItem('shinydex-chg')||0)+1);localStorage.setItem('shinydex-mt',Date.now());keepData()}catch(e){lsFail()}if(typeof drvSoon==='function'){drvSoon();sbSoon()}};
 const fmt=d=>{const x=new Date(d);return isNaN(x)?'':x.toLocaleString(LGL,{dateStyle:'medium',timeStyle:'short'})};
 const nowLocal=()=>new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,16);
 const SK='shinydex-saves-v1';let SV=[],svf='';
@@ -1313,7 +1313,7 @@ function avFit(){const b=$('#av'),h=document.querySelector('.hlt'),hd=document.q
 try{addEventListener('resize',avFit)}catch(e){}
 try{addEventListener('DOMContentLoaded',()=>{avFit();const h=document.querySelector('.hlt');if(h&&window.ResizeObserver)new ResizeObserver(avFit).observe(h)})}catch(e){}
 function avUI(){const on=!!AV;document.querySelectorAll('.av').forEach(b=>{b.classList.toggle('on',on);b.title=b.id==='av'?'Ton profil : photo, pseudo, fond':on?'Ta photo de profil : clique pour la changer':'Ajouter une photo de profil';const i=b.querySelector('img');if(i){i.hidden=!on;if(on)i.src=AV;else i.removeAttribute('src')}})}
-function setAV(v,quiet){v=clAV(v);if(v===AV)return;AV=v;lss('shinydex-avatar',v);if(!quiet){lss(MT,Date.now());drvSoon()}avUI()}
+function setAV(v,quiet){v=clAV(v);if(v===AV)return;AV=v;lss('shinydex-avatar',v);if(!quiet){lss(MT,Date.now());drvSoon();sbSoon()}avUI()}
 async function avLoad(f){if(!f)return;if(!/^image\//.test(f.type)||f.size>20e6)return toast('Choisis une image (JPEG, PNG, WebP…).');
   try{const u=URL.createObjectURL(f),im=new Image();im.src=u;await im.decode();URL.revokeObjectURL(u);const w=im.naturalWidth,h=im.naturalHeight,N=256;
     /* image avec transparence (sprite PNG…) : on enlève les bords vides, puis on la centre entière avec une marge ; sinon recadrage carré au centre */
@@ -1529,7 +1529,8 @@ function drvAuth(){return gis().then(()=>new Promise((res,rej)=>{DRV.ask={res,re
 function popAt(f){const a=String(f||'').split(',').map(x=>x.trim()).filter(x=>x&&!/^(left|top|screenX|screenY)=/i.test(x)),g=k=>+(a.find(x=>x.toLowerCase().startsWith(k+'='))||'').split('=')[1]||0,w=g('width')||500,h=g('height')||600;
   return a.filter(x=>!/^(width|height)=/i.test(x)).concat('width='+w,'height='+h,'left='+Math.round(screenX+(outerWidth-w)/2),'top='+Math.round(screenY+(outerHeight-h)/2)).join(',')}
 async function gfetch(method,url,body,type){const r=await fetch(url,{method,headers:Object.assign({Authorization:'Bearer '+DRV.tok},type?{'Content-Type':type}:{}),body});if(r.status===401||r.status===403){DRV.tok='';throw new Error('auth')}if(!r.ok)throw new Error('Drive '+r.status);return r}
-let drvT=0;function drvSoon(){sbSoon();if(!drvOn())return;drvUI();clearTimeout(drvT);drvT=setTimeout(()=>drvSync(),3000)}
+addEventListener('storage',e=>{if(RO||![KEY,SK,HUK].includes(e.key))return;try{S=clS(JSON.parse(localStorage.getItem(KEY)||'{}'));SV=clA(JSON.parse(localStorage.getItem(SK)||'[]'));HU=clHU(JSON.parse(localStorage.getItem(HUK)||'[]'))}catch(x){return}UNDO=null;build();render();head();clearTimeout(stT);stT=setTimeout(()=>toast('Données mises à jour depuis un autre onglet de PrismaDex.'),400)});let stT=0;
+let drvT=0;function drvSoon(){if(!drvOn())return;drvUI();clearTimeout(drvT);drvT=setTimeout(()=>drvSync(),3000)}
 /* ===== Profil public (Supabase, tools/supabase/README.md) =====
    Connexion Google / Discord / Twitch (flux « implicit » : jetons dans le # de l’adresse au retour), publication d’une copie
    choisie de ses captures (pubData) dans la table profiles, page publique /u/<adresse> en lecture seule (RO, script de tête).
@@ -1549,6 +1550,8 @@ async function sbReq(path,opt){opt=opt||{};const tk=opt.anon?'':await sbTok();co
 function sbIn(p){if(!SBP.some(x=>x[0]===p))return;lss('shinydex-sbret','1');location.href=`${SBU}/auth/v1/authorize?provider=${p}&redirect_to=${encodeURIComponent(location.origin+'/')}`}
 /* retour de la connexion : #access_token=…&refresh_token=…&expires_in=… (ou #error=…) */
 function sbHash(){const h=location.hash.slice(1);if(!/(^|&)(access_token|error)=/.test(h))return 0;const q=new URLSearchParams(h);history.replaceState(null,'',location.pathname+location.search);
+  if(!lss0('shinydex-sbret'))return 0;
+  if(q.get('error')){try{localStorage.removeItem('shinydex-sbret')}catch(e){}}
   if(q.get('error')){const ec=q.get('error_code')||'',ed=(q.get('error_description')||q.get('error')).replace(/\+/g,' ');toast(/identity_already_exists|already linked/i.test(ec+ed)?'Ce compte est déjà relié à un autre profil PrismaDex : connecte-toi avec lui et supprime ce compte-là d’abord.':/manual_linking_disabled|linking.*disabled/i.test(ec+ed)?'Relier des comptes n’est pas encore activé.':'Connexion impossible : '+ed.slice(0,120));return 1}
   SB={at:q.get('access_token'),rt:q.get('refresh_token')||'',exp:Date.now()+(+q.get('expires_in')||3600)*1000};sbSave();
   sbUser().then(sbMine).then(()=>{if(lss0('shinydex-sbret')){try{localStorage.removeItem('shinydex-sbret')}catch(e){}openProfile()}}).catch(()=>toast('Connexion impossible : réessaie dans un moment.'));return 1}
@@ -1565,20 +1568,23 @@ function pubData(o){const s={};for(const k in S){s[k]=S[k].map(e=>{const x={id:e
   if(o.iv){for(let i=0;i<6;i++){x['iv'+i]=e['iv'+i];x['ev'+i]=e['ev'+i];x['s'+i]=e['s'+i]}for(let i=0;i<4;i++)x['mv'+i]=e['mv'+i]}
   for(const j in x)if(x[j]===undefined||x[j]==='')delete x[j];return x})}return{v:1,s}}
 async function sbPush(quiet){const slug=SB.slug;if(!slugOk(slug))throw new Error('slug');
-  await sbReq('/rest/v1/profiles?on_conflict=id',{method:'POST',h:{Prefer:'resolution=merge-duplicates,return=minimal'},body:{id:SB.uid,slug,name:PS||slug,avatar:SBO.av&&AV?AV:null,twitch:SB.tw||null,data:pubData(SBO),public:true}});
-  SB.pub=true;SB.at0=Date.now();sbSave();if(!quiet)toast('Profil publié : prismadex.app/u/'+slug)}
+  await sbReq('/rest/v1/profiles?on_conflict=id',{method:'POST',h:{Prefer:'resolution=merge-duplicates,return=minimal'},body:Object.assign(sbBody(),{id:SB.uid,slug,name:PS||slug,public:true})});
+  SB.pub=true;SB.auto=true;SB.at0=Date.now();sbSave();if(!quiet)toast('Profil publié : prismadex.app/u/'+slug)}
 /* profil publié : mis à jour tout seul quelques secondes après chaque changement (appelé par drvSoon) */
-let sbT=0;function sbSoon(){if(RO||!SB||!SB.pub||!SB.uid)return;clearTimeout(sbT);sbT=setTimeout(()=>sbPush(1).catch(()=>{}),8000)}
+let sbT=0;function sbSoon(){if(RO||!SB||!SB.auto||!SB.pub||!SB.uid)return;clearTimeout(sbT);sbT=setTimeout(()=>sbUpd().catch(()=>{}),8000)}
+/* mise à jour automatique : ne touche ni l’adresse ni le choix « public » (retiré du public ailleurs = rien n’est renvoyé) */
+const sbBody=()=>({name:PS||SB.slug,avatar:SBO.av&&AV?AV:null,twitch:SB.tw||null,data:pubData(SBO)});
+async function sbUpd(){await sbReq(`/rest/v1/profiles?id=eq.${SB.uid}&public=eq.true`,{method:'PATCH',h:{Prefer:'return=minimal'},body:sbBody()})}
 const sbUrl=()=>'https://prismadex.app/u/'+SB.slug;
 function sbBox(){const H='<h3 class="sbh">Profil public</h3>';
   if(!SB||!SB.uid)return H+`<p class="hint">Partage ton Pokédex shiny avec un lien : <b>prismadex.app/u/ton-pseudo</b>, en lecture seule. La connexion sert seulement à publier : tes données restent dans ce navigateur, et seul ce que tu choisis est envoyé.</p><div class="row sbp">${SBP.map(([k,l])=>`<button class="btn" data-act="sbin" data-p="${k}">${sbIco(k)}Se connecter avec ${l}</button>`).join('')}</div>`;
   const pl=(SBP.find(x=>x[0]===SB.prov)||[,'ton compte'])[1],ck=(k,l)=>`<label class="sbc"><input type="checkbox" data-sbo="${k}"${SBO[k]?' checked':''}> ${l}</label>`;
   const ids=SB.ids||[],lk=SBP.map(([k,l])=>{const i=ids.find(x=>x.p===k);return i?`<span class="sbl on">${sbIco(k)}✓ ${l}${i.n?' <small>'+esc(i.n)+'</small>':''}${ids.length>1?`<button type="button" class="btn" data-act="sbunl" data-id="${esc(i.id)}" data-l="${l}">Retirer</button>`:''}</span>`:`<button type="button" class="btn" data-act="sblink" data-p="${k}">${sbIco(k)}Relier ${l}</button>`}).join('');
-  return H+`<p class="hint sbin">${sbIco(SB.prov)}Connecté avec ${esc(pl)}${SB.who?' ('+esc(SB.who)+')':''}.${SB.pub?' Ton profil est <b>public</b> et se met à jour tout seul.':''}</p>
+  return H+`<p class="hint sbin">${sbIco(SB.prov)}Connecté avec ${esc(pl)}${SB.who?' ('+esc(SB.who)+')':''}.${SB.pub?SB.auto?' Ton profil est <b>public</b> et se met à jour tout seul depuis cet appareil.':' Ton profil est <b>public</b>. Clique sur « Mettre à jour » pour y envoyer les captures de cet appareil (il se mettra ensuite à jour tout seul d’ici).':''}</p>
   <div class="sbf"><b>Comptes reliés</b><span class="hint">Relie tes autres comptes : n’importe lequel t’ouvrira ensuite ce même profil.</span><div class="row sbp">${lk}</div></div>
   <label class="sf">Adresse de ton profil<span class="sbu"><span>prismadex.app/u/</span><input id="sbslug" value="${esc(SB.slug||slugOf(PS))}" maxlength="24" spellcheck="false" aria-label="Adresse de ton profil"></span></label>
   <label class="sf">Ta chaîne Twitch (facultatif)<input id="sbtw" value="${esc(SB.tw||'')}" maxlength="25" placeholder="ton_pseudo_twitch" spellcheck="false"></label>
-  <div class="sbo"><b>Ce qui est visible</b><span class="hint">Toujours : tes Pokémon shiny, jeu, Poké Ball, sexe, forme.</span><div class="sbg">${ck('dt','Dates de capture')}${ck('enc','Rencontres et méthode')}${ck('place','Lieux')}${ck('nick','Surnoms')}${ck('av','Photo de profil')}${ck('iv','IV, EV, stats et attaques')}</div><span class="hint">Jamais : les noms de tes parties, ton nom de dresseur ni tes shasses en cours.</span></div>
+  <div class="sbo"><b>Ce qui est visible</b><span class="hint">Toujours : tes Pokémon shiny, jeu, Poké Ball, sexe, forme, talent, nature et niveau.</span><div class="sbg">${ck('dt','Dates de capture')}${ck('enc','Rencontres et méthode')}${ck('place','Lieux')}${ck('nick','Surnoms')}${ck('av','Photo de profil')}${ck('iv','IV, EV, stats et attaques')}</div><span class="hint">Jamais : les noms de tes parties, ton nom de dresseur ni tes shasses en cours.</span></div>
   <div class="row sbp"><button class="btn pri" data-act="sbpub">${SB.pub?'Mettre à jour':'Publier mon profil'}</button>${SB.pub&&SB.slug?`<a class="btn" href="/u/${esc(SB.slug)}" target="_blank" rel="noopener">Voir mon profil</a><button class="btn" data-act="sbcopy">Copier le lien</button><button class="btn" data-act="sbhide">Retirer du public</button>`:''}</div>
   <p class="msg" id="sbm"></p><div class="row sbp sbx"><button class="btn" data-act="sbout">Se déconnecter</button><button class="btn del" data-act="sbdel">Supprimer mon compte</button></div>`}
 async function sbAct(a,t){const m=$('#sbm'),say=(x,bad)=>{if(m){m.style.color=bad?'var(--bad)':'';m.textContent=x}};
@@ -1588,8 +1594,8 @@ async function sbAct(a,t){const m=$('#sbm'),say=(x,bad)=>{if(m){m.style.color=ba
   if(a==='sbpub'){const s=slugOf($('#sbslug').value),tw=$('#sbtw').value.trim().replace(/^@/,'');if(!slugOk(s))return say('Adresse : 3 à 24 lettres sans accent, chiffres, - ou _.',1);if(tw&&!/^[A-Za-z0-9_]{3,25}$/.test(tw))return say('Chaîne Twitch : le pseudo seulement (lettres, chiffres, _).',1);
     const old=SB.slug;SB.slug=s;SB.tw=tw;say('Envoi…');try{await sbPush()}catch(e){SB.slug=old;sbSave();throw e}return profRef()}
   if(a==='sbcopy'){await navigator.clipboard.writeText(sbUrl());return say('Lien copié : '+sbUrl())}
-  if(a==='sbhide'){await sbReq(`/rest/v1/profiles?id=eq.${SB.uid}`,{method:'PATCH',h:{Prefer:'return=minimal'},body:{public:false}});SB.pub=false;sbSave();toast('Ton profil n’est plus public.');return profRef()}
-  if(a==='sbout'){SB=null;sbSave();toast('Déconnecté. Ton profil public reste en ligne s’il était publié.');return profRef()}
+  if(a==='sbhide'){await sbReq(`/rest/v1/profiles?id=eq.${SB.uid}`,{method:'PATCH',h:{Prefer:'return=minimal'},body:{public:false}});SB.pub=false;SB.auto=false;sbSave();toast('Ton profil n’est plus public.');return profRef()}
+  if(a==='sbout'){await sbReq('/auth/v1/logout',{method:'POST'}).catch(()=>{});SB=null;sbSave();toast('Déconnecté. Ton profil public reste en ligne s’il était publié.');return profRef()}
   if(a==='sbdel'){if(t.dataset.ok!=='1'){t.dataset.ok='1';t.textContent='Confirmer ? (compte et profil effacés)';return}await sbReq('/rest/v1/rpc/delete_me',{method:'POST',body:{}});SB=null;sbSave();toast('Compte supprimé, profil public effacé.');return profRef()}
   }catch(e){say(e.status===409||(e.j&&e.j.code==='23505')?'Cette adresse est déjà prise : choisis-en une autre.':e.message==='session'?'Ta connexion a expiré : reconnecte-toi.':'Ça n’a pas marché, réessaie dans un moment.',1);if(e.message==='session')profRef()}}
 document.addEventListener('change',ev=>{const k=ev.target.dataset&&ev.target.dataset.sbo;if(!k)return;SBO[k]=ev.target.checked?1:0;lss('shinydex-pubopt',JSON.stringify(SBO));sbSoon()});
@@ -1690,7 +1696,7 @@ function drvBox(){
   return `<div class="pn drb on"><h3>☁ Google Drive · connecté</h3><p style="margin:0 0 10px">${DRV.who?'Compte <b>'+esc(DRV.who)+'</b><br>':''}${DRV.busy?'Synchronisation en cours…':drvSynced()?'✓ Tout est enregistré dans ton Drive'+(lsn(DSY)?' (dernière modification : '+fmtDT(lsn(DSY))+')':'')+'.':'Des modifications attendent d’être envoyées.'}${DRV.err?`<br><span style="color:var(--bad)">${esc(DRV.err)}</span>`:''}</p><p class="hint" style="margin:0 0 10px">Google demande de reconfirmer l’accès environ une fois par heure : s’il le faut, un bouton « ☁ Synchroniser Drive » apparaît en haut de la page.</p><div class="row" style="gap:10px"><button class="btn" data-act="drvsync">Synchroniser maintenant</button>${lss0('shinydex-droot')?`<a class="btn" href="https://drive.google.com/drive/folders/${encodeURIComponent(lss0('shinydex-droot'))}" target="_blank" rel="noopener">Ouvrir le dossier PrismaDex</a>`:''}<button class="btn" data-act="drvoff">Déconnecter</button></div></div>`}
 
 /* pseudo : affiché dans l'en-tête seulement (le nom des parties garde le nom du dresseur entré dans chaque jeu) */
-function setPseudo(v,quiet){v=clPS(String(v||'').replace(/\s+/g,' ').trim());if(v===PS)return;PS=v;lss('shinydex-pseudo',v);if(!quiet){saveSV()}head();render()}
+function setPseudo(v,quiet){v=clPS(String(v||'').replace(/\s+/g,' ').trim());if(v===PS)return;PS=v;lss('shinydex-pseudo',v);if(!quiet){saveSV();sbSoon()}head();render()}
 /* première visite : on demande le pseudo une seule fois (« Plus tard » ne redemande pas) */
 /* Préférences proposées à la première visite (fenêtre du pseudo) : thème nuit / jour et façon de compter, appliqués tout de suite */
 /* Restauration d'un fichier .json exporté par PrismaDex (remplace tout ; point de restauration avant). Lève une erreur si le format est mauvais. */
@@ -3029,7 +3035,8 @@ function loadU(){return fetch('p/u.png').then(r=>{if(!r.ok)throw 0;return r.arra
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
   /* Nouvelle version publiée : dès que le nouveau service worker prend la main, on recharge une fois la page */
   const hadSW=!!navigator.serviceWorker.controller;let rl=false;
-  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(hadSW&&!rl){rl=true;location.reload()}});
+  const rlGo=()=>{if(document.querySelector('dialog[open]')||STR.length)return setTimeout(rlGo,3000);location.reload()};
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(hadSW&&!rl){rl=true;rlGo()}});
   window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{r.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')r.update().catch(()=>{})})}).catch(()=>{}))}
 /* ===== Bouton « retour » (souris, navigateur, téléphone) =====
    Chaque fenêtre ouverte et chaque changement de page (Pokédex, Vitrine, À shasser, En cours, statistiques) ajoute une étape

@@ -15,11 +15,32 @@ export default {
     }
     const m = /^bytes=(\d+)-(\d+)$/.exec(req.headers.get('Range') || '');
     if (!m || r.status !== 200 || req.method !== 'GET') return r;
-    const b = await r.arrayBuffer(), a = +m[1], e = Math.min(+m[2], b.byteLength - 1);
-    if (a > e) return new Response(null, { status: 416, headers: { 'Content-Range': 'bytes */' + b.byteLength } });
-    const h = new Headers(r.headers);
-    h.set('Content-Range', 'bytes ' + a + '-' + e + '/' + b.byteLength);
-    h.delete('Content-Length');
-    return new Response(b.slice(a, e + 1), { status: 206, headers: h });
+    const n = +(r.headers.get('Content-Length') || 0), a = +m[1];
+    if (!n) { // taille inconnue : on lit tout (ancienne méthode)
+      const b = await r.arrayBuffer(), e = Math.min(+m[2], b.byteLength - 1);
+      return part(r, a <= e ? b.slice(a, e + 1) : null, a, e, b.byteLength);
+    }
+    const e = Math.min(+m[2], n - 1);
+    if (a > e) { r.body.cancel(); return part(r, null, a, e, n); }
+    // lecture au fil de l'eau : on s'arrête dès que le morceau voulu est passé (un lot fait jusqu'à 9 Mo)
+    const out = new Uint8Array(e - a + 1), rd = r.body.getReader();
+    let pos = 0, got = 0;
+    while (got < out.length) {
+      const { done, value } = await rd.read(); if (done) break;
+      const s = Math.max(a - pos, 0), t = Math.min(value.length, e + 1 - pos);
+      if (t > s) { out.set(value.subarray(s, t), got); got += t - s; }
+      pos += value.length;
+    }
+    rd.cancel().catch(() => {});
+    return part(r, got === out.length ? out : out.subarray(0, got), a, a + got - 1, n);
   }
 };
+
+// Réponse 206 (morceau) ou 416 (morceau hors du fichier).
+function part(r, body, a, e, total) {
+  if (!body) return new Response(null, { status: 416, headers: { 'Content-Range': 'bytes */' + total } });
+  const h = new Headers(r.headers);
+  h.set('Content-Range', 'bytes ' + a + '-' + e + '/' + total);
+  h.delete('Content-Length');
+  return new Response(body, { status: 206, headers: h });
+}

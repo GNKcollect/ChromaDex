@@ -1,15 +1,23 @@
 /* Service worker de PrismaDex : fonctionnement hors ligne.
    Réseau : toujours « no-cache » (le navigateur revérifie auprès du serveur) pour ne jamais figer une ancienne version dans le cache.
    Pour forcer une mise à jour chez tout le monde, change VERSION à CHAQUE publication : APPV d'index.html + « -n » (compteur caché, ex. 1.1.0-2). APPV (numéro visible) ne change que pour une vraie nouveauté (voir NEWS). */
-const VERSION = '1.6.0'; // = APPV d'index.html (+ « -n » pour les petites retouches, invisible)
+const VERSION = '1.6.0-1'; // = APPV d'index.html (+ « -n » pour les petites retouches, invisible)
 const CACHE = 'shinydex-' + VERSION;
+// Sprites, sons, polices, cartouches : presque jamais modifiés, gardés d'une version à l'autre (sinon tout était retéléchargé à chaque publication).
+// Si on change un fichier de ces dossiers SANS changer son nom, monter ce numéro.
+const ASSETS = 'shinydex-assets-1';
+const isA = u => /^\/(p|k|s|c|son|fonts)\//.test(new URL(u, location.href).pathname);
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png?v=2', 'icon-512.png?v=2', 'icon-maskable-512.png?v=2', 'apple-touch-icon.png?v=2', 'favicon.png?v=2', 'favicon.svg?v=2', 'p/u.png', 'fonts/fonts.css', 'fonts/bricolage-latin.woff2', 'fonts/bricolage-latin-ext.woff2', 'fonts/upheavtt.ttf', 'det-tick.js', 'lieux.json', 'en-data.js', 'en.js'];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
+  const get = u => new Request(u, { cache: 'reload' });
+  e.waitUntil(Promise.all([
+    caches.open(CACHE).then(c => c.addAll(SHELL.filter(u => !isA(u)).map(get))),
+    caches.open(ASSETS).then(c => Promise.all(SHELL.filter(isA).map(u => c.match(u).then(h => h || c.add(get(u))))))
+  ]).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('shinydex-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('shinydex-') && k !== CACHE && k !== ASSETS).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 self.addEventListener('fetch', e => {
   const req = e.request;
@@ -18,7 +26,10 @@ self.addEventListener('fetch', e => {
   const same = url.origin === location.origin;
   // Page : réseau d'abord (pour recevoir les mises à jour), cache si hors ligne
   if (req.mode === 'navigate') {
-    e.respondWith(fetch(req.url, { cache: 'no-cache', credentials: 'same-origin' }).then(r => { const cp = r.clone(); if (r.ok) caches.open(CACHE).then(c => c.put('index.html', cp)); return r; })
+    e.respondWith(fetch(req.url, { cache: 'no-cache', credentials: 'same-origin' }).then(r => {
+      // seulement la page de l'appli (pas confidentialite.html : sinon, hors ligne, l'appli s'ouvrait sur cette page)
+      if (r.ok && /^\/(index\.html|u\/.*)?$/.test(url.pathname)) { const cp = r.clone(); caches.open(CACHE).then(c => c.put('index.html', cp)); }
+      return r; })
       .catch(() => caches.match('index.html')));
     return;
   }
@@ -28,7 +39,7 @@ self.addEventListener('fetch', e => {
   // Sprites et fichiers du site : cache d'abord, puis réseau (et mise en cache au passage)
   if (same) {
     e.respondWith(caches.match(req).then(hit => hit || fetch(new Request(req, { cache: 'no-cache' })).then(r => {
-      if (r.ok) { const cp = r.clone(); caches.open(CACHE).then(c => c.put(req, cp)); }
+      if (r.ok) { const cp = r.clone(); caches.open(isA(req.url) ? ASSETS : CACHE).then(c => c.put(req, cp)); }
       return r;
     })));
     return;
@@ -42,7 +53,7 @@ async function partial(req, url, range) {
   const m = /^bytes=(\d+)-(\d+)$/.exec(range);
   if (!m) return fetch(req);
   const a = +m[1], b = +m[2], key = url.origin + url.pathname + '?part=' + a + '-' + b;
-  const c = await caches.open(CACHE);
+  const c = await caches.open(ASSETS);
   const send = (buf, total) => new Response(buf, { status: 206, headers: {
     'Content-Type': 'application/octet-stream', 'Content-Length': String(buf.byteLength),
     'Content-Range': 'bytes ' + a + '-' + b + '/' + (total || '*') } });
