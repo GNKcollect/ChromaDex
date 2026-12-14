@@ -1480,11 +1480,11 @@ const CAPS={rbj:['Rouge / Bleu / Jaune'],oac:['Or / Argent / Cristal'],rse:['Rub
 let CSND=lss0('shinydex-csnd')||'auto',CVOL=Math.min(1,Math.max(0,+(lss0('shinydex-cvol')||.8)));if(isNaN(CVOL))CVOL=.8;if(CSND!=='auto'&&CSND!=='none'&&!CAPS[CSND])CSND='auto';const CAPB={},CAPG={'Or':'oac','Argent':'oac','Cristal':'oac','Rubis':'rse','Saphir':'rse','Émeraude':'rse','Rouge Feu':'rfvf','Vert Feuille':'rfvf','Diamant':'dpp','Perle':'dpp','Platine':'dpp'};
 const capFor=g=>CSND==='none'?'':CSND!=='auto'?CSND:CAPG[g]||(gnOf(g)>=4?'hgbw':'rse');
 function capPlay(id){if(!CAPS[id])return;/* fetch → passe par le service worker, donc marche hors ligne après la 1re écoute */
-  (CAPB[id]?Promise.resolve(CAPB[id]):fetch('son/'+id+'.mp3').then(r=>r.ok?r.blob():Promise.reject()).then(b=>CAPB[id]=URL.createObjectURL(b))).then(u=>{const a=new Audio(u);a.volume=CVOL;return a.play()}).catch(()=>{})}
+  (CAPB[id]?Promise.resolve(CAPB[id]):fetch('son/'+id+'.mp3').then(r=>r.ok?r.blob():Promise.reject()).then(b=>CAPB[id]=URL.createObjectURL(b))).then(u=>{const a=capPlay.a=new Audio(u);a.volume=CVOL;return a.play()}).catch(()=>{})}
 function capSet(v){if(v!=='auto'&&v!=='none'&&!CAPS[v])return;CSND=v;lss('shinydex-csnd',v);document.querySelectorAll('.cappk').forEach(e=>e.innerHTML=capChips());prefTouch('cs')}
 function capChips(){const b=(v,l,sub)=>`<span class="capc"><button type="button" class="chip" data-act="capset" data-val="${v}" aria-pressed="${CSND===v}">${l}${sub?` <small>${sub}</small>`:''}</button>${CAPS[v]?`<button type="button" class="btn capl" data-act="capplay" data-val="${v}" title="Écouter" aria-label="Écouter : ${esc(CAPS[v][0])}">▶</button>`:''}</span>`;
   return b('auto','Selon le jeu de la capture')+Object.keys(CAPS).map(k=>b(k,esc(CAPS[k][0]),CAPS[k][1]?esc(CAPS[k][1]):'')).join('')+b('none','Aucun son')+`<div class="capv"><span>Volume</span><input type="range" min="0" max="100" step="5" value="${Math.round(CVOL*100)}" data-capv aria-label="Volume du son de capture"><output>${Math.round(CVOL*100)} %</output></div>`}
-function capVol(v,keep){CVOL=Math.min(1,Math.max(0,v));lss('shinydex-cvol',String(CVOL));document.querySelectorAll('[data-capv]').forEach(r=>{if(r!==keep)r.value=Math.round(CVOL*100);r.nextElementSibling.textContent=Math.round(CVOL*100)+' %'});prefTouch('cv')}
+function capVol(v,keep){CVOL=Math.min(1,Math.max(0,v));if(capPlay.a)capPlay.a.volume=CVOL;lss('shinydex-cvol',String(CVOL));document.querySelectorAll('[data-capv]').forEach(r=>{if(r!==keep)r.value=Math.round(CVOL*100);r.nextElementSibling.textContent=Math.round(CVOL*100)+' %'});prefTouch('cv')}
 /* Une seule fois, pour ceux qui utilisaient PrismaDex avant les sons de capture (les nouveaux choisissent dans « Tes préférences ») ; clé shinydex-csask */
 function capAsk(){if(lss0('shinydex-csask'))return;if(!(lss0('shinydex-psask')||PS)||lss0('shinydex-csnd')){lss('shinydex-csask','1');return}
   const d=$('#dlg2');if(d.open||$('#dlg').open)return setTimeout(capAsk,3000);lss('shinydex-csask','1');
@@ -2750,7 +2750,7 @@ function acShow(inp,all){const lx=inp.dataset.acl==='lieu',dl=lx?null:$('#'+inp.
 function acPick(inp,v){inp.value=v;acHide();inp.dispatchEvent(new Event('input',{bubbles:true}));inp.dispatchEvent(new Event('change',{bubbles:true}))}
 document.addEventListener('focusin',ev=>{if(isAc(ev.target))acShow(ev.target,1)});
 document.addEventListener('input',ev=>{if(isAc(ev.target)&&ev.isTrusted)acShow(ev.target)});
-document.addEventListener('input',ev=>{if(ev.target.matches('[data-capv]'))capVol(ev.target.value/100,ev.target)});document.addEventListener('change',ev=>{if(ev.target.matches('[data-capv]'))capPlay(capFor(lastGame))});
+document.addEventListener('input',ev=>{if(ev.target.matches('[data-capv]'))capVol(ev.target.value/100,ev.target)});document.addEventListener('change',ev=>{if(ev.target.matches('[data-capv]')){const a=capPlay.a;if(!a||a.paused||a.ended)capPlay(capFor(lastGame))}});/* son en cours : on attend qu’il finisse (le curseur change déjà son volume) */
 document.addEventListener('focusout',ev=>{if(isAc(ev.target))setTimeout(()=>{if(!isAc(document.activeElement))acHide()},150)});
 document.addEventListener('mousedown',ev=>{const o=ev.target.closest&&ev.target.closest('#acm .hpo');if(!o)return;ev.preventDefault();const m=$('#acm');if(m&&m._inp)acPick(m._inp,o.dataset.acv)});
 document.addEventListener('scroll',ev=>{const m=$('#acm');if(m&&!m.hidden&&!m.contains(ev.target))acHide()},true);
