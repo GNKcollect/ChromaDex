@@ -83,9 +83,17 @@ def g5():
     else:st+=cross(X,Y,19,2.2);rg+=ring(X,Y,10,1.8)
   W=max(c[0] for c in C)*k-mx+26;H=max(c[1] for c in C)*k-my+26
   return '<path d="%s"/><path fill-rule="evenodd" d="%s"/>'%(st,rg),round(W),round(H)
+# ---- Gen 6 (Wattouat, photo de l'utilisateur) : 8 grandes étoiles à 4 branches en X + 6 petites en +, en cercle
+def g6():
+  B=[(224,40),(294,46),(164,75),(334,106),(152,146),(320,177),(192,204),(261,216)]
+  S=[(129,75),(360,82),(127,170),(355,179),(192,237),(285,241)]
+  k=.85;m=14;C=B+S;mx=min(c[0] for c in C)*k-m;my=min(c[1] for c in C)*k-m
+  d=''.join(star4(x*k-mx,y*k-my,12*k,45,.12) for x,y in B)+''.join(star4(x*k-mx,y*k-my,7*k,0,.1) for x,y in S)
+  W=max(c[0] for c in C)*k-mx+m;H=max(c[1] for c in C)*k-my+m
+  return '<path d="%s"/>'%d,round(W),round(H)
 out={}
-for key,(inner,W,H),k,name in [('g2',spiral(),2,('2e génération','Or, Argent, Cristal')),('g3',g3(),2,('3e génération','Rubis, Saphir, Émeraude, Rouge Feu, Vert Feuille')),('g4',g4(),2,('4e génération','Diamant, Perle, Platine, HeartGold, SoulSilver')),('g5',g5(),1,('5e génération','Noir, Blanc, Noir 2, Blanc 2'))]:
+for key,(inner,W,H),k,name in [('g2',spiral(),2,('2e génération','Or, Argent, Cristal')),('g3',g3(),2,('3e génération','Rubis, Saphir, Émeraude, Rouge Feu, Vert Feuille')),('g4',g4(),2,('4e génération','Diamant, Perle, Platine, HeartGold, SoulSilver')),('g5',g5(),1,('5e génération','Noir, Blanc, Noir 2, Blanc 2')),('g6',g6(),1,('6e génération','X, Y, Rubis Oméga, Saphir Alpha'))]:
   gw,gh=W*k,H*k;T=max(320,int(max(gw,gh)*2+48));T=(T+7)//8*8
-  out[key]=dict(n=name[0],j=name[1],k=k,t=T,w=W,h=H,o=[[16,16],[16+T//2,16+T//2]],d=inner,px=key!='g5')
+  out[key]=dict(n=name[0],j=name[1],k=k,t=T,w=W,h=H,o=[[16,16],[16+T//2,16+T//2]],d=inner,px=key not in('g5','g6'))
   print(key,W,H,'tile',T)
 json.dump(out,open(__import__('os').path.join(__import__('os').path.dirname(__file__),'motifs.json'),'w'),ensure_ascii=False)
