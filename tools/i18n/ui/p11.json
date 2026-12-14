@@ -8,5 +8,12 @@
 "Aller tout en bas": "Go to the bottom",
 "ne garde que ce qu’il te reste (avec Génération et Type pour affiner). Le bouton": "keeps only what you still need (use Generation and Type to narrow it down). The",
 "Infos manquantes ou à vérifier": "Missing info or to check",
-"« À vérifier » = différence avec la sauvegarde importée, ou stats incompatibles avec les IV.": "“To check” = difference with the imported save, or stats that don’t match the IVs."
+"« À vérifier » = différence avec la sauvegarde importée, ou stats incompatibles avec les IV.": "“To check” = difference with the imported save, or stats that don’t match the IVs.",
+"« À shasser » rejoint le Pokédex": "“To hunt” joins the Pokédex",
+": dans le menu Filtrer, choisis « Afficher : À shasser » pour ne voir que ce qu’il te reste. Le bouton": ": in the Filter menu, pick “Show: To hunt” to see only what you still need. The",
+"apparaît au survol d’une carte pas encore capturée.": "button appears when you hover a card you haven’t caught yet.",
+"Shasses en cours": "Ongoing hunts",
+": glisse une carte pour ranger tes shasses comme tu veux, et filtre-les par génération ou par jeu dans le menu de gauche.": ": drag a card to order your hunts as you like, and filter them by generation or game in the left menu.",
+"Plus clair": "Clearer",
+": un seul filtre « Infos manquantes ou à vérifier », espacements revus, et la page ne défile plus derrière une fenêtre ouverte.": ": a single “Missing info or to check” filter, cleaner spacing, and the page no longer scrolls behind an open window."
 }
