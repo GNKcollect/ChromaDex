@@ -1952,7 +1952,8 @@ function render(){
     rs.textContent='';return}
   const out=[];
   if(view==='vit'){let es=[];items.forEach(it=>[...it.L].sort((x,y)=>(x.dt||'')<(y.dt||'')?-1:1).forEach(e=>es.push({p:it.p,e})));
-    if(SORT==='gen'){const gk=e=>gnOf(e.game)||99;es.sort((a,b)=>gk(a.e)-gk(b.e))}else if(SORT!=='num')es.sort((a,b)=>cmp(sk(a.e),sk(b.e)));es.forEach(x=>out.push(card(x.p,x.e,(IX[x.p[0]]||[]).length,1)));rs.textContent=out.length+' capture'+(out.length>1?'s':'');qnUI(out.length)}
+    if(SORT==='gen'){const gk=e=>gnOf(e.game)||99;es.sort((a,b)=>gk(a.e)-gk(b.e))}else if(SORT!=='num')es.sort((a,b)=>cmp(sk(a.e),sk(b.e)));const gp={};es=es.filter(x=>{const k=x.p[0]+'|'+x.e.game,g=gp[k];if(!g){gp[k]=x;x.n=1;return 1}g.n++;if(x.e.pin&&!g.e.pin)g.e=x.e});// une carte par espèce et par jeu
+    es.forEach(x=>out.push(card(x.p,x.e,x.n,1)));const nc=es.reduce((t,x)=>t+x.n,0);rs.textContent=nc+' capture'+(nc>1?'s':'');qnUI(out.length)}
   else{items.forEach(it=>out.push(card(it.p,pin(it.L),it.L.length,0,it.L.length?'':shb(it.p,' hv'))));rs.textContent=(anyF()||qm)?items.length+' résultat'+(items.length>1?'s':''):'';qnUI(items.length)}
   const el2=el;
   if(!out.length){el2.className='';el2.innerHTML=view==='vit'&&!anyF()&&!qm?'<p class="empty">Ta vitrine est vide. Ouvre le Pokédex et clique sur un Pokémon pour ajouter ta première capture.</p>':noRes();return}
