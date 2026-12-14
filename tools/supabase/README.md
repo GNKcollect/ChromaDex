@@ -24,3 +24,7 @@ la sécurité repose sur les règles RLS de `schema.sql`. **Ne jamais mettre la 
 - Offre gratuite : un projet sans aucune requête pendant 7 jours est mis en pause (à relancer à la main dans le tableau de bord). Les visites de profils publics comptent comme activité.
 - Les secrets des services (Google, Discord, Twitch) restent dans Supabase, jamais dans le dépôt.
 - Tests sans le vrai serveur : faux Supabase dans Playwright (`context.route('https://aypxcxnsanlpsvrbbvzc.supabase.co/**', …)`).
+
+## Relier plusieurs comptes (Google, Discord, Twitch)
+
+Supabase → Authentication → Sign In / Providers → User Signups → activer **Allow manual linking** → Save changes. Sans ça, « Relier » affiche « Relier des comptes n’est pas encore activé. ». Un compte déjà utilisé par un autre profil ne peut pas être relié (supprimer ce profil-là d’abord).
