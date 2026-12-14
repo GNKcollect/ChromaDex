@@ -52,7 +52,7 @@
 "Fenêtre / écran": "Window / screen",
 "Image en basse définition ({}) : choisis une zone assez grande.": "Low-resolution picture ({}): choose a large enough area.",
 "J’attends l’écran de fin (vu au mieux à {} %, il faut {} %)": "Waiting for the end screen (best seen at {}%, {}% needed)",
-"⚠ Enregistrement impossible : la mémoire de ce navigateur est pleine ou bloquée. Tes dernières modifications seront perdues si tu recharges la page : exporte tes données maintenant (Sauvegardes › Télécharger un fichier .json).": "⚠ Can’t save: this browser’s storage is full or blocked. Your latest changes will be lost if you reload the page: export your data now (Backups › Download a .json file).",
+"⚠ Enregistrement impossible : la mémoire de ce navigateur est pleine ou bloquée. Tes dernières modifications seront perdues si tu recharges la page : exporte tes données maintenant (Mes données › Télécharger un fichier .json).": "⚠ Can’t save: this browser’s storage is full or blocked. Your latest changes will be lost if you reload the page: export your data now (My data › Download a .json file).",
 "Aucune capture à afficher": "No catches to show",
 "Aucune capture à analyser avec ce filtre.": "No catches to analyze with this filter.",
 "Aucune capture à analyser pour l’instant.": "No catches to analyze yet.",
