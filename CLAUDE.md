@@ -13,7 +13,6 @@ Nom affiché : **PrismaDex** (aussi dans `<title>` et le manifeste). **Logo** (p
 L'utilisateur parle **français** : réponds-lui en français, interface de l'appli en français.
 
 ## Préférences de l'utilisateur (à respecter)
-- **Extension Ponytail** activée pour le projet (`.claude/settings.json` : marketplace GitHub `DietrichGebert/ponytail`, MIT ; règle « le moins de code qui marche », commandes `/ponytail-review`, `/ponytail-audit`…). Ses règles en anglais ne changent pas les préférences ci-dessous (réponses en français, etc.).
 - Toujours écrire « **shasse / shasser / Shassé** » avec un **s** (jamais « chasse »), sauf pour la capacité « Chasse-Neige ».
 - Toujours des sprites **shiny**.
 - Ne pas renvoyer un fichier HTML autonome sauf demande explicite.
