@@ -91,9 +91,30 @@ def g6():
   d=''.join(star4(x*k-mx,y*k-my,12*k,45,.12) for x,y in B)+''.join(star4(x*k-mx,y*k-my,7*k,0,.1) for x,y in S)
   W=max(c[0] for c in C)*k-mx+m;H=max(c[1] for c in C)*k-my+m
   return '<path d="%s"/>'%d,round(W),round(H)
+# ---- Gen 7 (Rocabot, captures de l'utilisateur) : grande étoile à 5 branches arrondies derrière le Pokémon (plus pâle),
+#      étoile moyenne + petite collée en bas à gauche, petite étoile à droite, étincelles à 4 branches autour
+def star5(cx,cy,R,rot,ri=.48,t=.2):
+  V=[]
+  for k in range(10):
+    a=math.radians(rot+36*k);r=R if k%2==0 else R*ri;V.append((cx+r*math.cos(a),cy+r*math.sin(a)))
+  s=''
+  for k in range(0,10,2):
+    P=V[k];A=V[k-1];B=V[k+1];a=(P[0]+(A[0]-P[0])*t,P[1]+(A[1]-P[1])*t);b=(P[0]+(B[0]-P[0])*t,P[1]+(B[1]-P[1])*t)
+    s+=('M' if not s else 'L')+'%.1f %.1f'%a+'Q%.1f %.1f %.1f %.1f'%(P[0],P[1],b[0],b[1])+'L%.1f %.1f'%B
+  return s+'Z'
+def g7():
+  k=.3;m=10
+  big=(490,235,280,-106);mid=[(355,335,62,-100),(402,388,24,-80),(830,312,20,-90)]
+  sp=[(330,185,30),(232,265,38),(305,362,26),(88,315,14),(52,395,13),(820,350,15),(740,468,11),(290,90,11),(458,45,12),(640,120,10)]
+  E=[(x,y,r) for x,y,r,a in [big]+mid]+sp;mx=min(x-r for x,y,r in E)*k-m;my=min(y-r for x,y,r in E)*k-m
+  d0=star5(big[0]*k-mx,big[1]*k-my,big[2]*k,big[3],.5,.22)
+  d1=''.join(star5(x*k-mx,y*k-my,r*k,a,.5,.25) for x,y,r,a in mid)
+  d2=''.join(star4(x*k-mx,y*k-my,r*k,0,.12) for x,y,r in sp)
+  W=max(x+r for x,y,r in E)*k-mx+m;H=max(y+r for x,y,r in E)*k-my+m
+  return '<path opacity=".35" d="%s"/><path d="%s"/>'%(d0,d1+d2),round(W),round(H)
 out={}
-for key,(inner,W,H),k,name in [('g2',spiral(),2,('2e génération','Or, Argent, Cristal')),('g3',g3(),2,('3e génération','Rubis, Saphir, Émeraude, Rouge Feu, Vert Feuille')),('g4',g4(),2,('4e génération','Diamant, Perle, Platine, HeartGold, SoulSilver')),('g5',g5(),1,('5e génération','Noir, Blanc, Noir 2, Blanc 2')),('g6',g6(),1,('6e génération','X, Y, Rubis Oméga, Saphir Alpha'))]:
+for key,(inner,W,H),k,name in [('g2',spiral(),2,('2e génération','Or, Argent, Cristal')),('g3',g3(),2,('3e génération','Rubis, Saphir, Émeraude, Rouge Feu, Vert Feuille')),('g4',g4(),2,('4e génération','Diamant, Perle, Platine, HeartGold, SoulSilver')),('g5',g5(),1,('5e génération','Noir, Blanc, Noir 2, Blanc 2')),('g6',g6(),1,('6e génération','X, Y, Rubis Oméga, Saphir Alpha')),('g7',g7(),1,('7e génération','Soleil, Lune, Ultra-Soleil, Ultra-Lune'))]:
   gw,gh=W*k,H*k;T=max(320,int(max(gw,gh)*2+48));T=(T+7)//8*8
-  out[key]=dict(n=name[0],j=name[1],k=k,t=T,w=W,h=H,o=[[16,16],[16+T//2,16+T//2]],d=inner,px=key not in('g5','g6'))
+  out[key]=dict(n=name[0],j=name[1],k=k,t=T,w=W,h=H,o=[[16,16],[16+T//2,16+T//2]],d=inner,px=key not in('g5','g6','g7'))
   print(key,W,H,'tile',T)
 json.dump(out,open(__import__('os').path.join(__import__('os').path.dirname(__file__),'motifs.json'),'w'),ensure_ascii=False)
