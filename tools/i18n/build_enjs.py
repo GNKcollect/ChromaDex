@@ -3,6 +3,9 @@ import json
 g = json.load(open('en_terms.json', encoding='utf8'))
 ty = {k: g[k] for k in ["Normal", "Combat", "Poison", "Sol", "Roche", "Insecte", "Spectre", "Acier", "Feu", "Eau", "Plante", "Électrik", "Psy", "Glace", "Dragon", "Ténèbres", "Fée"]}
 ty['Vol'] = 'Flying'; g['Vol'] = 'Fly'  # « Vol » = type Flying, attaque Fly
+ty.update({'Forme d’Alola': 'Alolan Form', 'Style Flamenco': 'Baile Style', 'Style Pom-Pom': 'Pom-Pom Style', 'Style Hula': 'Pa’u Style', 'Style Buyō': 'Sensu Style',
+  'Forme Diurne': 'Midday Form', 'Forme Nocturne': 'Midnight Form', 'Forme Crépusculaire': 'Dusk Form', 'Noyau Rouge': 'Red Core', 'Noyau Orange': 'Orange Core',
+  'Noyau Jaune': 'Yellow Core', 'Noyau Vert': 'Green Core', 'Noyau Bleu': 'Blue Core', 'Noyau Indigo': 'Indigo Core', 'Noyau Violet': 'Violet Core'})
 ty.update({'Normale': 'Normal', 'Attaque': 'Attack', 'Défense': 'Defense', 'Vitesse': 'Speed', 'Cape Plante': 'Plant Cloak', 'Cape Sable': 'Sandy Cloak', 'Cape Déchet': 'Trash Cloak',
   'Mer Ouest': 'West Sea', 'Mer Est': 'East Sea', 'Chaleur': 'Heat', 'Lavage': 'Wash', 'Froid': 'Frost', 'Hélice': 'Fan', 'Tonte': 'Mow', 'Alternative': 'Altered', 'Originelle': 'Origin',
   'Terrestre': 'Land', 'Céleste': 'Sky', 'Raie Rouge': 'Red-Striped', 'Raie Bleue': 'Blue-Striped', 'Printemps': 'Spring', 'Été': 'Summer', 'Automne': 'Autumn', 'Hiver': 'Winter',

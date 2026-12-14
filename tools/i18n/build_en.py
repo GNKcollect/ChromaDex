@@ -39,7 +39,8 @@ FIX = {'Cherish Ball': 'Cherish Ball', 'Grotte Ruineman.': 'Ruins of Alph', 'Tun
   'HeartGold': 'HeartGold', 'SoulSilver': 'SoulSilver', 'Autre': 'Other', 'Endroit mystér.': 'Mystery Zone',
   'Rencontres aléatoires': 'Random encounters', 'Soft reset': 'Soft reset', 'Pêche': 'Fishing', 'Œuf': 'Egg', 'Œuf (méthode Masuda)': 'Egg (Masuda method)', 'Poké Radar': 'Poké Radar',
   'PV': 'HP', 'Att': 'Atk', 'Déf': 'Def', 'Att. Spé': 'Sp. Atk', 'Déf. Spé': 'Sp. Def', 'Vit': 'Spe', 'Cadeau': 'Gift', 'Distribution': 'Event',
-  'Pêche à la chaîne': 'Chain fishing', 'Hordes': 'Horde encounters', 'Safari des Amis': 'Friend Safari', 'Navidex': 'DexNav'}
+  'Pêche à la chaîne': 'Chain fishing', 'Hordes': 'Horde encounters', 'Safari des Amis': 'Friend Safari', 'Navidex': 'DexNav',
+  'Appels à l’aide (SOS)': 'SOS battles', 'Ultra-Brèche': 'Ultra Wormhole'}
 for k, v in FIX.items(): out[k] = v
 miss = [m for m in miss if m[1] not in FIX and m[0] != 'type']
 json.dump(out, sys.stdout, ensure_ascii=False, indent=0, sort_keys=True)
