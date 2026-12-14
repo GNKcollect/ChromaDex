@@ -229,7 +229,7 @@
 "Fichier .json exporté": "Exported .json file",
 "Fichier de sauvegarde": "Save file",
 "Fichier enregistré.": "File saved.",
-"Fichier lu : clique sur « Restaurer (remplace tout) ».": "File read: click “Restore (replaces everything)”.",
+"Fichier lu : clique sur « Importer (remplace tout) ».": "File read: click “Import (replaces everything)”.",
 "Fichier trop gros ({}) : ce n’est pas une sauvegarde Pokémon (512 Ko au maximum).": "File too big ({}): it isn’t a Pokémon save (512 KB maximum).",
 "Fichier → Exporter la mémoire de sauvegarde": "File → Export Backup Memory",
 "File → Export Backup Memory": "File → Export Backup Memory",
