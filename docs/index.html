@@ -1781,35 +1781,10 @@ const WEL=[
    À chaque publication : APPV = même numéro que VERSION dans sw.js (1.2.3 : 1er chiffre = grosse refonte, 2e = nouvelle
    fonctionnalité, 3e = correction / retouche), et une entrée en tête de NEWS : [version, date, [lignes HTML], discret].
    discret = 1 : pas de fenêtre automatique (petite correction invisible), visible seulement dans l'historique. */
-const APPV='1.6.0';
+const APPV='1.0.0';
 const NEWS=[
- ['1.6.0','14 décembre 2026',[
-  '<b>Ton profil public</b> : dans « Ton profil » (clic sur ta photo), connecte-toi avec Google, Discord ou Twitch et publie ton Pokédex shiny. Tu obtiens un lien <b>prismadex.app/u/ton-pseudo</b> à partager, en lecture seule, mis à jour tout seul.',
-  'Tu choisis ce qui est visible (dates, rencontres, lieux, surnoms, photo, IV…). Jamais tes parties, ton nom de dresseur ni tes shasses en cours.',
-  'Relie tes comptes Google, Discord et Twitch : n’importe lequel ouvre le même profil. Ta chaîne Twitch peut s’afficher sur ta page.']],
- ['1.5.0','14 décembre 2026',[
-  '<b>« À shasser » rejoint le Pokédex</b> : dans le menu Filtrer, choisis « Afficher : À shasser » pour ne voir que ce qu’il te reste. Le bouton <b>Shasser</b> apparaît au survol d’une carte pas encore capturée.',
-  '<b>Shasses en cours</b> : glisse une carte pour ranger tes shasses comme tu veux, et filtre-les par génération ou par jeu dans le menu de gauche.',
-  '<b>Plus clair</b> : un seul filtre « Infos manquantes ou à vérifier », espacements revus, et la page ne défile plus derrière une fenêtre ouverte.',
- ]],
- ['1.4.0','14 décembre 2026',[
-  '<b>ShinyDex devient PrismaDex !</b> Un autre site portait déjà le nom ShinyDex : l’appli change de nom et de logo. Rien d’autre ne change : tes captures, tes shasses et tes réglages sont toujours là, et ton dossier Google Drive est renommé tout seul à la prochaine synchronisation.',
-  '<b>Sons</b> : un petit « tic » à chaque rencontre (bouton « Son du +1 » pour le couper) et le son de capture des jeux quand tu cliques sur « Je l’ai trouvé ! », avec son volume (dans ton profil).',
-  '<b>Phases</b> : un autre shiny que ta cible ? Garde-le et continue ta shasse. « Voir toutes les phases » montre la frise de tes phases, chacune modifiable.']],
- ['1.3.0','13 décembre 2026',[
-  '<b>PrismaDex en anglais !</b> Le petit drapeau en haut à droite passe l’appli en anglais (ou en français), avec les noms officiels des Pokémon, attaques, talents, natures et lieux. Tes données ne changent pas.']],
- ['1.2.0','13 décembre 2026',[
-  '<b>Nouveau logo !</b> PrismaDex a maintenant son logo en pixel art : un carnet avec l’étincelle shiny. Il est dans l’en-tête, sur tes images de partage et sur l’icône de l’appli.']],
- ['1.1.0','13 décembre 2026',[
-  '<b>Détection auto : zoom sur l’image</b> pour entourer une zone précise. Molette de la souris (vers l’endroit visé), boutons + / − et « Image entière » en haut à droite de l’image, ou 2 doigts sur téléphone. Le bouton <b>Déplacer</b> (ou le clic droit maintenu) fait glisser l’image ; il devient <b>Sélection</b> pour revenir au tracé d’une zone.',
-  '<b>Réglages de la webcam : zoom</b> (et gauche / droite, haut / bas) pour les webcams qui le permettent, dans Chrome ou Edge. Cadre l’écran de ta console avant de prendre la référence.']],
- ['1.0.0','13 décembre 2026',[
-  'Les <b>notes de mise à jour</b> arrivent : après chaque mise à jour, cette fenêtre te montre ce qui a changé. Tout l’historique est dans le lien <b>Nouveautés</b> en bas de la page.',
-  '<b>Détection auto</b> : PrismaDex compte tes rencontres tout seul en regardant ton jeu (webcam, carte d’acquisition ou fenêtre de l’émulateur). Il suit l’élément si la console bouge, règle la mise au point de la webcam (Chrome / Edge), affiche ton jeu en grand avec zoom, et se met en pause avec le chrono.',
-  '<b>Shasses</b> : Poké Radar avec sa chaîne et ses vraies chances, taux personnalisé pour les rom hacks, bouton « Compteur à 0 », et le +1 lance le chrono tout seul.',
-  '<b>Sauvegardes de jeu</b> : import de Noir, Blanc, Noir 2 et Blanc 2, et un guide « Récupérer ta sauvegarde » (émulateur, cartouche GBC / GBA, cartouche DS).',
-  '<b>Tes données</b> : Google Drive, points de restauration, et un encadré qui explique comment elles sont gardées et les bons gestes.',
-  '<b>Affichage</b> : mode no spoil, fond d’étoiles shiny au choix, thème jour / nuit, photo de profil, et un halo de la couleur du shiny autour des sprites, propre aussi sur les animations dans Chrome.']]
+ ['1.0.0','14 décembre 2026',[
+  '<b>Lancement de PrismaDex</b> : ton Pokédex shiny, ta Vitrine, tes shasses avec compteur et Détection auto, l’import de tes .sav, tes statistiques, la sauvegarde Google Drive et ton profil public. Bonne shasse !']]
 ];
 const vNum=v=>String(v||'0').split('.').map(n=>+n||0),vGt=(a,b)=>{const x=vNum(a),y=vNum(b);for(let i=0;i<3;i++)if((x[i]||0)!==(y[i]||0))return (x[i]||0)>(y[i]||0);return false};
 function openNews(nw){const d=$('#dlg2'),seen=lss0('shinydex-seenv');lss('shinydex-seenv',APPV);
