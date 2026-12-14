@@ -1,0 +1,20 @@
+{
+"Glisse pour ranger cette shasse (ou flèches du clavier)": "Drag to reorder this hunt (or use the arrow keys)",
+"Déplacer la shasse {}": "Move the {} hunt",
+"Aucune shasse ne correspond à ces filtres.": "No hunt matches these filters.",
+"Tout afficher": "Show all",
+"Plus de rencontres": "Most encounters",
+"Plus de chances cumulées": "Highest cumulative odds",
+"Dernière rencontre": "Latest encounter",
+"Plus récentes": "Newest",
+"Plus anciennes": "Oldest",
+"N° du Pokédex": "Pokédex number",
+"Trier": "Sort",
+"{} shasses": "{} hunts",
+"{} / {} shasses": "{} / {} hunts",
+": un autre shiny que ta cible ?": ": another shiny than your target?",
+"« Je l’ai trouvé ! » → « Phaser » : il rejoint tes captures, la shasse continue avec le compteur à 0, et la carte rappelle la phase d’avant et le total.": "“Found it!” → “Phase”: it joins your catches, the hunt goes on with the counter at 0, and the card shows the previous phase and the total.",
+"Range tes shasses en faisant glisser leur carte (au doigt : par la poignée en haut de la carte), trie-les et filtre-les par génération ou par jeu dans le panneau de gauche.": "Reorder your hunts by dragging their card (on a touch screen: by the handle at the top of the card), and sort and filter them by generation or game in the left panel.",
+"{} shasses · glisse une carte pour la ranger": "{} hunts · drag a card to reorder it",
+"{} / {} shasses · glisse une carte pour la ranger": "{} / {} hunts · drag a card to reorder it"
+}
