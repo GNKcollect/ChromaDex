@@ -3,6 +3,8 @@
 // seulement le morceau demandé des lots de sprites p/* (un sprite de 30 Ko au lieu d'un lot de 9 Mo).
 export default {
   async fetch(req, env) {
+    // Profil public prismadex.app/u/<adresse> : c'est la page de l'appli (elle passe en lecture seule toute seule).
+    if (/^\/u\/[^/]+\/?$/.test(new URL(req.url).pathname)) req = new Request(new URL('/', req.url), req);
     const r = await env.ASSETS.fetch(req);
     // Pages HTML : « no-transform » (docs/_headers) empêche Cloudflare d'y ajouter son compteur de visites,
     // mais aussi de les compresser (1,1 Mo au lieu de ~250 Ko) : on les compresse donc ici.
