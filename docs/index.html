@@ -476,7 +476,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 @keyframes glint{0%{opacity:0;transform:translateX(-130%) skewX(-20deg)}12%{opacity:1}88%{opacity:1}100%{opacity:0;transform:translateX(170%) skewX(-20deg)}}
 /* Moins d’orange : Vitrine neutre (toutes les cartes y sont capturées), orange seulement au survol et pour les épinglées (.pn) ;
    Pokédex : contour orange gardé pour repérer les capturées, sans teinte orange du fond */
-.grid .card.on,.vit .card.on{background-image:var(--gtint),var(--gpatb);background-size:100% 100%,var(--gts,320px) var(--gts,320px);background-position:0 0,var(--gx,0) var(--gy,0)}
+.grid .card.on,.vit .card.on{background-image:var(--gtint),var(--gpatb);background-size:100% 100%,var(--gts,320px) var(--gts,320px);background-position:0 0,var(--gx,0) var(--gy,0);background-color:var(--gcard)}/* l’ancien fond « étagère » de la Vitrine (.vit .card.on{background:…}) remettait le fond à transparent */
 .vit .card.on{border-color:var(--gbd)}.vit .card.on img{filter:none}.vit .card.on.pn{border-color:rgba(255,154,61,.75)}
 /* Survol : contour et halo léger de la couleur principale du shiny (--hc, lue sur son sprite par hcOf()) ; silhouettes non capturées : halo neutre (blanc en sombre, gris en clair) */
 .grid .card.on,.vit .card.on{--hc:255,176,102}
