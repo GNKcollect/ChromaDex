@@ -1,18 +1,10 @@
 {
 "Afficher": "Show",
 "Tous": "All",
-"Déjà en shiny": "Already shiny",
 "À shasser": "To hunt",
-"Pokédex du jeu": "Game Pokédex",
-"Aucun (tout le Pokédex)": "None (whole Pokédex)",
-"Régional {}": "Regional {}",
-"National · {}": "National · {}",
-"Pokédex : {}": "Pokédex: {}",
-"Choisis un jeu dans « Pokédex du jeu » (menu Filtrer) pour voir ce qu’il te reste à shasser dedans, avec son Pokédex régional ou national.": "Pick a game in “Game Pokédex” (Filter menu) to see what you still have to hunt in it, with its regional or national Pokédex.",
 "Dans le Pokédex, menu Filtrer :": "In the Pokédex, Filter menu:",
 "Afficher « À shasser »": "Show “To hunt”",
-"ne garde que ce qu’il te reste, et": "keeps only what you still need, and",
-"montre le Pokédex régional d’un jeu (dans son ordre) ou national. Le bouton": "shows a game’s regional Pokédex (in its order) or the national one. The",
 "(au survol d’une carte pas encore capturée, ou dans sa fiche) lance une shasse en un clic.": "button (when hovering a card you haven’t caught yet, or in its page) starts a hunt in one click.",
-"Aller tout en bas": "Go to the bottom"
+"Aller tout en bas": "Go to the bottom",
+"ne garde que ce qu’il te reste (avec Génération et Type pour affiner). Le bouton": "keeps only what you still need (use Generation and Type to narrow it down). The"
 }
