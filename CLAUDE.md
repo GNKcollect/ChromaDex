@@ -20,7 +20,7 @@ L'utilisateur parle **français** : réponds-lui en français, interface de l'ap
 - Noms de capacités français **d'avant la génération 8** (ex. « Fléau », pas « Gigotage ») : tables `MVREN` / `migMv` dans index.html.
 - **Page « Bienvenue »** (`openWelcome()`, liste `WEL` dans index.html) : présente toutes les fonctionnalités. **À mettre à jour à chaque nouvelle fonctionnalité.**
 - Aime que tu montres le rendu (captures) avant de conclure, et des explications courtes en français simple.
-- **Branches** : petites retouches directement sur `main` ; gros projets sur la branche `test`, fusionnés dans `main` seulement après validation par l’utilisateur.
+- **Branches** : petites retouches **et petites fonctionnalités** (ex. temps du chrono entré à la main) publiées **directement sur `main`**, sans passer par `test` ni attendre « go main » (redit le 14/12/2026) ; gros projets sur la branche `test`, fusionnés dans `main` seulement après validation par l’utilisateur.
 
 ## Structure du dépôt
 - `docs/` : **le site à publier**. **Cloudflare (Workers)** depuis le 13/12/2026 : adresse `prismadex.app`, publié tout seul à chaque push sur `main` (autres branches = adresses d’essai) ; réglages `wrangler.jsonc` (dossier `docs` tel quel, sans build) ; `worker.js` sert pour `p/*` (Cloudflare ne découpe pas les fichiers : il renvoie le morceau demandé, requête « Range », sinon un sprite téléchargeait tout le lot) et pour les pages HTML (`/`, `/confidentialite`) : il les **compresse lui-même en gzip**, car `no-transform` empêche aussi Cloudflare de compresser (index.html 1,16 Mo → ~360 Ko) ; en-têtes de sécurité dans `docs/_headers` (`frame-ancestors 'none'`…).
