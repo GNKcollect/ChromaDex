@@ -79,5 +79,10 @@
  "Lancement de PrismaDex": "PrismaDex launch",
  ": ton Pokédex shiny, ta Vitrine, tes shasses avec compteur et Détection auto, l’import de tes .sav, tes statistiques, la sauvegarde Google Drive et ton profil public. Bonne shasse !": ": your shiny Pokédex, your Showcase, your hunts with counter and automatic detection, .sav import, your stats, Google Drive backup and your public profile. Happy hunting!",
  "Impossible de charger ce profil pour le moment. Réessaie dans un moment.": "Can’t load this profile right now. Try again in a moment.",
- "Réessayer": "Try again"
+ "Réessayer": "Try again",
+ "Phase {} · en cours": "Phase {} · in progress",
+ "en cours": "in progress",
+ "rencontres au total": "encounters in total",
+ "{} attaques apprenables par {}.": "{} moves learnable by {}.",
+ "{} attaques apprenables par {} dans {}.": "{} moves learnable by {} in {}."
 }

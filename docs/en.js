@@ -29,8 +29,9 @@ function tr(s){var k=s.replace(/[\u00a0\u202f]/g,' ').replace(/\s+/g,' ').trim()
 var A=['title','placeholder','aria-label','alt'],SK=/^(SCRIPT|STYLE|TEXTAREA|NOSCRIPT)$/;
 function walk(n){var t,v,i;
   if(n.nodeType===3){var p=n.parentNode;if(!p||p.nodeType!==1||SK.test(p.nodeName)||p.isContentEditable)return;v=n.nodeValue;t=ty(tr(v));if(t!==v)n.nodeValue=t;return}
-  if(n.nodeType!==1||SK.test(n.nodeName))return;
+  if(n.nodeType!==1||(SK.test(n.nodeName)&&n.nodeName!=='TEXTAREA'))return;
   for(i=0;i<A.length;i++)if((v=n.getAttribute(A[i]))&&(t=tr(v))!==v)n.setAttribute(A[i],t);
+  if(n.nodeName==='TEXTAREA')return;// son texte = saisie de l'utilisateur, seul le placeholder est traduit
   if(n.nodeName==='OPTION'&&n.parentNode&&n.parentNode.nodeName==='DATALIST'&&(v=n.value)&&(t=tr(v))!==v)n.value=t;// listes de saisie : la valeur est le texte affiché
   if(n.nodeName==='INPUT'&&n.hasAttribute('data-acl')&&(v=n.value)&&(t=tr(v))!==v)n.value=t;
   for(var c=n.firstChild;c;c=c.nextSibling)walk(c)}
