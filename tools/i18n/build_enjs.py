@@ -1,12 +1,21 @@
 # Écrit docs/en-data.js à partir de en_terms.json (termes du jeu, build_en.py) et en_ui.json (textes de l'interface, traduits à la main).
 import json
 g = json.load(open('en_terms.json', encoding='utf8'))
-ty = {k: g[k] for k in ["Normal", "Combat", "Poison", "Sol", "Roche", "Insecte", "Spectre", "Acier", "Feu", "Eau", "Plante", "Électrik", "Psy", "Glace", "Dragon", "Ténèbres"]}
+ty = {k: g[k] for k in ["Normal", "Combat", "Poison", "Sol", "Roche", "Insecte", "Spectre", "Acier", "Feu", "Eau", "Plante", "Électrik", "Psy", "Glace", "Dragon", "Ténèbres", "Fée"]}
 ty['Vol'] = 'Flying'; g['Vol'] = 'Fly'  # « Vol » = type Flying, attaque Fly
 ty.update({'Normale': 'Normal', 'Attaque': 'Attack', 'Défense': 'Defense', 'Vitesse': 'Speed', 'Cape Plante': 'Plant Cloak', 'Cape Sable': 'Sandy Cloak', 'Cape Déchet': 'Trash Cloak',
   'Mer Ouest': 'West Sea', 'Mer Est': 'East Sea', 'Chaleur': 'Heat', 'Lavage': 'Wash', 'Froid': 'Frost', 'Hélice': 'Fan', 'Tonte': 'Mow', 'Alternative': 'Altered', 'Originelle': 'Origin',
   'Terrestre': 'Land', 'Céleste': 'Sky', 'Raie Rouge': 'Red-Striped', 'Raie Bleue': 'Blue-Striped', 'Printemps': 'Spring', 'Été': 'Summer', 'Automne': 'Autumn', 'Hiver': 'Winter',
-  'Avatar': 'Incarnate', 'Totémique': 'Therian', 'Noir': 'Black', 'Blanc': 'White', 'Décidée': 'Resolute'})
+  'Avatar': 'Incarnate', 'Totémique': 'Therian', 'Noir': 'Black', 'Blanc': 'White', 'Décidée': 'Resolute',
+  'Motif Floraison': 'Meadow Pattern', 'Motif Blizzard': 'Icy Snow Pattern', 'Motif Banquise': 'Polar Pattern', 'Motif Glace': 'Tundra Pattern', 'Motif Continent': 'Continental Pattern',
+  'Motif Verdure': 'Garden Pattern', 'Motif Monarchie': 'Elegant Pattern', 'Motif Métropole': 'Modern Pattern', 'Motif Rivage': 'Marine Pattern', 'Motif Archipel': 'Archipelago Pattern',
+  'Motif Sécheresse': 'High Plains Pattern', 'Motif Sable': 'Sandstorm Pattern', 'Motif Delta': 'River Pattern', 'Motif Cyclone': 'Monsoon Pattern', 'Motif Mangrove': 'Savanna Pattern',
+  'Motif Zénith': 'Sun Pattern', 'Motif Soleil Levant': 'Ocean Pattern', 'Motif Jungle': 'Jungle Pattern', 'Motif Fantaisie': 'Fancy Pattern', 'Motif Poké Ball': 'Poké Ball Pattern',
+  'Fleur Rouge': 'Red Flower', 'Fleur Jaune': 'Yellow Flower', 'Fleur Orange': 'Orange Flower', 'Fleur Bleue': 'Blue Flower', 'Fleur Blanche': 'White Flower',
+  'Forme Sauvage': 'Natural Form', 'Coupe Cœur': 'Heart Trim', 'Coupe Étoile': 'Star Trim', 'Coupe Diamant': 'Diamond Trim', 'Coupe Demoiselle': 'Debutante Trim',
+  'Coupe Madame': 'Matron Trim', 'Coupe Monsieur': 'Dandy Trim', 'Coupe Reine': 'La Reine Trim', 'Coupe Kabuki': 'Kabuki Trim', 'Coupe Pharaon': 'Pharaoh Trim',
+  'Taille Normale': 'Average Size', 'Taille Mini': 'Small Size', 'Taille Maxi': 'Large Size', 'Taille Ultra': 'Super Size',
+  'Hoopa Enchaîné': 'Hoopa Confined', 'Hoopa Déchaîné': 'Hoopa Unbound'})
 import glob
 t = {}
 for f in sorted(glob.glob('ui/*.json')): t.update(json.load(open(f, encoding='utf8')))
