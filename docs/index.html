@@ -1938,7 +1938,7 @@ function render(){
   const sk=e=>SORT[0]==='d'?(e.dt||null):(encOf(e)||null),asc=SORT==='dold'||SORT==='enc+',cmp=(a,b)=>a===null?(b===null?0:1):b===null?-1:(a<b?-1:a>b?1:0)*(asc?1:-1);
   const shb=(p,c)=>`<button class="btn mqgo${c||''}" data-act="hstart" data-sp="${p[0]}" title="Démarrer une shasse de ${esc(p[1])} · Pokédex régional : ${esc(DXG.filter(d=>DXS[d[0]].has(p[0])).map(d=>d[1]).join(', ')||'échange / événement')}">Shasser</button>`;
   if(SORT!=='num'&&SORT!=='gen'&&view==='dex'){items.forEach(it=>{const ks=it.L.map(sk).filter(k=>k!==null).sort((a,b)=>a<b?-1:a>b?1:0);it.k=ks.length?(asc?ks[0]:ks[ks.length-1]):null});items.sort((a,b)=>cmp(a.k,b.k))}
-  const card=(p,e,c,one,av)=>`<div class="card ${e?'on':'off'}${e&&e.pin?' pn':''}" tabindex="0" role="button" data-id="${p[0]}">${!one&&c>1?`<span class="x">×${c}</span>`:''}${e?bimg(e.ball).replace('class="bi"','class="bb"'):''}${spr(p[0],sgame(e),96,fmOf(e,p[0]),e&&e.sex)}<div class="n">#${String(p[0]).padStart(3,'0')}${one?' · '+esc(e.game):''}</div><div class="nm"${e&&e.nick?` title="${esc(p[1])}"`:''}>${esc(e&&e.nick?e.nick:p[1])}${e&&e.sex==='Mâle'?'<span class="sx m" title="Mâle">♂</span>':e&&e.sex==='Femelle'?'<span class="sx f" title="Femelle">♀</span>':''}${fmOf(e,p[0])||(FM[p[0]]&&e)?` <span class="fb">${esc(fmLab(p[0],fmOf(e,p[0])))}</span>`:''}</div>${av||''}</div>`;
+  const card=(p,e,c,one,av)=>`<div class="card ${e?'on':'off'}${e&&e.pin?' pn':''}" tabindex="0" role="button" data-id="${p[0]}">${c>1?`<span class="x" title="${c} shiny de cette espèce">×${c}</span>`:''}${e?bimg(e.ball).replace('class="bi"','class="bb"'):''}${spr(p[0],sgame(e),96,fmOf(e,p[0]),e&&e.sex)}<div class="n">#${String(p[0]).padStart(3,'0')}${one?' · '+esc(e.game):''}</div><div class="nm"${e&&e.nick?` title="${esc(p[1])}"`:''}>${esc(e&&e.nick?e.nick:p[1])}${e&&e.sex==='Mâle'?'<span class="sx m" title="Mâle">♂</span>':e&&e.sex==='Femelle'?'<span class="sx f" title="Femelle">♀</span>':''}${fmOf(e,p[0])||(FM[p[0]]&&e)?` <span class="fb">${esc(fmLab(p[0],fmOf(e,p[0])))}</span>`:''}</div>${av||''}</div>`;
   const rs=$('#rsum');
   fchUI();
   if(view==='hu'){huView(el);rs.textContent=HU.length?HU.length+' shasse'+(HU.length>1?'s':'')+' en cours':'';qnUI(-1);return}
@@ -1952,7 +1952,7 @@ function render(){
     rs.textContent='';return}
   const out=[];
   if(view==='vit'){let es=[];items.forEach(it=>[...it.L].sort((x,y)=>(x.dt||'')<(y.dt||'')?-1:1).forEach(e=>es.push({p:it.p,e})));
-    if(SORT==='gen'){const gk=e=>gnOf(e.game)||99;es.sort((a,b)=>gk(a.e)-gk(b.e))}else if(SORT!=='num')es.sort((a,b)=>cmp(sk(a.e),sk(b.e)));es.forEach(x=>out.push(card(x.p,x.e,1,1)));rs.textContent=out.length+' capture'+(out.length>1?'s':'');qnUI(out.length)}
+    if(SORT==='gen'){const gk=e=>gnOf(e.game)||99;es.sort((a,b)=>gk(a.e)-gk(b.e))}else if(SORT!=='num')es.sort((a,b)=>cmp(sk(a.e),sk(b.e)));es.forEach(x=>out.push(card(x.p,x.e,(IX[x.p[0]]||[]).length,1)));rs.textContent=out.length+' capture'+(out.length>1?'s':'');qnUI(out.length)}
   else{items.forEach(it=>out.push(card(it.p,pin(it.L),it.L.length,0,it.L.length?'':shb(it.p,' hv'))));rs.textContent=(anyF()||qm)?items.length+' résultat'+(items.length>1?'s':''):'';qnUI(items.length)}
   const el2=el;
   if(!out.length){el2.className='';el2.innerHTML=view==='vit'&&!anyF()&&!qm?'<p class="empty">Ta vitrine est vide. Ouvre le Pokédex et clique sur un Pokémon pour ajouter ta première capture.</p>':noRes();return}
