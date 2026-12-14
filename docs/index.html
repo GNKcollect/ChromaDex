@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com; style-src 'self' 'unsafe-inline' https://accounts.google.com; img-src 'self' blob: data:; font-src 'self' data:; connect-src 'self' https://www.googleapis.com https://oauth2.googleapis.com https://accounts.google.com; frame-src https://accounts.google.com; worker-src 'self'; manifest-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin">
-<title>PrismaDex – Pokédex shiny et compteur de shasse</title>
+<title>PrismaDex – Shiny Dex vitrine et compteur automatique</title>
 <meta name="description" content="Pokédex shiny gratuit pour les Pokémon des générations 1 à 5 : compteur de shasse, détection automatique des rencontres, import de tes sauvegardes .sav, vitrine et statistiques. Sans compte, tes données restent chez toi.">
 <link rel="canonical" href="https://prismadex.app/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="PrismaDex">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:url" content="https://prismadex.app/">
-<meta property="og:title" content="PrismaDex – Pokédex shiny et compteur de shasse">
+<meta property="og:title" content="PrismaDex – Shiny Dex vitrine et compteur automatique">
 <meta property="og:description" content="Pokédex shiny gratuit pour les Pokémon des générations 1 à 5 : compteur de shasse, détection automatique des rencontres, import de tes sauvegardes .sav, vitrine et statistiques. Sans compte, tes données restent chez toi.">
 <meta property="og:image" content="https://prismadex.app/og.png">
 <meta property="og:image:width" content="1200">
@@ -21,6 +21,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"PrismaDex","url":"https://prismadex.app/","applicationCategory":"GameApplication","operatingSystem":"Navigateur web","inLanguage":["fr","en"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"description":"Pokédex shiny gratuit pour les Pokémon des générations 1 à 5 : compteur de shasse, détection automatique des rencontres, import de tes sauvegardes .sav, vitrine et statistiques. Sans compte, tes données restent chez toi."}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#1b1b1b">
+<link rel="icon" type="image/png" sizes="96x96" href="favicon-96.png"><!-- pour Google (multiple de 48 px, fond noir plein) -->
 <link rel="icon" type="image/svg+xml" href="favicon.svg?v=2">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon.png?v=2">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
@@ -51,9 +52,13 @@ function bgApply(){var r=document.documentElement.style,id=bgCur();if(id==='none
 /* Le SVG (surtout flouté) était redessiné sans cesse au défilement (saccades, surtout Firefox) : même tuile convertie une fois en image PNG. */
 function bgPng(v,s,T,n){var im=new Image();im.onload=function(){try{var k=Math.min(2,Math.ceil(window.devicePixelRatio||1)),cv=document.createElement('canvas');cv.width=cv.height=T*k;cv.getContext('2d').drawImage(im,0,0,T*k,T*k);
   cv.toBlob(function(bl){if(!bl||bgApply.n!==n)return;var U=bgPng.u||(bgPng.u={}),u=URL.createObjectURL(bl);document.documentElement.style.setProperty(v,"url('"+u+"')");if(U[v])URL.revokeObjectURL(U[v]);U[v]=u},'image/png')}catch(e){}};im.src='data:image/svg+xml,'+encodeURIComponent(s)}
-/* Firefox : halo qui défile (pas de calque fixe), répété tous les 100vh ; chaque dégradé copié 1 écran plus haut et plus bas pour que les répétitions se raccordent sans couture */
-function hxApply(){try{if(!CSS.supports('-moz-appearance','none'))return;var e=document.documentElement,g=getComputedStyle(e).getPropertyValue('--ghalo').match(/radial-gradient\((?:[^()]|\([^()]*\))*\)/g);if(!g)return;var o=[];
-  g.forEach(function(x){[0,-100,100].forEach(function(k){o.push(x.replace(/at\s+(\S+)\s+(-?[\d.]+)%/,function(m,a,b){return 'at '+a+' '+(+b+k)+'%'}))})});e.style.setProperty('--ghalof',o.join(','))}catch(x){}}
+/* Firefox : halo qui défile (pas de calque fixe). Tuile de 5 écrans (500vh dans le CSS) : écran 1 = halos d'origine, écrans 2 à 5 = mêmes halos placés au hasard (tirage fixe) ;
+   ceux du 1er et du dernier écran sont copiés une tuile plus bas / plus haut pour que les répétitions se raccordent sans couture */
+function hxApply(){try{if(!CSS.supports('-moz-appearance','none'))return;var e=document.documentElement,g=getComputedStyle(e).getPropertyValue('--ghalo').match(/radial-gradient\((?:[^()]|\([^()]*\))*\)/g);if(!g)return;
+  var S=5,o=[],sd=7,rnd=function(){sd=sd*16807%2147483647;return sd/2147483647},at=function(x,X,Y){return x.replace(/at\s+\S+\s+\S+%/,'at '+X+'% '+Y+'%')};
+  for(var i=0;i<S;i++)g.forEach(function(x,k){var m=x.match(/at\s+(-?[\d.]+)%\s+(-?[\d.]+)%/),X=i?Math.round(5+rnd()*90):+m[1],Y=(i+(i?.1+rnd()*.8:m[2]/100))*100/S;
+    o.push(at(x,X,Y));if(i===0)o.push(at(x,X,Y+100));if(i===S-1)o.push(at(x,X,Y-100))});
+  e.style.setProperty('--ghalof',o.join(','))}catch(x){}}
 document.addEventListener('DOMContentLoaded',hxApply);
 try{bgApply();matchMedia('(prefers-color-scheme: dark)').addEventListener('change',bgApply)}catch(e){}
 </script>
@@ -531,8 +536,8 @@ a.btn{color:var(--ink);text-decoration:none;display:inline-flex;align-items:cent
 .psr>span{line-height:1.2;align-self:center}.psr>.row{margin:0}.psj .btn{font-weight:600;color:var(--ink);font-size:14px;margin:0}.psrh{margin:2px 0 18px!important}
 .psj{margin:14px 0 0;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font-size:14px}.psj .row{gap:8px;flex-wrap:wrap;margin-top:10px}.psj label.btn{cursor:pointer}
 .psp h3{margin-bottom:16px}.psp .psr{margin:14px 0;row-gap:14px}.psp .psrh{margin:6px 0 22px!important}.psp .psrf{margin:22px 0 0!important}
-.psg{display:flex;align-items:stretch;gap:12px 22px;flex-wrap:wrap;margin:0 0 22px}.psgl{flex:0 1 auto;min-width:0}.psgl .psr:first-child{margin-top:0}.psgl .psr:last-child{margin-bottom:0}
-.psg .psrh{flex:1 1 180px;max-width:300px;margin:0!important;padding:4px 0 4px 18px;border-left:2px solid var(--line);display:flex;align-items:center;font-size:13.5px;line-height:1.5}
+.psg{display:flex;align-items:flex-end;gap:12px 22px;flex-wrap:wrap;margin:0 0 22px}.psgl{flex:0 1 auto;min-width:0}.psgl .psr:first-child{margin-top:0}.psgl .psr:last-child{margin-bottom:0}
+.psg .psrh{flex:1 1 180px;max-width:300px;margin:0!important;padding:0 0 0 18px;min-height:40px;/* trait de la hauteur de la ligne « Mode du Pokédex » : on voit que le texte s’y rapporte */border-left:2px solid var(--line);display:flex;align-items:center;font-size:13.5px;line-height:1.5}
 /* Retours à la ligne : pas de mot seul en fin de paragraphe, titres équilibrés */
 p,li,.hint,label,dd,small,.msg{text-wrap:pretty}h1,h2,h3,h4{text-wrap:balance}
 /* textes courts (1 à 3 lignes) : lignes équilibrées, jamais 2 mots seuls en bas */
@@ -545,9 +550,9 @@ p,li,.hint,label,dd,small,.msg{text-wrap:pretty}h1,h2,h3,h4{text-wrap:balance}
 .hun b[data-hn]{cursor:text;border-bottom:2px dashed transparent}.hun b[data-hn]:hover,.hun b[data-hn]:focus-visible{border-bottom-color:var(--mut);outline:none}
 .hun .hni{width:6.5ch;min-width:0;font:400 40px/1 var(--font-titre);text-align:center;padding:4px 6px;border-radius:10px;border:2px solid var(--glow);background:var(--panel);color:var(--ink);-moz-appearance:textfield}.hun .hni::-webkit-inner-spin-button{display:none}
 /* Phases d’une shasse : ligne sous le compteur + fenêtre « Quel shiny ? » */
-.hph{display:flex;flex-wrap:wrap;justify-content:flex-start;align-items:center;gap:4px 22px;overflow:hidden;margin-top:var(--s3);font-size:13px;line-height:24px;color:var(--mut)}.hph>span{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}/* trait à gauche de chaque morceau, décalé de 12 px : celui qui commence une ligne a son trait coupé (overflow) */.hph>span{border-left:2px solid var(--line);padding-left:10px;margin-left:-12px}.hpha{all:unset;display:block;margin-top:var(--s1);font-size:13px;cursor:pointer;color:var(--acc);font-weight:600;text-decoration:underline;text-underline-offset:3px}.hpha:hover{color:var(--ink)}.hpha:focus-visible{outline:2px solid var(--glow);outline-offset:2px;border-radius:4px}
+.hph{display:flex;flex-wrap:wrap;justify-content:flex-start;align-items:center;gap:4px 18px;overflow:hidden;margin-top:var(--s3);font-size:13px;line-height:24px;color:var(--mut)}.hph>span{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}/* trait à gauche de chaque morceau, décalé de 10 px : celui qui commence une ligne a son trait coupé (overflow) */.hph>span{border-left:2px solid var(--line);padding-left:8px;margin-left:-10px}.hpha{all:unset;display:block;margin-top:var(--s1);font-size:13px;cursor:pointer;color:var(--acc);font-weight:600;text-decoration:underline;text-underline-offset:3px}.hpha:hover{color:var(--ink)}.hpha:focus-visible{outline:2px solid var(--glow);outline-offset:2px;border-radius:4px}
 .phl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}.phi{position:relative;display:flex;align-items:center;gap:var(--s4);padding:var(--s3) 0 var(--s3) 28px}.phi::before{content:'';position:absolute;left:7px;top:0;bottom:0;width:2px;background:var(--line)}.phi:first-child::before{top:50%}.phi:last-child::before{bottom:50%}.phd{position:absolute;left:2px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:var(--panel);border:2px solid var(--mut)}.phi.on .phd{border-color:var(--glow);background:var(--glow)}.phsp{flex:none;display:grid;place-items:center;width:64px;height:64px}.phsp img{max-width:64px;max-height:64px;image-rendering:pixelated}.phx{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}.phx>b{color:var(--acc)}.phi.on .phx>b{color:var(--glow)}.phx small{color:var(--mut)}.phx .phm{align-self:flex-start;margin-top:var(--s1);padding:4px 12px;min-height:0;font-size:13px}#phe{display:flex;flex-direction:column;gap:6px;margin:0}#phe>b{color:var(--acc)}#phe .hint{margin:0}#phe .row{gap:8px;flex-wrap:wrap}#phe input[name=sp]{flex:1 1 160px;min-width:0}#phe input[name=n]{width:120px}.phtt{margin:var(--s4) 0 0}.hph b{color:var(--ink);font-weight:700}.hph>span:first-child{color:var(--acc);font-weight:700}
-.hphs{display:inline-flex;width:24px;height:24px;overflow:hidden;vertical-align:middle;margin:0 2px}.hphs img{width:24px;height:24px;object-fit:contain;image-rendering:pixelated}
+.hphl{font-style:normal}.hu{container-type:inline-size}@container (max-width:460px){.hph{font-size:12px}.hph .hphl{display:none}}/* carte étroite : tout sur une ligne */.hphs{display:inline-flex;width:24px;height:24px;overflow:hidden;vertical-align:middle;margin:0 2px}.hphs img{width:24px;height:24px;object-fit:contain;image-rendering:pixelated}
 .fnd{display:flex;flex-direction:column;gap:var(--s5)}.fndc{display:flex;align-items:center;justify-content:flex-start;gap:var(--s4);text-align:left;padding:12px 20px}.fndc b{display:block;font-size:17px}.fndc small{display:block;font-weight:500;opacity:.85}.fndc .fnds{flex:none;display:flex}
 .fndp{display:flex;flex-direction:column;gap:var(--s3);border:1px solid var(--line);border-radius:14px;padding:var(--pad)}.fndp .hint{margin:0}.fndp .hpl{display:flex;flex-direction:column;gap:6px}.fndp>.btn{align-self:flex-start}
 @media (max-width:420px){#dlg2:has(.welg){width:calc(100vw - 16px);max-width:none}#dlg2:has(.welg) .db{padding-left:12px;padding-right:12px}#dlg2 .welc{padding:12px}}
@@ -690,10 +695,10 @@ html.ns .spw.nsp>*{filter:none!important}
 .hug .hu .spw .hsp .an,.ch .spw .hsp .an{box-sizing:content-box;padding:18px}
 /* ===== Firefox seulement : défilement fluide (mesuré dans Firefox 162 : pire image ~240 ms → ~80 ms).
    Firefox re-mélange à chaque image tout ce qui est translucide au-dessus d'un calque fixe : le halo de couleur défile donc avec la page
-   (répété tous les 100vh, raccordé sans couture par hxApply()), et les cartes perdent leur ombre floue (le verre et le flou restent). */
+   (tuile de 5 écrans aux halos placés au hasard, raccordée sans couture par hxApply()), et les cartes perdent leur ombre floue (le verre et le flou restent). */
 @supports (-moz-appearance:none){
   body{position:relative;min-height:100vh}
-  body::before{position:absolute;background-image:var(--ghalof,none);background-size:100% 100vh;background-repeat:repeat-y}/* --ghalof : hxApply() */
+  body::before{position:absolute;background-image:var(--ghalof,none);background-size:100% 500vh;background-repeat:repeat-y}/* --ghalof : hxApply(), tuile de 5 écrans */
   html .grid .card,html .vit .card{--gsh:inset 0 1px 0 rgba(255,255,255,.14)}
   html .side{--gsh:inset 0 1px 0 rgba(255,255,255,.14);--gbsh:inset 0 1px 0 rgba(255,255,255,.08)}/* panneau collé : ombres floues redessinées au défilement */
 }
@@ -891,13 +896,13 @@ function hydrate(){document.querySelectorAll('.hsp img[data-an]').forEach(async 
     if(fr){const buf=await getPart(fr[0],'png',fr[1],fr[2]);im.removeAttribute('style');im.className='fr an';grow(im);im.src=blob(fr[0]+id+ak,buf,mt(buf),'f')}
     else if(!(e.length>3&&e[2]===0)){const pn=px+e[0],buf=await getPart(pf(pn),'gif',e[1],e[2]);im.removeAttribute('style');im.className='fr an';grow(im);im.src=blob(pn+id+'f',buf,'image/gif','f')}
     const br=(BRT[ak]||{})[id];
-    if(br){const buf=await getPart(br[0],'png',br[1],br[2]),b=document.createElement('img');b.className='bk an';b.alt='';grow(b);b.src=blob(br[0]+id+ak+'b',buf,mt(buf),'b');im.parentNode.querySelectorAll('.bk.st').forEach(x=>x.remove());im.parentNode.appendChild(b);im.parentNode.title='Survole pour voir de dos'}
-    else if(e&&e.length>3){const pn=px+e[0],buf=await getPart(pf(pn),'gif',e[3],e[4]),b=document.createElement('img');b.className='bk an';b.alt='';grow(b);b.src=blob(pn+id+'b',buf,px!=='p'&&px!=='pf'&&px[0]!=='q'?'image/png':'image/gif','b');im.parentNode.querySelectorAll('.bk.st').forEach(x=>x.remove());im.parentNode.appendChild(b);im.parentNode.title='Survole pour voir de dos'}}catch(x){}
+    if(br){const buf=await getPart(br[0],'png',br[1],br[2]),b=document.createElement('img');b.className='bk an';b.alt='';grow(b);b.src=blob(br[0]+id+ak+'b',buf,mt(buf),'b');im.parentNode.querySelectorAll('.bk.st').forEach(x=>x.remove());im.parentNode.appendChild(b);if(!im.closest('.hu'))im.parentNode.title='Survole pour voir de dos'}
+    else if(e&&e.length>3){const pn=px+e[0],buf=await getPart(pf(pn),'gif',e[3],e[4]),b=document.createElement('img');b.className='bk an';b.alt='';grow(b);b.src=blob(pn+id+'b',buf,px!=='p'&&px!=='pf'&&px[0]!=='q'?'image/png':'image/gif','b');im.parentNode.querySelectorAll('.bk.st').forEach(x=>x.remove());im.parentNode.appendChild(b);if(!im.closest('.hu'))im.parentNode.title='Survole pour voir de dos'}}catch(x){}
     /* Dos fixe de secours (atlas k/) : chargé seulement si le dos animé n'a pas pu s'afficher. */
     if(im.parentNode)im.parentNode.querySelectorAll('.bk.st img[data-src]').forEach(k=>{k.src=k.dataset.src;k.removeAttribute('data-src')})})}
 function hsp(id,game,fm,sex){
   const k=GS[game]||'df',i=(M[k]||M.df)[id-1],j=i>=0?i:M.df[id-1],ak=AM[k]?k:'bw',m=AM[ak],ff=fok(id,fm);let fr,bk='';const Z=['dp','pt','hgss'].includes(k)?160:96;
-  const an=k==='bw'?(ff?'f':'bw'):['rs','em','frlg'].includes(k)?'e':k==='crystal'?'c':k==='dp'?'qd':k==='pt'?'qp':k==='hgss'?'qh':'',key=ff?id+'-'+fm:(femKey(id,game,sex,fm)||id),fe=!ff&&sex==='Femelle'&&(FEMS[k]||{})[id];
+  const an=k==='bw'?(ff?'f':'bw'):['rs','em','frlg'].includes(k)?'e':['crystal','gold','silver'].includes(k)?'c':/* Or et Argent n'ont pas de sprites animés : ceux de Cristal */k==='dp'?'qd':k==='pt'?'qp':k==='hgss'?'qh':'',key=ff?id+'-'+fm:(femKey(id,game,sex,fm)||id),fe=!ff&&sex==='Femelle'&&(FEMS[k]||{})[id];
   if(ff){const S=fset(game);fr=`<img class="fr st fa fa-${S}-f"${an?` data-an="${key}" data-ak="${an}"`:''} alt="" src="${TP}" style="${fpos(id,fm,Z)}">`;bk=`<div class="bk st fa fa-${S}-b" style="${fpos(id,fm,Z)}"></div>`}
   else{
   fr=`<img class="fr st"${an?` data-an="${key}" data-ak="${an}"`:''} alt=""${fe?femImg(k,id):` data-u="${j}"`} src="${fe?TP:uU(j)}" style="width:${Z}px;height:${Z}px">`;
@@ -2547,7 +2552,7 @@ $('#dlg2').addEventListener('keydown',e=>{if(!GV.h||!$('#dlg2').querySelector('.
 $('#dlg2').addEventListener('close',()=>{if(!GV.h)return;GV.h='';if(GV.ro){GV.ro.disconnect();GV.ro=null}if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});$('#dlg2').querySelectorAll('.gvv video').forEach(v=>v.srcObject=null);if(view==='hu')document.querySelectorAll('.hgv .gvv').forEach(gvApply)});
 function huCard(h){
   const p=P[h.sp-1],o=hOdds(h),pc=hPct(h),st=+h.step>1?+h.step:1;
-  return `<div class="hu${HUS===h.id?' sel':''}${h.run?'':' stop'}" data-hu="${h.id}"><div class="huh"><div class="spw${nsp(h.sp,hG(h)[0]||h.game)}">${hsp(h.sp,h.game,h.fm||undefined)}</div><div class="hnm"><b>${esc(p[1])}${FM[h.sp]&&h.fm?` <small style="font-weight:600;color:var(--mut)">${esc(fmLab(h.sp,h.fm))}</small>`:''}</b><span>${esc(h.hm||'Méthode non précisée')}</span>${hG(h).length>1?cartsImg(hG(h)):''}</div>${hG(h).length>1?'':cartsImg(hG(h))}</div>
+  return `<div class="hu${HUS===h.id?' sel':''}${h.run?'':' stop'}" data-hu="${h.id}"><div class="huh"><div class="spw${nsp(h.sp,hG(h)[0]||h.game)}">${hsp(h.sp,h.game,h.fm||undefined).replace(/ title="[^"]*"/,'')/* pas de dos sur les cartes de shasse */}</div><div class="hnm"><b>${esc(p[1])}${FM[h.sp]&&h.fm?` <small style="font-weight:600;color:var(--mut)">${esc(fmLab(h.sp,h.fm))}</small>`:''}</b><span>${esc(h.hm||'Méthode non précisée')}</span>${hG(h).length>1?cartsImg(hG(h)):''}</div>${hG(h).length>1?'':cartsImg(hG(h))}</div>
   <div class="hun"><button class="btn hum" data-act="hdec" title="Retirer ${st} (touche −)" aria-label="Retirer ${st}">−</button><b data-hn data-act="hnset" tabindex="0" role="button" title="Clique pour taper le nombre de rencontres (ex. une shasse commencée avant PrismaDex)">${fnum(h.n||0)}</b><button class="btn pri hup" data-act="hinc" title="Ajouter ${st} (touche Espace ou +) : le chrono démarre tout seul s’il est arrêté">+${st}</button></div>${hPhHTML(h)}
   <div class="hmd"><div class="huo${radRate(h)?' hrd':''}" data-ho>${hRateHTML(h)}</div>
   <div class="hbar"><i data-hb style="width:${Math.min(100,pc)}%"></i></div>
@@ -2579,7 +2584,7 @@ function huAdd(h,d){if(d>0&&!h.run)huStart(h);const st=+h.step>1?+h.step:1;
 setInterval(()=>{if(view!=='hu')return;HU.forEach(h=>{if(h.run){const e=document.querySelector(`[data-hu="${h.id}"] [data-ht]`);if(e)e.textContent=hms(hTime(h))}})},1000);
 const spGames=sp=>{const sg=GEN.findIndex(g=>sp>=g[0]&&sp<=g[1])+1;return GAMES.filter(g=>g!=='Autre'&&GENOF(g)>=sg)};
 const GN=['','1re','2e','3e','4e','5e'];
-const hfFields=(h)=>{const sp=h.sp,G=sp?spGames(sp):GAMES.filter(g=>g!=='Autre');let sel=hG(h).filter(g=>G.includes(g));if(!sel.length&&!h.id&&G.includes(lastGame))sel=[lastGame];
+const hfFields=(h)=>{const sp=h.sp,G=sp?spGames(sp):GAMES.filter(g=>g!=='Autre');const sel=hG(h).filter(g=>G.includes(g));/* rien de coché d'office : sinon tout décocher recochait le jeu de la dernière shasse */
   const sg=sel.length?GENOF(sel[0]):0,g=sel[0]||'',byG={};G.forEach(x=>(byG[GENOF(x)]=byG[GENOF(x)]||[]).push(x));
   return `<div class="w"><div class="hgl">Jeux <span class="hint">· plusieurs possibles s’ils sont de la même génération (une console par jeu)</span></div>${Object.keys(byG).map(k=>`<div class="hgg"><span class="hgn">${GN[k]||k+'e'} gén.</span>${byG[k].map(x=>{const dis=sg&&+k!==sg;return `<label class="hgc${dis?' dis':''}" title="${dis?'Une autre génération est déjà choisie':'Pokémon '+esc(x)}"><input type="checkbox" name="games" value="${esc(x)}"${sel.includes(x)?' checked':''}${dis?' disabled':''}>${CART[x]?`<img src="c/${CART[x]}.webp" alt="" loading="lazy">`:''}<span>${esc(x)}</span></label>`}).join('')}</div>`).join('')}</div>
   ${sp&&FM[sp]?`<label class="w">Forme<select name="fm">${FM[sp].map(([k,lab])=>`<option value="${esc(k)}"${(h.fm||'')===k?' selected':''}>${esc(lab)}</option>`).join('')}</select></label>`:''}
@@ -2593,7 +2598,7 @@ function hFound(h){const G=hG(h);if(G.length>1){const L=dtOf(h.id).filter(d=>dtG
 /* « Je l'ai trouvé ! » : ta cible, ou un autre shiny = une phase (le compteur repart à 0, la shasse continue) */
 const hPhT=h=>(h.n||0)+(h.ph||[]).reduce((a,x)=>a+(+x.n||0),0);
 function hPhHTML(h){const L=h.ph||[];if(!L.length)return '';const x=L[L.length-1];
-  return `<div class="hph" title="${esc(L.map((y,i)=>'Phase '+(i+1)+' – '+P[y.sp-1][1]+' – '+fnum(+y.n||0)+' rencontres').join('\n'))}"><span>Phase ${L.length+1}</span><span>Phase d’avant : <i class="hphs">${spr(x.sp,x.g||'',24)}</i></span><span>${esc(P[x.sp-1][1])} <b>${fnum(+x.n||0)}</b></span><span><b data-hpt>${fnum(hPhT(h))}</b> au total</span></div><button type="button" class="hpha" data-act="hphall">Voir toutes les phases</button>`}
+  return `<div class="hph" title="${esc(L.map((y,i)=>'Phase '+(i+1)+' – '+P[y.sp-1][1]+' – '+fnum(+y.n||0)+' rencontres').join('\n'))}"><span>Phase ${L.length+1}</span><span><em class="hphl">Phase d’avant : </em><i class="hphs">${spr(x.sp,x.g||'',24)}</i>${esc(P[x.sp-1][1])} <b>${fnum(+x.n||0)}</b></span><span><b data-hpt>${fnum(hPhT(h))}</b> au total</span></div><button type="button" class="hpha" data-act="hphall">Voir toutes les phases</button>`}
 /* Fenêtre « Toutes les phases » : frise verticale, chaque phase modifiable (Pokémon, rencontres) ; ed = index de la phase en cours de modification */
 function openPhases(h,ed){const d=$('#dlg2'),L=h.ph||[],nm=esc(P[h.sp-1][1]);
   const it=(x,i)=>`<li class="phi"><span class="phd"></span><span class="phsp${nsp(x.sp,x.g)}">${spr(x.sp,x.g||'',56)}</span><div class="phx">${ed===i?`<form id="phe" data-hid="${h.id}" data-i="${i}"><b>Phase ${i+1}</b><div class="row"><input name="sp" value="${esc(P[x.sp-1][1])}" autocomplete="off" aria-label="Pokémon shiny de la phase" required><input name="n" type="number" min="0" max="9999999" value="${+x.n||0}" aria-label="Rencontres" required><button class="btn pri">Enregistrer</button><button type="button" class="btn" data-act="phedit" data-hid="${h.id}" data-i="-1">Annuler</button></div><p class="hint">Les rencontres de la fiche de capture liée sont mises à jour aussi. Le Pokémon de la fiche ne change pas : modifie-la depuis le Pokédex si besoin.</p></form>`:`<b>Phase ${i+1}</b><span>${esc(P[x.sp-1][1])} · <b>${fnum(+x.n||0)}</b> rencontres</span><small>${esc([x.g,x.dt?fmtD(x.dt):''].filter(Boolean).join(' · '))}</small><button type="button" class="btn phm" data-act="phedit" data-hid="${h.id}" data-i="${i}">Modifier</button>`}</div></li>`;
