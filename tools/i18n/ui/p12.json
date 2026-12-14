@@ -66,5 +66,10 @@
  "{} n’est plus relié à ton compte.": "{} is no longer linked to your account.",
  "Ce compte est déjà relié à un autre profil PrismaDex : connecte-toi avec lui et supprime ce compte-là d’abord.": "This account is already linked to another PrismaDex profile: sign in with it and delete that account first.",
  "Relier des comptes n’est pas encore activé.": "Linking accounts is not enabled yet.",
- "Toujours : tes Pokémon shiny, jeu, Poké Ball, sexe, forme.": "Always: your shiny Pokémon, game, Poké Ball, gender, form."
+ "Toujours : tes Pokémon shiny, jeu, Poké Ball, sexe, forme.": "Always: your shiny Pokémon, game, Poké Ball, gender, form.",
+ "Tu choisis ce qui est visible (dates, rencontres, lieux, surnoms, photo, IV…). Jamais tes parties, ton nom de dresseur ni tes shasses en cours.": "You choose what is visible (dates, encounters, locations, nicknames, picture, IVs…). Never your saves, your trainer name or your ongoing hunts.",
+ "Relie tes comptes Google, Discord et Twitch : n’importe lequel ouvre le même profil. Ta chaîne Twitch peut s’afficher sur ta page.": "Link your Google, Discord and Twitch accounts: any of them opens the same profile. Your Twitch channel can be shown on your page.",
+ "Ton profil public": "Your public profile",
+ ": dans « Ton profil » (clic sur ta photo), connecte-toi avec Google, Discord ou Twitch et publie ton Pokédex shiny. Tu obtiens un lien": ": in “Your profile” (click your picture), sign in with Google, Discord or Twitch and publish your shiny Pokédex. You get a link",
+ "à partager, en lecture seule, mis à jour tout seul.": "to share, read-only and updated by itself."
 }
