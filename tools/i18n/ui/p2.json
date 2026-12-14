@@ -49,7 +49,7 @@
 "Pokédex régional {} · {}/{}": "{} regional Pokédex · {}/{}",
 "Pokémon shassé": "Hunted Pokémon",
 "Pour une détection au top": "For top-notch detection",
-"Pour une sauvegarde de rom hack (3e à 5e génération) qui rend les shiny plus fréquents, par exemple 1 sur 512. Laisse vide pour le taux officiel (1 sur 8192). Les Pokémon déjà importés ne sont pas modifiés.": "For a rom hack save (generations 3 to 5) that makes shinies more common, for example 1 in 512. Leave empty for the official rate (1 in 8192). Pokémon already imported are not changed.",
+"Pour une sauvegarde de rom hack (3e à 6e génération) qui rend les shiny plus fréquents, par exemple 1 sur 512. Laisse vide pour le taux officiel (1 sur 8192, 1 sur 4096 dès la 6e génération). Les Pokémon déjà importés ne sont pas modifiés.": "For a rom hack save (generations 3 to 6) that makes shinies more common, for example 1 in 512. Leave empty for the official rate (1 in 8192, 1 in 4096 from generation 6). Pokémon already imported are not changed.",
 "Prendre la référence": "Take the reference",
 "Prendre l’écran de fin": "Take the end screen",
 "Prends d’abord la référence": "Take the reference first",
