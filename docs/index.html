@@ -4,7 +4,21 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com; style-src 'self' 'unsafe-inline' https://accounts.google.com; img-src 'self' blob: data:; font-src 'self' data:; connect-src 'self' https://www.googleapis.com https://oauth2.googleapis.com https://accounts.google.com; frame-src https://accounts.google.com; worker-src 'self'; manifest-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin">
-<title>PrismaDex</title>
+<title>PrismaDex – Pokédex shiny et compteur de shasse</title>
+<meta name="description" content="Pokédex shiny gratuit pour les Pokémon des générations 1 à 5 : compteur de shasse, détection automatique des rencontres, import de tes sauvegardes .sav, vitrine et statistiques. Sans compte, tes données restent chez toi.">
+<link rel="canonical" href="https://prismadex.app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PrismaDex">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:url" content="https://prismadex.app/">
+<meta property="og:title" content="PrismaDex – Pokédex shiny et compteur de shasse">
+<meta property="og:description" content="Pokédex shiny gratuit pour les Pokémon des générations 1 à 5 : compteur de shasse, détection automatique des rencontres, import de tes sauvegardes .sav, vitrine et statistiques. Sans compte, tes données restent chez toi.">
+<meta property="og:image" content="https://prismadex.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="PrismaDex : ton Pokédex shiny, 1re à 5e génération">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"PrismaDex","url":"https://prismadex.app/","applicationCategory":"GameApplication","operatingSystem":"Navigateur web","inLanguage":["fr","en"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"description":"Pokédex shiny gratuit pour les Pokémon des générations 1 à 5 : compteur de shasse, détection automatique des rencontres, import de tes sauvegardes .sav, vitrine et statistiques. Sans compte, tes données restent chez toi."}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#1b1b1b">
 <link rel="icon" type="image/svg+xml" href="favicon.svg?v=2">
@@ -13,15 +27,14 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="PrismaDex">
-<meta name="claude:search" content="Pokédex personnel pour suivre ses Pokémon shiny des générations 1 à 5. On ajoute chaque capture avec Poké Ball, sexe, lieu, date, talent, surnom et jeu, et le sprite shiny apparaît dans une vitrine. Proche d’Encounty, sans détection automatique.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preload" href="p/u.png" as="fetch" crossorigin="anonymous">
 <link rel="preload" href="fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin="anonymous">
 <link rel="preload" href="fonts/upheavtt.ttf" as="font" type="font/ttf" crossorigin="anonymous">
 <!-- Police : pour la changer, voir les explications dans fonts/fonts.css -->
 <link rel="stylesheet" href="fonts/fonts.css">
-<script>/* Langue (clé shinydex-lang : fr / en ; sinon anglais si le navigateur n’est pas en français et qu’aucune donnée n’existe encore). En anglais : en-data.js + en.js traduisent l’affichage (tools/i18n/README.md) */
-var LG='fr';try{LG=localStorage.getItem('shinydex-lang')||(/^fr/i.test(navigator.language||'fr')||localStorage.getItem('shinydex-v1')||localStorage.getItem('shinydex-psask')||localStorage.getItem('shinydex-fresh')?'fr':'en');if(LG!=='en')LG='fr'}catch(e){}
+<script>/* Langue (clé shinydex-lang : fr / en ; sinon anglais si le navigateur n’est pas en français et qu’aucune donnée n’existe encore ; robots des moteurs de recherche = français). En anglais : en-data.js + en.js traduisent l’affichage (tools/i18n/README.md) */
+var LG='fr';try{LG=localStorage.getItem('shinydex-lang')||(/^fr/i.test(navigator.language||'fr')||/bot|crawl|spider/i.test(navigator.userAgent)||localStorage.getItem('shinydex-v1')||localStorage.getItem('shinydex-psask')||localStorage.getItem('shinydex-fresh')?'fr':'en');if(LG!=='en')LG='fr'}catch(e){}
 document.documentElement.lang=LG;if(LG==='en')document.write('<script src="en-data.js"><\/script><script src="en.js"><\/script>');</script>
 <script>/* Thème choisi avec le bouton soleil/lune (sinon nuit par défaut), appliqué avant l’affichage */var t='dark';try{t=localStorage.getItem('shinydex-theme')==='light'?'light':'dark'}catch(e){}document.documentElement.setAttribute('data-theme',t)</script>
 <script>/* Fond d’étoiles shiny au choix (clé shinydex-bg : g2…g5 ou none ; défaut g3). Motifs = étoiles des animations shiny en combat,
