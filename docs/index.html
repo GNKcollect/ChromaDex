@@ -502,6 +502,8 @@ body.hsc #home .lgo{height:48px}
 /* En-tête collant : reste en haut au défilement, en version compacte (classe .hsc sur body) */
 header{position:sticky;top:0;z-index:20;background:var(--bg)}
 .side{top:calc(var(--hh,0px) + 14px);max-height:calc(100vh - var(--hh,0px) - 28px)}
+/* Grand écran (≥ 1400 × 700 px), Pokédex / Vitrine : la rangée du haut (« Créer mon image », phrase + modes, recherche, trait) reste visible sous l’en-tête, seules les cartes défilent (et s’effacent avant le trait) ; --hh et --rh (hauteur de la rangée) écrits par le script de l’en-tête collant */
+@media (min-width:1400px) and (min-height:700px){body:not(.onhu) .limg,body:not(.onhu) .cnt .hc{position:sticky;top:calc(var(--hh,0px) + 38px);z-index:6}body:not(.onhu) .side{top:calc(var(--hh,0px) + 101px + var(--rh,0px));max-height:calc(100vh - var(--hh,0px) - 115px - var(--rh,0px))}}
 /* Barre de recherche qui reste visible au défilement (Pokédex, Vitrine) : .qw passe en position:fixed sous l’en-tête, à la même place en largeur ; .qwph garde sa place dans la page (script qDock, juste avant const NAV) */
 .qw.qwph{display:none}
 .qw.qwph.on{display:block}
@@ -3238,13 +3240,19 @@ document.addEventListener('load',e=>{const im=e.target;if(im.tagName!=='IMG')ret
   fix(document.body);new MutationObserver(M=>{for(const m of M)for(const n of m.addedNodes){if(n.nodeType===1)fix(n);else if(n.nodeType===3&&n.parentNode&&n.parentNode.nodeType===1)fix(n.parentNode)}}).observe(document.body,{childList:true,subtree:true})})();
 /* Barre de recherche fixe au défilement : quand sa place passe sous l’en-tête collant, elle est posée en position:fixed juste dessous (même gauche / largeur que sa place, gardée par .qwph) ; seulement si elle est affichée (Pokédex, Vitrine).
    Fondu des cartes : un IntersectionObserver regarde quelle part de chaque carte entre dans la zone du haut (jusqu’à 40 px sous la barre) et baisse son opacité d’autant (21 paliers) : rien n’est recalculé à chaque image du défilement, seule la carte qui change de palier est repeinte. */
-(()=>{const qw=$('.qw');if(!qw)return;const ph=document.createElement('div');ph.className='qw qwph';ph.setAttribute('aria-hidden','true');qw.before(ph);let on=0,raf=0,fs='',io=null,ik='';const FD=new Set(),TH=[...Array(41)].map((_,i)=>i/40);
+(()=>{const qw=$('.qw');if(!qw)return;const ph=document.createElement('div');ph.className='qw qwph';ph.setAttribute('aria-hidden','true');qw.before(ph);let on=0,raf=0,fs='',io=null,ik='',IOK=.85;const FD=new Set(),TH=[...Array(41)].map((_,i)=>i/40);
  const ioOff=()=>{if(io){io.disconnect();io=null}ik='';for(const c of FD)c.style.opacity='';FD.clear()};
  const ioObs=()=>{if(!io)return;io.disconnect();for(const c of FD)c.style.opacity='';FD.clear();document.querySelectorAll('#g .card').forEach(c=>io.observe(c))};
  const ioOn=Y=>{const k=Y+'/'+innerHeight;if(io&&k===ik)return;ik=k;if(io)io.disconnect();
   io=new IntersectionObserver(es=>{for(const e of es){const c=e.target,r=e.isIntersecting?e.intersectionRatio:0;
-   if(r<=.001){if(FD.has(c)){c.style.opacity='';FD.delete(c)}}else{c.style.opacity=Math.max(0,1-r/.85).toFixed(3);FD.add(c)}}},{rootMargin:'0px 0px '+(Y-innerHeight)+'px 0px',threshold:TH});ioObs()};
- const run=()=>{raf=0;const hd=$('header').getBoundingClientRect(),top=Math.max(0,hd.bottom)+14,ref=on?ph:qw;
+   if(r<=.001){if(FD.has(c)){c.style.opacity='';FD.delete(c)}}else{c.style.opacity=Math.max(0,1-r/IOK).toFixed(3);FD.add(c)}}},{rootMargin:'0px 0px '+(Y-innerHeight)+'px 0px',threshold:TH});ioObs()};
+ const hcx=$('.cnt .hc');
+ const run=()=>{raf=0;
+  /* Rangée du haut figée (ordinateur) : pas de barre fixe, les cartes s’effacent en arrivant au trait (39 px sous la rangée), invisibles quand leur haut l’atteint */
+  if(hcx&&getComputedStyle(hcx).position==='sticky'&&!document.body.classList.contains('onhu')){if(on){ph.classList.remove('on');qw.classList.remove('qfx');qw.style.cssText='';fs='';on=0}
+   const hr=hcx.getBoundingClientRect(),st=parseFloat(getComputedStyle(hcx).top)||0;if(hr.top>st+1){ioOff();return}
+   const c0=document.querySelector('#g .card'),ch=c0?c0.offsetHeight:180;IOK=.65;ioOn(Math.round(hr.bottom+39+ch*.3));return}
+  IOK=.85;const hd=$('header').getBoundingClientRect(),top=Math.max(0,hd.bottom)+14,ref=on?ph:qw;
   if(!ref.offsetParent&&!on){return}const r=ref.getBoundingClientRect(),vis=!!(on?ph:qw).getClientRects().length&&getComputedStyle(qw.parentElement).display!=='none';
   const want=vis&&r.top<top&&!document.body.classList.contains('onhu');
   if(want&&!on){ph.style.height=qw.offsetHeight+'px';ph.classList.add('on');qw.classList.add('qfx');on=1}
@@ -3252,6 +3260,7 @@ document.addEventListener('load',e=>{const im=e.target;if(im.tagName!=='IMG')ret
   if(on){const p=ph.getBoundingClientRect(),k=[top,p.left,p.width].map(Math.round).join();if(k===fs)return;fs=k;
    qw.style.top=top+'px';qw.style.left=p.left+'px';qw.style.width=p.width+'px';{const c0=document.querySelector('#g .card');ioOn(Math.round(top+qw.offsetHeight+(c0?c0.offsetHeight*.35:60)))}}};
  const go=()=>{if(!raf)raf=requestAnimationFrame(run)};addEventListener('scroll',go,{passive:true});addEventListener('resize',()=>{fs='';go()});
+ if(window.ResizeObserver){const ro=new ResizeObserver(go);ro.observe($('header'));hcx&&ro.observe(hcx)}/* l’en-tête qui se compacte déplace la rangée figée : recalculer la zone du fondu */
  const g=$('#g');if(g)new MutationObserver(ioObs).observe(g,{childList:true,subtree:true});
  new MutationObserver(go).observe(document.body,{attributes:true,attributeFilter:['class']});})();
 const NAV={pop:0,wait:0,ready:0};try{history.scrollRestoration='manual'}catch(e){}
@@ -3278,11 +3287,11 @@ history.replaceState(Object.assign(navCur(),{base:1}),'');NAV.ready=1;
 <script>
 /* En-tête collant : compact après un peu de défilement (seuils différents pour éviter les à-coups), hauteur dans --hh pour le panneau de gauche */
 (()=>{const h=document.querySelector('header'),b=document.body;let on=false;
- const sd=document.querySelector('.side'),set=()=>sd&&sd.style.setProperty('--hh',h.offsetHeight+'px');/* sur .side seulement : une variable posée sur <html> recalculait le style de toute la page (~0,2 s figée) */
+ const sd=document.querySelector('.side'),hc=document.querySelector('.cnt .hc'),li=document.querySelector('.limg'),set=()=>{const v=h.offsetHeight+'px';for(const e of [sd,hc,li])e&&e.style.setProperty('--hh',v);if(sd&&hc)sd.style.setProperty('--rh',hc.offsetHeight+'px')};/* sur .side seulement : une variable posée sur <html> recalculait le style de toute la page (~0,2 s figée) */
  /* En-tête compact : il garde sa place dans la page (marge du bas = hauteur perdue), sinon tout le contenu remontait d'un coup
    et les 649 cartes étaient recalées et repeintes (gros à-coup au début du défilement). Sans animation (transition de padding retirée). */
  const chk=()=>{const y=scrollY;if(!on&&y>140){on=true;const a=h.getBoundingClientRect().height;b.classList.add('hsc');h.style.marginBottom='calc('+getComputedStyle(h).marginBottom+' + '+Math.max(0,a-h.getBoundingClientRect().height)+'px)'}else if(on&&y<30){on=false;b.classList.remove('hsc');h.style.marginBottom=''}};
- addEventListener('scroll',chk,{passive:true});new ResizeObserver(set).observe(h);set();chk()})();
+ addEventListener('scroll',chk,{passive:true});{const ro=new ResizeObserver(set);ro.observe(h);hc&&ro.observe(hc)}set();chk()})();
 </script>
 <script>
 /* Pied de page toujours en bas de l'écran (même quand la page est courte), et au niveau du bas du panneau de gauche s'il est plus haut que le contenu */
