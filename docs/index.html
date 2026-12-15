@@ -3246,12 +3246,16 @@ document.addEventListener('load',e=>{const im=e.target;if(im.tagName!=='IMG')ret
  const ioOn=Y=>{const k=Y+'/'+innerHeight;if(io&&k===ik)return;ik=k;if(io)io.disconnect();
   io=new IntersectionObserver(es=>{for(const e of es){const c=e.target,r=e.isIntersecting?e.intersectionRatio:0;
    if(r<=.001){if(FD.has(c)){c.style.opacity='';FD.delete(c)}}else{c.style.opacity=Math.max(0,1-r/IOK).toFixed(3);FD.add(c)}}},{rootMargin:'0px 0px '+(Y-innerHeight)+'px 0px',threshold:TH});ioObs()};
- const hcx=$('.cnt .hc');
+ const hcx=$('.cnt .hc'),lim=$('.limg');let PD=0;
  const run=()=>{raf=0;
   /* Rangée du haut figée (ordinateur) : pas de barre fixe, les cartes s’effacent en arrivant au trait (39 px sous la rangée), invisibles quand leur haut l’atteint */
   if(hcx&&getComputedStyle(hcx).position==='sticky'&&!document.body.classList.contains('onhu')){if(on){ph.classList.remove('on');qw.classList.remove('qfx');qw.style.cssText='';fs='';on=0}
-   const hr=hcx.getBoundingClientRect(),st=parseFloat(getComputedStyle(hcx).top)||0;if(hr.top>st+1){ioOff();return}
-   const c0=document.querySelector('#g .card'),ch=c0?c0.offsetHeight:180;IOK=.65;ioOn(Math.round(hr.bottom+39+ch*.3));return}
+   /* Bas de page : le pied de page pousse le panneau de gauche vers le haut ; la rangée du haut remonte d’autant (même structure) */
+   const sd=$('.side'),d=sd?Math.max(0,Math.round((parseFloat(getComputedStyle(sd).top)||0)-sd.getBoundingClientRect().top)):0;
+   if(d!==PD){PD=d;const t=d?'translateY(-'+d+'px)':'';hcx.style.transform=t;if(lim)lim.style.transform=t}
+   const hr=hcx.getBoundingClientRect(),st=parseFloat(getComputedStyle(hcx).top)||0;if(hr.top+d>st+1){ioOff();return}
+   const c0=document.querySelector('#g .card'),ch=c0?c0.offsetHeight:180;IOK=.65;const Y=hr.bottom+39+ch*.3;ioOn(d?Math.round(Y/8)*8:Math.round(Y+d));return}
+  if(PD){PD=0;hcx.style.transform='';if(lim)lim.style.transform=''}
   IOK=.85;const hd=$('header').getBoundingClientRect(),top=Math.max(0,hd.bottom)+14,ref=on?ph:qw;
   if(!ref.offsetParent&&!on){return}const r=ref.getBoundingClientRect(),vis=!!(on?ph:qw).getClientRects().length&&getComputedStyle(qw.parentElement).display!=='none';
   const want=vis&&r.top<top&&!document.body.classList.contains('onhu');
