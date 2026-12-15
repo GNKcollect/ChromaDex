@@ -8,7 +8,8 @@ Images des 37 cartouches (vue de 3/4 : `yaw=22&pitch=16`, sans ombre), rangées 
 | Rouge, Bleu, Jaune, Or, Argent | modèle 3D Game Boy (`modeles/gb.glb`) + étiquette de la photo |
 | Diamant, Perle, Platine, HeartGold, SoulSilver, Noire, Blanche, Noire 2, Blanche 2 | modèle 3D carte DS (`modeles/ds.glb`) + étiquette de la photo |
 | X, Y, Rubis Oméga, Saphir Alpha, Soleil, Lune, Ultra-Soleil, Ultra-Lune | modèle 3D carte 3DS (`modeles/3ds.glb`) + étiquette de la photo (`etiquettes3ds.py`) |
-| Let’s Go Pikachu / Évoli, Épée, Bouclier, Diamant Étincelant, Perle Scintillante, Légendes Arceus, Écarlate, Violet | modèle 3D cartouche Switch (`modeles/switch.glb`) + **étiquette maison** (`etiquettes_switch.py` : pas de photo des vraies étiquettes ; couleur du jeu, illustration shiny de la mascotte, nom du jeu en police Upheaval) |
+| Let’s Go Pikachu / Évoli, Épée, Bouclier, Écarlate, Violet | modèle 3D cartouche Switch (`modeles/switch.glb`) + étiquette des photos envoyées par l’utilisateur (`photos/sw_*`, `etiquettes_switch_photos.py`) |
+| Diamant Étincelant, Perle Scintillante, Légendes Arceus | modèle 3D cartouche Switch + **étiquette maison** (`etiquettes_switch.py` : pas encore de photo ; couleur du jeu, illustration shiny de la mascotte, nom du jeu en police Upheaval). `photos/sw_legendesza.webp` gardée pour un futur Légendes Z-A |
 | Rubis, Saphir, Émeraude, Rouge Feu, Vert Feuille, Cristal | photo redressée mise en volume (contour type), car le modèle GBA trouvé était trop sommaire et Cristal est transparente (Game Boy Color, sans encoche) |
 
 ## Refaire les images
@@ -22,7 +23,7 @@ Dépendances : Python (opencv-python-headless, numpy, Pillow), Node + Playwright
    - Game Boy : `node shot3.js '[["f=modeles/gb.glb&keep=GBA_Cartridge_Yellow&ry=-90&cm=6.5&yaw=22&pitch=16&s=1100&dist=18&shadow=0&lab=work/m3d/lab_rouge.png&col=c82323&body=GBA_Cartridge","work/out/rouge.png"]]'`
      (Or et Argent : ajouter `&met=0.3` pour l'effet pailleté)
    - 3DS : `python3 etiquettes3ds.py`, puis `node shot3.js '[["f=modeles/3ds.glb&rx=90&cm=3.5&yaw=22&pitch=16&s=1100&dist=18&shadow=0&lab=work/m3d/lab3_soleil.png&labmesh=lambert2","work/out/soleil.png"]]'`
-   - Switch : `python3 etiquettes_switch.py <dossier des illustrations PokeAPI other/official-artwork/shiny>`, puis `node shot3.js '[["f=modeles/switch.glb&ry=180&cm=3.1&yaw=22&pitch=16&s=1100&dist=18&shadow=0&lab=work/m3d/labs_epee.png&labmesh=texture_texture_0","work/out/epee.png"]]'`
+   - Switch : `python3 etiquettes_switch_photos.py` (jeux avec photo) et `python3 etiquettes_switch.py <dossier des illustrations PokeAPI other/official-artwork/shiny>`, puis `node shot3.js '[["f=modeles/switch.glb&ry=180&cm=3.1&yaw=22&pitch=16&s=1100&dist=18&shadow=0&lab=work/m3d/labs_epee.png&labmesh=texture_texture_0","work/out/epee.png"]]'`
    - DS : `node shot3.js '[["f=modeles/ds.glb&rx=90&cm=3.5&yaw=22&pitch=16&s=1100&dist=18&shadow=0&lab=work/m3d/lab_diamant.png&labmesh=Object_4&col=2d2d2f&body=Object_[67]","work/out/diamant.png"]]'`
 5. Recadrer (zone non transparente), réduire à 40 %, enregistrer en WebP dans `docs/c/`.
 
