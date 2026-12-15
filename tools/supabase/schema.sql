@@ -4,7 +4,7 @@ create table if not exists public.profiles (
   id uuid primary key references auth.users(id) on delete cascade,
   slug text not null unique check (slug ~ '^[a-z0-9][a-z0-9_-]{2,23}$'),
   name text not null check (char_length(name) between 1 and 40),
-  avatar text check (avatar is null or (avatar like 'data:image/%' and octet_length(avatar) < 120000)),
+  avatar text check (avatar is null), -- plus jamais d’image envoyée (16/12/2026) : colonne gardée vide
   twitch text check (twitch is null or twitch ~ '^[A-Za-z0-9_]{3,25}$'),
   data jsonb not null default '{}'::jsonb check (octet_length(data::text) < 1500000),
   public boolean not null default false,
@@ -45,3 +45,9 @@ create or replace function public.delete_me() returns void language sql security
 $$;
 revoke execute on function public.delete_me() from public, anon;
 grant execute on function public.delete_me() to authenticated;
+
+-- 16/12/2026 : plus aucune image envoyée par les utilisateurs (photo de profil = personnage des jeux).
+-- Pour une base déjà créée : vide la colonne avatar et la bloque (sans danger si on relance).
+update public.profiles set avatar = null where avatar is not null;
+alter table public.profiles drop constraint if exists profiles_avatar_check;
+alter table public.profiles add constraint profiles_avatar_check check (avatar is null);

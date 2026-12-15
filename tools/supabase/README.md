@@ -28,3 +28,14 @@ la sécurité repose sur les règles RLS de `schema.sql`. **Ne jamais mettre la 
 ## Relier plusieurs comptes (Google, Discord, Twitch)
 
 Supabase → Authentication → Sign In / Providers → User Signups → activer **Allow manual linking** → Save changes. Sans ça, « Relier » affiche « Relier des comptes n’est pas encore activé. ». Un compte déjà utilisé par un autre profil ne peut pas être relié (supprimer ce profil-là d’abord).
+
+## Mise à jour du 16/12/2026 : plus d’images dans la base
+La photo de profil est maintenant un personnage des jeux (aucune image envoyée). Pour que la base refuse aussi toute image envoyée sans passer par l’appli :
+1. Supabase → **SQL Editor** → New query.
+2. Coller ces 3 lignes (les mêmes qu’à la fin de `schema.sql`) → **Run** (« Success. No rows returned ») :
+```sql
+update public.profiles set avatar = null where avatar is not null;
+alter table public.profiles drop constraint if exists profiles_avatar_check;
+alter table public.profiles add constraint profiles_avatar_check check (avatar is null);
+```
+Sans danger : l’appli envoie déjà toujours `avatar = null`, et on peut relancer ces lignes.
