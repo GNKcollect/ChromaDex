@@ -80,5 +80,6 @@
 "(Charme Chroma, recherche niv. 10)": "(Shiny Charm, research lv. 10)",
 "(sandwich)": "(sandwich)",
 "(Charme Chroma, sandwich)": "(Shiny Charm, sandwich)",
-"(Charme Chroma, Parfum, recherche parfaite)": "(Shiny Charm, Lure, perfect research)"
+"(Charme Chroma, Parfum, recherche parfaite)": "(Shiny Charm, Lure, perfect research)",
+"Sur grand écran, le haut de la page reste en place : <b>seules les cartes défilent</b> et s’effacent doucement en arrivant sous la recherche.": "On large screens, the top of the page stays put: <b>only the cards scroll</b>, fading out gently as they reach the search bar."
 }
