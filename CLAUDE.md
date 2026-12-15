@@ -142,9 +142,11 @@ Noms, données et sprites de Pokémon appartiennent à Nintendo / Game Freak / T
 
 ## À faire / idées
 - **Points à vérifier (8e / 9e gén., branche `test`)** :
-  - Taux non officiels (guides de joueurs : Serebii, Smogon, Nintendo Life) : compteur de KO, combo Let’s Go, Poké Radar DEPS (~1/99, approximation), Légendes Arceus.
+  - **Taux de toutes les méthodes ajoutées à vérifier** (demandé par l’utilisateur le 15/12/2026 ; guides de joueurs : Serebii, Smogon, Nintendo Life, pas Nintendo) : Combo de capture (Let’s Go), Parfum, Compteur de KO, Aventures Dynamax, Raids Dynamax, Apparitions massives (Légendes Arceus et Écarlate / Violet), grandes apparitions massives, niveau de recherche, sandwich, Charme Chroma de DEPS, Poké Radar DEPS (~1/99, approximation).
+  - **« Sauvage ici » à compléter pour Légendes Arceus et Écarlate / Violet** (demandé par l’utilisateur, qui ne connaît pas ces jeux) : PokeAPI n’a pas leurs rencontres, seuls les lieux de la région sont proposés ; trouver une autre source (licence à vérifier).
+  - 14 espèces sans sprite animé (image fixe PokeAPI) : 990-995, 1006, 1008, 1010, 1017, 1022-1025 (Paradoxes de Fer, Miraidon, Ogerpon, Terapagos, Pêchaminus).
   - Traduction anglaise : « Bouclier » = le jeu Shield (conflit avec l’attaque Bouclier = Barrier, le jeu gagne).
-  - Pas de lieux « sauvage ici » pour Légendes Arceus et Écarlate / Violet ; pas d’import de sauvegarde Switch ; Légendes Z-A non fait.
+  - Pas d’import de sauvegarde Switch ; Légendes Z-A non fait. **Attendre le « go » de l’utilisateur avant de fusionner dans `main`.**
 - **Points à vérifier (7e gén.)** :
   - **Taux de l’Ultra-Brèche** (`ubPct`) : tirés de guides de joueurs (GameFAQs, PokeStats), pas de Nintendo ; tableaux complets de Bulbapedia / Smogon pas lus (sites bloqués depuis l’environnement cloud) : à vérifier.
   - **Légendaires et Ultra-Chimères** : les chances de l’Ultra-Brèche ne s’appliquent pas à eux, mais l’appli ne fait pas la différence (il faudrait une liste des légendaires / Ultra-Chimères).
