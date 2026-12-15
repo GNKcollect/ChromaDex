@@ -119,6 +119,10 @@ def rect(cx,cy,w,h,rot):
 def ray(cx,cy,ang,r0,r1,w):
   a=math.radians(ang);ux,uy=math.cos(a),math.sin(a);px,py=-uy,ux
   return 'M%.1f %.1fL%.1f %.1fL%.1f %.1fZ'%(cx+ux*r0+px*w,cy+uy*r0+py*w,cx+ux*r1,cy+uy*r1,cx+ux*r0-px*w,cy+uy*r0-py*w)
+def lens(x1,y1,x2,y2,w):
+  """trait de lumière effilé aux deux bouts, de (x1,y1) à (x2,y2), demi-largeur w au milieu"""
+  mx,my=(x1+x2)/2,(y1+y2)/2;dx,dy=x2-x1,y2-y1;l=math.hypot(dx,dy) or 1;px,py=-dy/l*w*2,dx/l*w*2
+  return 'M%.1f %.1fQ%.1f %.1f %.1f %.1fQ%.1f %.1f %.1f %.1fZ'%(x1,y1,mx+px,my+py,x2,y2,mx-px,my-py,x1,y1)
 def shapes(L,k,m=10):
   """L = [(type, x, y, taille, …, opacité facultative)] ; types : s5 étoile, o5 étoile creuse, s4 étincelle, sq carré creux, ry rayon (angle, longueur, demi-largeur) ;
   renvoie (svg, W, H), le dessin recalé en haut à gauche avec une marge m"""
@@ -130,6 +134,7 @@ def shapes(L,k,m=10):
     elif t=='s4':d=star4(X,Y,R,a[0] if a else 0,a[1] if len(a)>1 else .12);ev=0
     elif t=='sq':d=rect(X,Y,R*2,a[0]*k*2,a[1])+rect(X,Y,R*2-a[2]*k*2,a[0]*k*2-a[2]*k*2,a[1]);ev=1
     elif t=='ry':d=ray(X,Y,a[0],R,a[1]*k,a[2]*k);ev=0
+    elif t=='ln':d=lens(X,Y,a[0]*k,a[1]*k,R);ev=0
     G.setdefault((op,ev),[]).append(d)
   N=[float(v) for d in sum(G.values(),[]) for v in re.findall(r'-?\d+\.?\d*',d)];xs,ys=N[0::2],N[1::2]
   dx,dy=m-min(xs),m-min(ys)
@@ -165,8 +170,15 @@ def gev():
   L=[('o5',x,y,r,a) for x,y,r,a in [(770,45,32,-100),(685,165,26,-80),(615,265,24,-95),(580,335,21,-85),(850,290,24,-100),(890,230,22,-75)]]
   L+=[('s4',x,y,r,0,.08) for x,y,r in [(570,200,45),(800,185,36),(780,300,30),(865,305,24),(745,125,30),(905,380,18)]]
   return shapes(L,.34)
+# Légendes Z-A (image officielle de Xerneas shiny, photos/za-xerneas.jpg) : étoiles à 5 branches jaunes, étincelles cyan, traits de lumière en gerbe
+def gza():
+  L=[('s5',x,y,r,a) for x,y,r,a in [(792,327,16,-95),(1015,240,12,-85),(1150,417,19,-100),(1112,437,10,-80),(867,474,11,-90),(797,572,21,-95),(1132,605,23,-85)]]
+  L+=[('s4',x,y,r,0,.1) for x,y,r in [(872,312,13),(847,370,12),(1117,350,13),(1062,367,7),(775,465,15),(762,420,5),(897,405,4),(892,500,8),(842,522,6),(1080,482,15),(1185,450,7),(1167,515,5),(1125,540,15),(920,559,6),(1002,569,5),(1020,582,4),(855,600,7),(1060,612,8),(1067,632,8),(945,630,14),(862,645,6)]]
+  L+=[('s4',x,y,3,45,.3) for x,y in [(802,465),(815,468),(827,461),(1085,537),(1092,540),(1100,540)]]
+  L+=[('ln',x1,y1,3,x2,y2,'.5') for x1,y1,x2,y2 in [(752,370,825,397),(775,402,820,412),(742,527,820,502),(827,287,865,322),(1125,475,1220,487),(975,592,975,687),(1010,620,1030,687)]]
+  return shapes(L,.34)
 out={}
-for key,(inner,W,H),k,name in [('g2',spiral(),2,('2e génération','Or, Argent, Cristal')),('g3',g3(),2,('3e génération','Rubis, Saphir, Émeraude, Rouge Feu, Vert Feuille')),('g4',g4(),2,('4e génération','Diamant, Perle, Platine, HeartGold, SoulSilver')),('g5',g5(),1,('5e génération','Noir, Blanc, Noir 2, Blanc 2')),('g6',g6(),1,('6e génération','X, Y, Rubis Oméga, Saphir Alpha')),('g7',g7(),1,('7e génération','Soleil, Lune, Ultra-Soleil, Ultra-Lune')),('lg',glg(),1,('Let’s Go','Let’s Go Pikachu, Let’s Go Évoli')),('g8',g8(),1,('8e génération (étoiles)','Épée, Bouclier')),('g8c',g8c(),1,('8e génération (carrés)','Épée, Bouclier')),('bd',gbd(),1,('DEPS','Diamant Étincelant, Perle Scintillante')),('la',gla(),1,('Légendes Arceus','Légendes Arceus')),('g9',gev(),1,('9e génération','Écarlate, Violet'))]:
+for key,(inner,W,H),k,name in [('g2',spiral(),2,('2e génération','Or, Argent, Cristal')),('g3',g3(),2,('3e génération','Rubis, Saphir, Émeraude, Rouge Feu, Vert Feuille')),('g4',g4(),2,('4e génération','Diamant, Perle, Platine, HeartGold, SoulSilver')),('g5',g5(),1,('5e génération','Noir, Blanc, Noir 2, Blanc 2')),('g6',g6(),1,('6e génération','X, Y, Rubis Oméga, Saphir Alpha')),('g7',g7(),1,('7e génération','Soleil, Lune, Ultra-Soleil, Ultra-Lune')),('lg',glg(),1,('Let’s Go','Let’s Go Pikachu, Let’s Go Évoli')),('g8',g8(),1,('8e génération (étoiles)','Épée, Bouclier')),('g8c',g8c(),1,('8e génération (carrés)','Épée, Bouclier')),('bd',gbd(),1,('DEPS','Diamant Étincelant, Perle Scintillante')),('la',gla(),1,('Légendes Arceus','Légendes Arceus')),('g9',gev(),1,('9e génération','Écarlate, Violet')),('za',gza(),1,('Légendes Z-A','Légendes Z-A'))]:
   gw,gh=W*k,H*k;T=max(320,int(max(gw,gh)*2+48));T=(T+7)//8*8
   out[key]=dict(n=name[0],j=name[1],k=k,t=T,w=W,h=H,o=[[16,16],[16+T//2,16+T//2]],d=inner,px=key in('g2','g3','g4'))
   print(key,W,H,'tile',T)
