@@ -502,6 +502,11 @@ body.hsc #home .lgo{height:48px}
 /* En-tête collant : reste en haut au défilement, en version compacte (classe .hsc sur body) */
 header{position:sticky;top:0;z-index:20;background:var(--bg)}
 .side{top:calc(var(--hh,0px) + 14px);max-height:calc(100vh - var(--hh,0px) - 28px)}
+/* Barre de recherche qui reste visible au défilement (Pokédex, Vitrine) : .qw passe en position:fixed sous l’en-tête, à la même place en largeur ; .qwph garde sa place dans la page (script qDock, juste avant const NAV) */
+.qw.qwph{display:none}
+.qw.qwph.on{display:block}
+.qw.qfx{position:fixed;z-index:15;margin:0!important}
+.qw.qfx #q{box-shadow:0 10px 24px -8px rgba(0,0,0,.55),0 0 0 1px var(--line)}
 body.hsc header{padding-top:10px;padding-bottom:10px;box-shadow:0 6px 16px -10px rgba(0,0,0,.35)}
 @media (min-width:1000px){body.hsc header{padding-top:18px;padding-bottom:18px}}
 body.hsc header h1{font-size:40px}
@@ -3185,6 +3190,16 @@ document.addEventListener('load',e=>{const im=e.target;if(im.tagName!=='IMG')ret
     last.nodeValue=v.slice(0,at)+' '+v.slice(at+1)};
   const fix=root=>{if(!root||root.nodeType!==1||(root.closest&&root.closest('.grid,svg')))return;punct(root);if(!PR){if(root.matches&&root.matches(PS))orph(root);root.querySelectorAll&&root.querySelectorAll(PS).forEach(e=>{if(!e.closest('.grid,svg'))orph(e)})}};
   fix(document.body);new MutationObserver(M=>{for(const m of M)for(const n of m.addedNodes){if(n.nodeType===1)fix(n);else if(n.nodeType===3&&n.parentNode&&n.parentNode.nodeType===1)fix(n.parentNode)}}).observe(document.body,{childList:true,subtree:true})})();
+/* Barre de recherche fixe au défilement : quand sa place passe sous l’en-tête collant, elle est posée en position:fixed juste dessous (même gauche / largeur que sa place, gardée par .qwph) ; seulement si elle est affichée (Pokédex, Vitrine) */
+(()=>{const qw=$('.qw');if(!qw)return;const ph=document.createElement('div');ph.className='qw qwph';ph.setAttribute('aria-hidden','true');qw.before(ph);let on=0,raf=0;
+ const run=()=>{raf=0;const hd=$('header').getBoundingClientRect(),top=Math.max(0,hd.bottom)+14,ref=on?ph:qw;
+  if(!ref.offsetParent&&!on){return}const r=ref.getBoundingClientRect(),vis=!!(on?ph:qw).getClientRects().length&&getComputedStyle(qw.parentElement).display!=='none';
+  const want=vis&&r.top<top&&!document.body.classList.contains('onhu');
+  if(want&&!on){ph.style.height=qw.offsetHeight+'px';ph.classList.add('on');qw.classList.add('qfx');on=1}
+  else if(!want&&on){ph.classList.remove('on');qw.classList.remove('qfx');qw.style.cssText='';on=0;return}
+  if(on){const p=ph.getBoundingClientRect();qw.style.top=top+'px';qw.style.left=p.left+'px';qw.style.width=p.width+'px'}};
+ const go=()=>{if(!raf)raf=requestAnimationFrame(run)};addEventListener('scroll',go,{passive:true});addEventListener('resize',go);
+ new MutationObserver(go).observe(document.body,{attributes:true,attributeFilter:['class']});})();
 const NAV={pop:0,wait:0,ready:0};try{history.scrollRestoration='manual'}catch(e){}
 const navCur=()=>({sd:1,v:view,st:document.body.classList.contains('onstats')?1:0,d:['dlg','dlg2'].filter(i=>{const x=document.getElementById(i);return x&&x.open}).join(',')});
 function navSync(){if(!NAV.ready||NAV.pop||NAV.wait)return;const c=history.state&&history.state.sd?history.state:null,k=navCur();if(!c){history.replaceState(k,'');return}
