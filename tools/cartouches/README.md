@@ -9,9 +9,9 @@ Images des 37 cartouches (vue de 3/4 : `yaw=22&pitch=16`, sans ombre), rangées 
 | Diamant, Perle, Platine, HeartGold, SoulSilver, Noire, Blanche, Noire 2, Blanche 2 | modèle 3D carte DS (`modeles/ds.glb`) + étiquette de la photo |
 | X, Y, Rubis Oméga, Saphir Alpha, Soleil, Lune, Ultra-Soleil, Ultra-Lune | modèle 3D carte 3DS (`modeles/3ds.glb`) + étiquette de la photo (`etiquettes3ds.py`) |
 | Let’s Go Pikachu / Évoli, Épée, Bouclier, Diamant Étincelant, Perle Scintillante, Légendes Arceus, Écarlate, Violet | modèle 3D cartouche Switch (`modeles/switch.glb`) + étiquette des photos envoyées par l’utilisateur (`photos/sw_*`, `etiquettes_switch_photos.py`) |
-`etiquettes_switch.py` (ancienne étiquette maison : couleur du jeu + mascotte shiny) gardé au cas où ; `photos/sw_legendesza.webp` gardée pour un futur Légendes Z-A.
-
 | Rubis, Saphir, Émeraude, Rouge Feu, Vert Feuille, Cristal | photo redressée mise en volume (contour type), car le modèle GBA trouvé était trop sommaire et Cristal est transparente (Game Boy Color, sans encoche) |
+
+`etiquettes_switch.py` (ancienne étiquette maison : couleur du jeu + mascotte shiny) gardé au cas où ; `photos/sw_legendesza.webp` gardée pour un futur Légendes Z-A.
 
 ## Refaire les images
 Dépendances : Python (opencv-python-headless, numpy, Pillow), Node + Playwright. Les pages de rendu chargent three.js 0.170 depuis unpkg.
