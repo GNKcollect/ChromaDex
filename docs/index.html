@@ -3238,19 +3238,19 @@ document.addEventListener('load',e=>{const im=e.target;if(im.tagName!=='IMG')ret
   fix(document.body);new MutationObserver(M=>{for(const m of M)for(const n of m.addedNodes){if(n.nodeType===1)fix(n);else if(n.nodeType===3&&n.parentNode&&n.parentNode.nodeType===1)fix(n.parentNode)}}).observe(document.body,{childList:true,subtree:true})})();
 /* Barre de recherche fixe au défilement : quand sa place passe sous l’en-tête collant, elle est posée en position:fixed juste dessous (même gauche / largeur que sa place, gardée par .qwph) ; seulement si elle est affichée (Pokédex, Vitrine).
    Fondu des cartes : un IntersectionObserver regarde quelle part de chaque carte entre dans la zone du haut (jusqu’à 40 px sous la barre) et baisse son opacité d’autant (21 paliers) : rien n’est recalculé à chaque image du défilement, seule la carte qui change de palier est repeinte. */
-(()=>{const qw=$('.qw');if(!qw)return;const ph=document.createElement('div');ph.className='qw qwph';ph.setAttribute('aria-hidden','true');qw.before(ph);let on=0,raf=0,fs='',io=null,ik='';const FD=new Set(),TH=[...Array(21)].map((_,i)=>i/20);
+(()=>{const qw=$('.qw');if(!qw)return;const ph=document.createElement('div');ph.className='qw qwph';ph.setAttribute('aria-hidden','true');qw.before(ph);let on=0,raf=0,fs='',io=null,ik='';const FD=new Set(),TH=[...Array(41)].map((_,i)=>i/40);
  const ioOff=()=>{if(io){io.disconnect();io=null}ik='';for(const c of FD)c.style.opacity='';FD.clear()};
  const ioObs=()=>{if(!io)return;io.disconnect();for(const c of FD)c.style.opacity='';FD.clear();document.querySelectorAll('#g .card').forEach(c=>io.observe(c))};
  const ioOn=Y=>{const k=Y+'/'+innerHeight;if(io&&k===ik)return;ik=k;if(io)io.disconnect();
   io=new IntersectionObserver(es=>{for(const e of es){const c=e.target,r=e.isIntersecting?e.intersectionRatio:0;
-   if(r<=.001){if(FD.has(c)){c.style.opacity='';FD.delete(c)}}else{c.style.opacity=Math.max(0,1-r*1.5).toFixed(2);FD.add(c)}}},{rootMargin:'0px 0px '+(Y-innerHeight)+'px 0px',threshold:TH});ioObs()};
+   if(r<=.001){if(FD.has(c)){c.style.opacity='';FD.delete(c)}}else{c.style.opacity=Math.max(0,1-r/.85).toFixed(3);FD.add(c)}}},{rootMargin:'0px 0px '+(Y-innerHeight)+'px 0px',threshold:TH});ioObs()};
  const run=()=>{raf=0;const hd=$('header').getBoundingClientRect(),top=Math.max(0,hd.bottom)+14,ref=on?ph:qw;
   if(!ref.offsetParent&&!on){return}const r=ref.getBoundingClientRect(),vis=!!(on?ph:qw).getClientRects().length&&getComputedStyle(qw.parentElement).display!=='none';
   const want=vis&&r.top<top&&!document.body.classList.contains('onhu');
   if(want&&!on){ph.style.height=qw.offsetHeight+'px';ph.classList.add('on');qw.classList.add('qfx');on=1}
   else if(!want&&on){ph.classList.remove('on');qw.classList.remove('qfx');qw.style.cssText='';fs='';on=0;ioOff();return}
   if(on){const p=ph.getBoundingClientRect(),k=[top,p.left,p.width].map(Math.round).join();if(k===fs)return;fs=k;
-   qw.style.top=top+'px';qw.style.left=p.left+'px';qw.style.width=p.width+'px';ioOn(Math.round(top+qw.offsetHeight+40))}};
+   qw.style.top=top+'px';qw.style.left=p.left+'px';qw.style.width=p.width+'px';{const c0=document.querySelector('#g .card');ioOn(Math.round(top+qw.offsetHeight+(c0?c0.offsetHeight*.35:60)))}}};
  const go=()=>{if(!raf)raf=requestAnimationFrame(run)};addEventListener('scroll',go,{passive:true});addEventListener('resize',()=>{fs='';go()});
  const g=$('#g');if(g)new MutationObserver(ioObs).observe(g,{childList:true,subtree:true});
  new MutationObserver(go).observe(document.body,{attributes:true,attributeFilter:['class']});})();
