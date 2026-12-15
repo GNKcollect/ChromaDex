@@ -18,7 +18,7 @@ mvn = {r['move_id']: r['name'] for r in rows('move_names') if r['local_language_
 PMR = list(rows('pokemon_moves'))
 # groupes de versions PokeAPI -> bit GBIT de l'appli (DLC rangés avec leur jeu)
 VB = {1: 0, 2: 1, 3: 2, 4: 3, 5: 4, 6: 5, 7: 6, 8: 7, 9: 8, 10: 9, 11: 10, 14: 11, 15: 12, 16: 13, 17: 14, 18: 15, 19: 16,
-      20: 17, 21: 17, 22: 17, 23: 18, 24: 19, 25: 20, 26: 20, 27: 20}
+      20: 17, 21: 17, 22: 17, 23: 18, 24: 19, 25: 20, 26: 20, 27: 20, 30: 21}
 # ---- attaques des formes absentes de MV (Os Ombre, Kokiyarme…) : ajoutées comme dans ../gen89/build_gen89.py
 MOV = {int(r['id']): r for r in rows('moves')}
 CHG = collections.defaultdict(list)
@@ -35,16 +35,16 @@ TYI = {nz(n): i for i, n in enumerate(T['TY'])}
 tid = {r['type_id']: TYI[nz(r['name'])] for r in rows('type_names') if r['local_language_id'] == '5' and nz(r['name']) in TYI}
 exec(open(__file__.rsplit('/', 1)[0] + '/../gen7/effect.py', encoding='utf8').read())
 MV, MVX, MD = T['MV'], T['MVX'], T['MD']
-BV = {0: 1, 1: 2, 2: 3, 3: 4, 4: 5, 5: 6, 6: 7, 7: 8, 8: 9, 9: 10, 10: 11, 11: 14, 12: 15, 13: 16, 14: 17, 15: 18, 16: 19, 17: 20, 18: 23, 19: 24, 20: 25}
+BV = {0: 1, 1: 2, 2: 3, 3: 4, 4: 5, 5: 6, 6: 7, 7: 8, 8: 9, 9: 10, 10: 11, 11: 14, 12: 15, 13: 16, 14: 17, 15: 18, 16: 19, 17: 20, 18: 23, 19: 24, 20: 25, 21: 30}
 NEWMV = []
 for mid in sorted(MOV):
     if mid > 10000 or nz(mvn.get(str(mid), '?')) in MVI: continue
-    if not any(r['move_id'] == str(mid) and int(r['pokemon_id']) > 10000 and int(r['version_group_id']) in VB for r in PMR): continue
+    if not any(r['move_id'] == str(mid) and (int(r['pokemon_id']) > 10000 or r['version_group_id'] == '30') and int(r['version_group_id']) in VB for r in PMR): continue
     r = MOV[mid]; v = move_at(mid, 99); n = mvn[str(mid)]
     MV.append([n, int(r['generation_id']), tid[v['type_id']], num(v['power']), num(v['accuracy']), {'1': 0, '2': 1, '3': 2}[r['damage_class_id']], effect(mid, v)])
     MVX[n] = num(v['pp']); MVI[nz(n)] = len(MV) - 1; NEWMV.append(n)
     for g, b in T['GBIT'].items():
-        if [1, 1, 2, 2, 3, 3, 3, 4, 4, 4, 5, 5, 6, 6, 7, 7, 7, 8, 8, 8, 9][b] < MV[-1][1]: continue  # jeu plus ancien que l'attaque
+        if [1, 1, 2, 2, 3, 3, 3, 4, 4, 4, 5, 5, 6, 6, 7, 7, 7, 8, 8, 8, 9, 9][b] < MV[-1][1]: continue  # jeu plus ancien que l'attaque
         x = move_at(mid, BV[b])
         if x['type_id'] not in tid: continue  # l'attaque n'existe pas encore dans ce jeu
         x = [tid[x['type_id']], num(x['power']), num(x['accuracy'])]
@@ -94,7 +94,31 @@ for k, by in lvl.items():
 # forme dont la liste par niveau est identique à la forme normale : inutile
 for k in [k for k in NV if '-' in k]:
     if NV[k] == NV.get(k.split('-')[0]): del NV[k]
-json.dump({'LSF': LSF, 'MV': MV, 'MVX': MVX, 'MD': MD}, open(sys.argv[3], 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
+# ---- Légendes Z-A (bit 21) : ajouté à LS (espèces) ; MD = puissance / précision / type propres au jeu
+ZB = 1 << 21
+for n in range(1, NS + 1):
+    add = {i for i, mk in allm.get(str(n), {}).items() if mk & ZB}
+    if not add: continue
+    m = {}
+    for mk, ids in T['LS'][n - 1]:
+        for i in ids: m[i] = mk & ~ZB
+    for i in add: m[i] = m.get(i, 0) | ZB
+    T['LS'][n - 1] = grp(m)
+MID = {}
+for mid in MOV:
+    if mid < 10000 and nz(mvn.get(str(mid), '?')) in MVI: MID.setdefault(MVI[nz(mvn[str(mid)])], mid)
+d = {}
+for i, mid in MID.items():
+    x = move_at(mid, 30)
+    if x['type_id'] not in tid: continue
+    x = [tid[x['type_id']], num(x['power']), num(x['accuracy'])]
+    if x != MV[i][2:5]: d[str(i)] = x
+MD['Légendes Z-A'] = d
+print('Z-A : espèces', sum(1 for L in T['LS'] if any(mk & ZB for mk, _ in L)), 'MD', len(d), file=sys.stderr)
+DXL = T['DXL']
+for dx in ('34', '35'):
+    DXL[dx] = [int(r['species_id']) for r in sorted(rows('pokemon_dex_numbers'), key=lambda r: int(r['pokedex_number'])) if r['pokedex_id'] == dx]
+json.dump({'LSF': LSF, 'MV': MV, 'MVX': MVX, 'MD': MD, 'LS': T['LS'], 'DXL': DXL}, open(sys.argv[3], 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
 json.dump(NV, open(sys.argv[4], 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
 print('attaques absentes de MV (ignorées)', dict(UNK), file=sys.stderr)
 print('formes LSF', len(LSF), 'niveaux', len(NV), file=sys.stderr)

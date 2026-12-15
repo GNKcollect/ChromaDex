@@ -11,7 +11,7 @@ Images des 37 cartouches (vue de 3/4 : `yaw=22&pitch=16`, sans ombre), rangées 
 | Let’s Go Pikachu / Évoli, Épée, Bouclier, Diamant Étincelant, Perle Scintillante, Légendes Arceus, Écarlate, Violet | modèle 3D cartouche Switch (`modeles/switch.glb`) + étiquette des photos envoyées par l’utilisateur (`photos/sw_*`, `etiquettes_switch_photos.py`) |
 | Rubis, Saphir, Émeraude, Rouge Feu, Vert Feuille, Cristal | photo redressée mise en volume (contour type), car le modèle GBA trouvé était trop sommaire et Cristal est transparente (Game Boy Color, sans encoche) |
 
-`etiquettes_switch.py` (ancienne étiquette maison : couleur du jeu + mascotte shiny) gardé au cas où ; `photos/sw_legendesza.webp` gardée pour un futur Légendes Z-A.
+`etiquettes_switch.py` (ancienne étiquette maison : couleur du jeu + mascotte shiny) gardé au cas où ; Légendes Z-A : `photos/sw_legendesza.webp` (coins dans `etiquettes_switch_photos.py`). three.js vient d’unpkg : si le site est bloqué, le servir depuis une copie npm (`page.route`).
 
 ## Refaire les images
 Dépendances : Python (opencv-python-headless, numpy, Pillow), Node + Playwright. Les pages de rendu chargent three.js 0.170 depuis unpkg.

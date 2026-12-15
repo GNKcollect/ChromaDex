@@ -15,7 +15,8 @@ Q = {'letsgopikachu': ('sw_letsgopikachu.jpg', [(105, 68), (373, 66), (375, 426)
      'violet': ('sw_violet.png', [(133, 85), (443, 85), (443, 488), (133, 488)]),
      'legendesarceus': ('sw_legendesarceus.webp', [(152, 76), (403, 76), (403, 408), (152, 408)]),
      'perlescintillante': ('sw_perlescintillante.webp', [(162, 62), (462, 62), (462, 497), (162, 497)]),
-     'diamantetincelant': ('sw_diamantetincelant.jpg', [(103, 88), (372, 88), (372, 486), (103, 486)])}
+     'diamantetincelant': ('sw_diamantetincelant.jpg', [(103, 88), (372, 88), (372, 486), (103, 486)]),
+     'legendesza': ('sw_legendesza.webp', [(95, 105), (352, 93), (369, 446), (111, 458)])}
 N = 512; S = 3
 def lab(f, q):
     im = Image.open(H + 'photos/' + f).convert('RGB'); k = max(im.size) / 600
