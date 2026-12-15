@@ -1,7 +1,7 @@
 {
   "name": "PrismaDex",
   "short_name": "PrismaDex",
-  "description": "Pokédex personnel pour suivre ses Pokémon shiny (générations 1 à 5).",
+  "description": "Pokédex personnel pour suivre ses Pokémon shiny (générations 1 à 9).",
   "lang": "fr",
   "start_url": "./",
   "scope": "./",

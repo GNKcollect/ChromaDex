@@ -51,3 +51,9 @@ grant execute on function public.delete_me() to authenticated;
 update public.profiles set avatar = null where avatar is not null;
 alter table public.profiles drop constraint if exists profiles_avatar_check;
 alter table public.profiles add constraint profiles_avatar_check check (avatar is null);
+
+-- 15/12/2026 (audit) : garde-fou côté serveur sur l'adresse du profil public (le site refuse déjà ces mots).
+-- À lancer par le propriétaire dans l'éditeur SQL de Supabase (sans danger si on relance).
+alter table public.profiles drop constraint if exists profiles_slug_words;
+alter table public.profiles add constraint profiles_slug_words
+  check (slug !~* '(nazi|hitler|nigg|negre|fagg|pedo|porn|salope|connard|encule|putain|bougnoul)') not valid;
