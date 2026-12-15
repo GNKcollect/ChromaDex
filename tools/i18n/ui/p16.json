@@ -98,5 +98,17 @@
 "Pas d’EV dans Let’s Go (il utilise des AV, avec un autre calcul des stats) : pas de calcul d’IV, mais tu peux saisir stats et IV à la main.": "No EVs in Let’s Go (it uses AVs, with a different stat formula): no IV calculation, but you can enter stats and IVs by hand.",
 "<b>Légendes Z-A</b> : son de capture du jeu, fond d’étoiles « Légendes Z-A », lieux de capture (zones sauvages, quartiers d’Illumis, Extra Illumis) et liste de ses Poké Balls.": "<b>Legends: Z-A</b>: the game’s catch sound, a “Legends: Z-A” star background, catch locations (Wild Zones, Lumiose districts, Hyperspace Lumiose) and its list of Poké Balls.",
 "<b>Image du profil public</b> : choisis-la parmi les sprites de tes shiny, avec une recherche au clavier. La fenêtre « Ton profil » est aussi plus aérée.": "<b>Public profile picture</b>: pick it among the sprites of your shinies, with keyboard search. The “Your profile” window is also more spacious.",
-"<b>Corrections</b> : toutes les Poké Balls de Légendes Arceus sont de retour dans la liste, et plus de case EV pour Légendes Arceus et Let’s Go (ces jeux n’utilisent pas les EV).": "<b>Fixes</b>: all Legends: Arceus Poké Balls are back in the list, and no more EV boxes for Legends: Arceus and Let’s Go (these games don’t use EVs)."
+"<b>Corrections</b> : toutes les Poké Balls de Légendes Arceus sont de retour dans la liste, et plus de case EV pour Légendes Arceus et Let’s Go (ces jeux n’utilisent pas les EV).": "<b>Fixes</b>: all Legends: Arceus Poké Balls are back in the list, and no more EV boxes for Legends: Arceus and Let’s Go (these games don’t use EVs).",
+"Héros et héroïnes": "Heroes and heroines",
+"Rivaux et amis": "Rivals and friends",
+"Méchants": "Villains",
+"Professeurs": "Professors",
+"Champions, Maîtres et dresseurs célèbres": "Gym Leaders, Champions and famous Trainers",
+"Un personnage des jeux Pokémon : clique sur celui que tu veux. Ta photo de profil reste sur ton appareil : elle n’est jamais publiée.": "A character from the Pokémon games: click the one you want. Your profile picture stays on your device: it is never published.",
+"Chercher un personnage (Red, Cynthia, Chen…)": "Search a character (Red, Cynthia, Oak…)",
+"Aucun personnage ne correspond.": "No character matches.",
+"Sprites des dresseurs : Pokémon Showdown.": "Trainer sprites: Pokémon Showdown.",
+". Pokémon © Nintendo / Game Freak / The Pokémon Company. Sprites des dresseurs : Pokémon Showdown.": ". Pokémon © Nintendo / Game Freak / The Pokémon Company. Trainer sprites: Pokémon Showdown.",
+"<b>Image du profil public</b> : choisis maintenant un personnage des jeux Pokémon (héros, rivaux, méchants, professeurs, Champions…), avec une recherche au clavier.": "<b>Public profile picture</b>: now pick a character from the Pokémon games (heroes, rivals, villains, professors, Gym Leaders…), with keyboard search.",
+"à partager : ton Pokédex, ta Vitrine et tes stats en lecture seule, mis à jour tout seul. Tu choisis ce qui est visible (jamais tes parties ni tes shasses en cours). L’image du profil est un personnage des jeux au choix (Red, Cynthia, Professeur Chen…) : ta photo reste sur ton appareil. Si tu changes de pseudo, l’adresse suit.": "to share: your Pokédex, Showcase and stats, read-only and updated by itself. You choose what is visible (never your saves or ongoing hunts). The profile picture is a character from the games of your choice (Red, Cynthia, Professor Oak…): your photo stays on your device. If you change your nickname, the link follows."
 }
