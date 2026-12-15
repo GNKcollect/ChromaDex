@@ -87,5 +87,16 @@
 "Beau-Vert": "Vert District",
 "Égouts d’Illumis": "Lumiose Sewers",
 "Labos Lysandre": "Lysandre Labs",
-"Extra Illumis": "Hyperspace Lumiose"
+"Extra Illumis": "Hyperspace Lumiose",
+"Le sprite shiny d’une de tes captures. Clique sur celle que tu veux. Ta photo de profil reste sur ton appareil : elle n’est jamais publiée.": "The shiny sprite of one of your catches. Click the one you want. Your profile picture stays on your device: it is never published.",
+"Chercher un Pokémon (nom, surnom, jeu)…": "Search a Pokémon (name, nickname, game)…",
+"Chercher l’image de ton profil public": "Search your public profile picture",
+"Aucune": "None",
+"Aucune capture ne correspond.": "No catch matches.",
+"Image de ton profil public": "Your public profile picture",
+"Pas d’EV dans Légendes Arceus (il utilise des niveaux d’effort, avec un autre calcul des stats) : pas de calcul d’IV, mais tu peux saisir stats et IV à la main.": "No EVs in Legends: Arceus (it uses effort levels, with a different stat formula): no IV calculation, but you can enter stats and IVs by hand.",
+"Pas d’EV dans Let’s Go (il utilise des AV, avec un autre calcul des stats) : pas de calcul d’IV, mais tu peux saisir stats et IV à la main.": "No EVs in Let’s Go (it uses AVs, with a different stat formula): no IV calculation, but you can enter stats and IVs by hand.",
+"<b>Légendes Z-A</b> : son de capture du jeu, fond d’étoiles « Légendes Z-A », lieux de capture (zones sauvages, quartiers d’Illumis, Extra Illumis) et liste de ses Poké Balls.": "<b>Legends: Z-A</b>: the game’s catch sound, a “Legends: Z-A” star background, catch locations (Wild Zones, Lumiose districts, Hyperspace Lumiose) and its list of Poké Balls.",
+"<b>Image du profil public</b> : choisis-la parmi les sprites de tes shiny, avec une recherche au clavier. La fenêtre « Ton profil » est aussi plus aérée.": "<b>Public profile picture</b>: pick it among the sprites of your shinies, with keyboard search. The “Your profile” window is also more spacious.",
+"<b>Corrections</b> : toutes les Poké Balls de Légendes Arceus sont de retour dans la liste, et plus de case EV pour Légendes Arceus et Let’s Go (ces jeux n’utilisent pas les EV).": "<b>Fixes</b>: all Legends: Arceus Poké Balls are back in the list, and no more EV boxes for Legends: Arceus and Let’s Go (these games don’t use EVs)."
 }
