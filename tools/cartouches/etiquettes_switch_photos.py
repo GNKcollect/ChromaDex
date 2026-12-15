@@ -2,7 +2,7 @@
 """Étiquettes des cartouches Switch tirées des photos envoyées par l'utilisateur (photos/sw_<jeu>.*).
 Coins de l'étiquette (haut du bandeau rouge → bas de la bande noire du code) relevés à la main sur la photo réduite à 600 px
 (haut gauche, haut droit, bas droit, bas gauche) ; étiquette redressée en 512 × 512 (texture du modèle modeles/switch.glb, à l'envers).
-Jeux sans photo (Diamant Étincelant, Perle Scintillante, Légendes Arceus) : étiquette maison (etiquettes_switch.py).
+Tous les jeux Switch ont maintenant une photo (etiquettes_switch.py = ancienne étiquette maison, gardée au cas où).
 Usage : python3 etiquettes_switch_photos.py → work/m3d/labs_<jeu>.png"""
 import os, numpy as np, cv2
 from PIL import Image
@@ -12,7 +12,10 @@ Q = {'letsgopikachu': ('sw_letsgopikachu.jpg', [(105, 68), (373, 66), (375, 426)
      'epee': ('sw_epee.jpg', [(38, 52), (370, 52), (370, 500), (38, 500)]),
      'bouclier': ('sw_bouclier.jpg', [(38, 52), (370, 52), (370, 500), (38, 500)]),
      'ecarlate': ('sw_ecarlate.webp', [(122, 62), (462, 62), (462, 490), (122, 490)]),
-     'violet': ('sw_violet.png', [(133, 85), (443, 85), (443, 488), (133, 488)])}
+     'violet': ('sw_violet.png', [(133, 85), (443, 85), (443, 488), (133, 488)]),
+     'legendesarceus': ('sw_legendesarceus.webp', [(152, 76), (403, 76), (403, 408), (152, 408)]),
+     'perlescintillante': ('sw_perlescintillante.webp', [(162, 62), (462, 62), (462, 497), (162, 497)]),
+     'diamantetincelant': ('sw_diamantetincelant.jpg', [(103, 88), (372, 88), (372, 486), (103, 486)])}
 N = 512; S = 3
 def lab(f, q):
     im = Image.open(H + 'photos/' + f).convert('RGB'); k = max(im.size) / 600
