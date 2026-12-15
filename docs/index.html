@@ -2322,7 +2322,9 @@ function nvFill(root,done){const X=[...root.querySelectorAll('.mvp>.mvx[data-nx]
 /* Plusieurs exemplaires : un onglet par capture (data-act="ctab"), un seul exemplaire affiché ; DEXT garde l'onglet quand la fiche est redessinée */
 let DEXT={};
 function openDex(id,eid){
-  cur=id;editing=null;const p=P[id-1],L=IX[id]||[];prevNat='';
+  cur=id;editing=null;const p=P[id-1];let L=IX[id]||[];prevNat='';
+  /* exemplaire demandé absent de la liste (Living dex : un shiny évolué n’est rangé qu’à sa forme actuelle) : ajouté s’il est passé par cette espèce */
+  if(eid&&!L.some(e=>e.id===eid)){const x=[...ORG.keys()].find(e=>e.id===eid);if(x){const o=ORG.get(x),d=+x.evo;if(o===id||(d&&desc(o).includes(d)&&pathTo(o,d).includes(id)))L=[...L,x]}}
   if(!eid&&DEXT.id===id)eid=DEXT.eid;const sel=L.find(e=>e.id===eid)||pin(L);curFm=fmOf(sel,id);DEXT={id,eid:sel&&sel.id};
   const sx=e=>e.sex==='Mâle'?' ♂':e.sex==='Femelle'?' ♀':'',tabs=L.length>1?`<div class="svt ctb" role="tablist" aria-label="Tes exemplaires">${L.map((e,i)=>`<button class="chip" role="tab" data-act="ctab" data-eid="${e.id}" aria-selected="${e===sel}" aria-pressed="${e===sel}">${e.pin?'★ ':''}${i+1}. ${esc(e.nick||p[1])}${sx(e)} <small>${esc(e.game||'')}</small></button>`).join('')}</div>`:'';
   $('#abl').innerHTML=[...new Set([...p[2],...(FM[id]||[]).flatMap(([k])=>(PFD[id+'-'+k]||{}).a||[])])].map(a=>`<option value="${esc(a)}">`).join('');
@@ -2354,9 +2356,9 @@ function entry(e){
     stats=`<div class="stb"><div class="sh">Statistiques de ta capture</div><div class="sgrid${dv?' dvg':''}"><div class="sr hd"><span></span><span class="sv">Stats</span><span class="ivh"><span>${lb[1]} <small>(sur ${mxI})</small></span>${IA.length?`<span class="ivm" title="Moyenne de ${IA.length===6?'toutes les stats':IA.length+' stats sur 6'}">Moyenne des ${lb[1]} : <b>${IAp||IA.length<6?'~':''}${(IA.reduce((a,b)=>a+b,0)/IA.length).toLocaleString(LGL,{maximumFractionDigits:1})}</b></span>`:''}</span><span>${lb[0]} <small>(sur ${fnum(mxE)})</small></span></div>${rows}</div>${dv?dvHelp():`<p class="hint" style="margin:14px 0 0"><b>IV</b> : le potentiel du Pokémon, fixé dès sa naissance (0 à 31, 31 = parfait). <br><b>EV</b> : les points gagnés à l’entraînement (510 au total, 252 maximum par stat à partir de la 4e génération, 255 avant).</p>`}</div>`}
   const mv=low?[]:[0,1,2,3].map(i=>e['mv'+i]).filter(hv);
   const sub=mid?`Étape d’évolution : ${esc(P[o-1][1])} → ${esc(fin)}`:low?`Évolué en ${esc(fin)}`:(e.nick?esc(P[sp-1][1])+' · ':'')+(hv(e.lv)?'Niveau '+esc(e.lv):'Niveau non renseigné');
-  const chain=(sp!==o?pathTo(o,sp).reverse():[o]),k=Math.max(0,chain.indexOf(cur)),nb=(i,txt,pri)=>`<button class="btn${pri?' pri':''}" data-evo="${i}">${txt}</button>`,after=chain.slice(k+1);
-  const navs=chain.slice(0,k).map(i=>nb(i,'‹ Fiche de '+esc(P[i-1][1]))).join('')+after.filter(i=>i===after[0]||i===sp).map(i=>nb(i,'Fiche de '+esc(P[i-1][1])+' ›',i===sp)).join('');
-  const note=`<div class="note">Ce Pokémon a évolué : c’est aujourd’hui un <b>${esc(fin)}</b>. Son niveau, ses stats, ses IV, ses EV et ses attaques sont sur la fiche de ${esc(fin)}.<div class="ntb"><button class="btn pri" data-evo="${sp}">Voir la fiche de ${esc(fin)} ›</button><button class="btn" data-act="setevo">Il est resté ${esc(P[cur-1][1])} : saisir ses stats ici${+e.isp&&+e.isp!==cur?' (⚠ la sauvegarde indique '+esc(P[+e.isp-1][1])+')':''}</button></div></div>`;
+  const chain=(sp!==o?pathTo(o,sp).reverse():[o]),k=Math.max(0,chain.indexOf(cur)),nb=(i,txt,pri)=>`<button class="btn${pri?' pri':''}" data-evo="${i}" data-eid="${e.id}">${txt}</button>`,after=chain.slice(k+1);
+  const navs=chain.slice(0,k).map(i=>nb(i,'‹ Quand il était '+esc(P[i-1][1]))).join('')+after.filter(i=>i===after[0]||i===sp).map(i=>nb(i,'Après évolution : '+esc(P[i-1][1])+' ›',i===sp)).join('');
+  const note=`<div class="note">Ce Pokémon a évolué : c’est aujourd’hui un <b>${esc(fin)}</b>. Son niveau, ses stats, ses IV, ses EV et ses attaques sont sur la fiche de ${esc(fin)}.<div class="ntb"><button class="btn pri" data-evo="${sp}" data-eid="${e.id}">Voir la fiche de ${esc(fin)} ›</button><button class="btn" data-act="setevo">Il est resté ${esc(P[cur-1][1])} : saisir ses stats ici${+e.isp&&+e.isp!==cur?' (⚠ la sauvegarde indique '+esc(P[+e.isp-1][1])+')':''}</button></div></div>`;
   const isp=+e.isp,warn=isp&&isp!==sp&&(isp===o||desc(o).includes(isp))?`<div class="note warn">⚠ <b>Différent de ta sauvegarde importée</b> : elle indique <b>${esc(P[isp-1][1])}</b>, alors que ce Pokémon est enregistré ici comme <b>${esc(P[sp-1][1])}</b>.<div class="ntb"><button class="btn" data-act="restoreisp">Rétablir ${esc(P[isp-1][1])}</button></div></div>`:'';
   const evsel=hasEv&&!mid?`<label class="evs" title="Jusqu’où ce Pokémon a-t-il évolué ? Le niveau, les stats et les attaques se saisissent et s’affichent sur la fiche de cette forme.">Forme actuelle<select data-evsel>${evSel(o,e.evo)}</select></label>`:'';
   const pinb=`<button class="btn" data-act="pin">${e.pin?'★ Sprite de la carte':'☆ Utiliser ce sprite'}</button>`;
@@ -3068,7 +3070,7 @@ document.addEventListener('click',ev=>{
   if(t.id==='ib')return openImport();
   if(t.id==='sb')return backup();
   if(t.dataset.m){mode=t.dataset.m==='living'?'living':'classic';try{localStorage.setItem(MK,mode)}catch(e){}prefTouch('md');return render()}
-  if(t.dataset.evo)return openDex(+t.dataset.evo);
+  if(t.dataset.evo){openDex(+t.dataset.evo,t.dataset.eid);const db=$('#dlg .db');if(db)db.scrollTop=0;return}
   if(t.dataset.fmk!==undefined)return openForm({fm:t.dataset.fmk},cur);
   if(t.dataset.b){const f=$('#f');f.ball.value=t.dataset.b;$('#bn').textContent=t.dataset.b;f.querySelectorAll('[data-b]').forEach(b=>b.setAttribute('aria-pressed',b===t));return}
   if(t.id==='home'){ev.preventDefault();document.querySelectorAll('dialog[open]').forEach(d=>d.close());view='dex';document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==='dex'));render();scrollTo({top:0,behavior:'smooth'});return}
