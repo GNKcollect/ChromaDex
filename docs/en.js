@@ -28,7 +28,7 @@ function tr(s){var k=s.replace(/[\u00a0\u202f]/g,' ').replace(/\s+/g,' ').trim()
   return s.match(/^\s*/)[0]+e+s.match(/\s*$/)[0]}
 var A=['title','placeholder','aria-label','alt'],SK=/^(SCRIPT|STYLE|TEXTAREA|NOSCRIPT)$/;
 function walk(n){var t,v,i;
-  if(n.nodeType===3){var p=n.parentNode;if(!p||p.nodeType!==1||SK.test(p.nodeName)||p.isContentEditable)return;v=n.nodeValue;t=ty(tr(v));if(t!==v)n.nodeValue=t;return}
+  if(n.nodeType===3){var p=n.parentNode;if(!p||p.nodeType!==1||SK.test(p.nodeName)||p.isContentEditable)return;v=n.nodeValue;t=ty(tr(v));if(t!==v){if(p.nodeName==='OPTION'&&!p.hasAttribute('value')&&!(p.parentNode&&p.parentNode.nodeName==='DATALIST'))p.setAttribute('value',p.value);n.nodeValue=t}return}// option sans value : sa valeur (enregistrée) reste en français
   if(n.nodeType!==1||(SK.test(n.nodeName)&&n.nodeName!=='TEXTAREA'))return;
   for(i=0;i<A.length;i++)if((v=n.getAttribute(A[i]))&&(t=tr(v))!==v)n.setAttribute(A[i],t);
   if(n.nodeName==='TEXTAREA')return;// son texte = saisie de l'utilisateur, seul le placeholder est traduit

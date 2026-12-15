@@ -26,7 +26,12 @@ V = {'Rouge': 1, 'Bleu': 2, 'Jaune': 3, 'Or': 4, 'Argent': 5, 'Cristal': 6, 'Rub
      'Rouge Feu': 10, 'Vert Feuille': 11, 'Diamant': 12, 'Perle': 13, 'Platine': 14, 'HeartGold': 15, 'SoulSilver': 16,
      'Noir': 17, 'Blanc': 18, 'Noir 2': 21, 'Blanc 2': 22,
      'X': 23, 'Y': 24, 'Rubis Oméga': 25, 'Saphir Alpha': 26,
-     'Soleil': 27, 'Lune': 28, 'Ultra-Soleil': 29, 'Ultra-Lune': 30}
+     'Soleil': 27, 'Lune': 28, 'Ultra-Soleil': 29, 'Ultra-Lune': 30,
+     'Let’s Go Pikachu': 31, 'Let’s Go Évoli': 32, 'Épée': [33, 35, 36], 'Bouclier': [34, 50, 51],
+     'Diamant Étincelant': 37, 'Perle Scintillante': 38, 'Légendes Arceus': 39, 'Écarlate': [40, 42, 43], 'Violet': [41, 52, 53]}
+V = {g: v if isinstance(v, list) else [v] for g, v in V.items()}
+# PokeAPI n'a pas (encore) les rencontres de DEPS, Légendes Arceus, Écarlate / Violet : DEPS reprend celles de Diamant / Perle (mêmes lieux de Sinnoh)
+EMP = {'Diamant Étincelant': 12, 'Perle Scintillante': 13}
 vg = {int(r['id']): r['version_group_id'] for r in rd('versions')}
 reg = collections.defaultdict(set)
 for r in rd('version_group_regions'): reg[r['version_group_id']].add(r['region_id'])
@@ -34,15 +39,20 @@ SPC = {r['id']: int(r['species_id']) for r in rd('pokemon')}  # formes (Alola…
 enc = collections.defaultdict(lambda: collections.defaultdict(set))
 for r in rd('encounters'):
     v, p = int(r['version_id']), SPC[r['pokemon_id']]
-    if p <= 807 and v in V.values(): enc[v][p].add(A[r['location_area_id']])
+    if p <= 1025: enc[v][p].add(A[r['location_area_id']])
+E = {}
+for g, vs in V.items():
+    E[g] = collections.defaultdict(set)
+    for v in vs + ([EMP[g]] if g in EMP else []):
+        for p, s in enc[v].items(): E[g][p] |= s
 G = {}
-for g, v in V.items():
-    s = {i for i, r in L.items() if r['region_id'] in reg[vg[v]] and (i in fr or L[i]['identifier'] in FIX)}
-    for p in enc[v].values(): s |= p
+for g, vs in V.items():
+    s = {i for i, r in L.items() if r['region_id'] in set().union(*(reg[vg[v]] for v in vs)) and (i in fr or L[i]['identifier'] in FIX)}
+    for p in E[g].values(): s |= p
     G[g] = {i for i in s if nom(i)[:1].isalnum() and nom(i) != L[i]['identifier']}  # écarte « ??? » et les lieux sans nom (identifiant PokeAPI)
 names = sorted({nom(i) for s in G.values() for i in s}, key=lambda x: x.lower())
 ix = {n: k for k, n in enumerate(names)}
 out = {'n': names,
        'g': {g: sorted({ix[nom(i)] for i in s}) for g, s in G.items()},
-       'e': {g: {str(p): sorted({ix[nom(i)] for i in s if nom(i) in ix}) for p, s in sorted(enc[v].items())} for g, v in V.items()}}
+       'e': {g: {str(p): sorted({ix[nom(i)] for i in s if nom(i) in ix}) for p, s in sorted(E[g].items())} for g in V}}
 json.dump(out, sys.stdout, ensure_ascii=False, separators=(',', ':'))

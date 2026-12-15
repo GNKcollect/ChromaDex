@@ -6,6 +6,11 @@ ty['Vol'] = 'Flying'; g['Vol'] = 'Fly'  # « Vol » = type Flying, attaque Fly
 ty.update({'Forme d’Alola': 'Alolan Form', 'Style Flamenco': 'Baile Style', 'Style Pom-Pom': 'Pom-Pom Style', 'Style Hula': 'Pa’u Style', 'Style Buyō': 'Sensu Style',
   'Forme Diurne': 'Midday Form', 'Forme Nocturne': 'Midnight Form', 'Forme Crépusculaire': 'Dusk Form', 'Noyau Rouge': 'Red Core', 'Noyau Orange': 'Orange Core',
   'Noyau Jaune': 'Yellow Core', 'Noyau Vert': 'Green Core', 'Noyau Bleu': 'Blue Core', 'Noyau Indigo': 'Indigo Core', 'Noyau Violet': 'Violet Core'})
+ty.update({'Forme de Galar': 'Galarian Form', 'Forme de Hisui': 'Hisuian Form', 'Forme de Paldea': 'Paldean Form',
+  'Forme de Paldea (Race Combative)': 'Paldean Form (Combat Breed)', 'Forme de Paldea (Race Flamboyante)': 'Paldean Form (Blaze Breed)', 'Forme de Paldea (Race Aquatique)': 'Paldean Form (Aqua Breed)',
+  'Motif Blanc': 'White-Striped', 'Mode Normal': 'Standard Mode', 'Forme Aigüe': 'Amped Form', 'Forme Grave': 'Low Key Form', 'Famille de Quatre': 'Family of Four', 'Famille de Trois': 'Family of Three',
+  'Plumage Vert': 'Green Plumage', 'Plumage Bleu': 'Blue Plumage', 'Plumage Jaune': 'Yellow Plumage', 'Plumage Blanc': 'White Plumage',
+  'Forme Courbée': 'Curly Form', 'Forme Affalée': 'Droopy Form', 'Forme Raide': 'Stretchy Form', 'Forme Double': 'Two-Segment Form', 'Forme Triple': 'Three-Segment Form'})
 ty.update({'Normale': 'Normal', 'Attaque': 'Attack', 'Défense': 'Defense', 'Vitesse': 'Speed', 'Cape Plante': 'Plant Cloak', 'Cape Sable': 'Sandy Cloak', 'Cape Déchet': 'Trash Cloak',
   'Mer Ouest': 'West Sea', 'Mer Est': 'East Sea', 'Chaleur': 'Heat', 'Lavage': 'Wash', 'Froid': 'Frost', 'Hélice': 'Fan', 'Tonte': 'Mow', 'Alternative': 'Altered', 'Originelle': 'Origin',
   'Terrestre': 'Land', 'Céleste': 'Sky', 'Raie Rouge': 'Red-Striped', 'Raie Bleue': 'Blue-Striped', 'Printemps': 'Spring', 'Été': 'Summer', 'Automne': 'Autumn', 'Hiver': 'Winter',
