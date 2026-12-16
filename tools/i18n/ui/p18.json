@@ -12,5 +12,14 @@
 "Attaques indisponibles hors ligne pour le moment : coche « Toutes les attaques du jeu ».": "Moves unavailable offline for now: tick “All the game’s moves”.",
 ": quand tu fermes sa fiche, la page descend jusqu’à sa carte, qui s’allume un instant. Fin de ta dernière shasse : PrismaDex t’emmène dans la Vitrine voir ton nouveau shiny (s’il reste des shasses, un bouton « Voir dans la Vitrine »).": ": when you close its page, the list scrolls down to its card, which lights up for a moment. Finished your last hunt? PrismaDex takes you to your Showcase to see your new shiny (if other hunts are left, a “See in Showcase” button).",
 "{} est rangé dans ta Vitrine.": "{} is now in your Showcase.",
-"Voir dans la Vitrine": "See in Showcase"
+"Voir dans la Vitrine": "See in Showcase",
+"Pour ajouter un shiny à la main : bouton <b>＋ Ajouter un shiny</b> en haut, ou clic sur un Pokémon.": "To add a shiny by hand: the <b>＋ Add a shiny</b> button at the top, or click a Pokémon.",
+"Ajouter un shiny": "Add a shiny",
+"Ajouter": "Add",
+"un shiny": "a shiny",
+"Ajouter à la main un shiny que tu as déjà attrapé": "Add by hand a shiny you already caught",
+"Un shiny déjà attrapé ? Choisis le Pokémon, puis remplis sa fiche (jeu, date, rencontres…). Astuce : tu peux aussi cliquer sur sa carte dans le Pokédex, ou importer ta sauvegarde (.sav) pour tout ajouter d’un coup.": "Already caught a shiny? Pick the Pokémon, then fill in its page (game, date, encounters…). Tip: you can also click its card in the Pokédex, or import your save (.sav) to add everything at once.",
+"Pokémon shiny": "Shiny Pokémon",
+"Continuer": "Continue",
+"Nom ou numéro": "Name or number"
 }
