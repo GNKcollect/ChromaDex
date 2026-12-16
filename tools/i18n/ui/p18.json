@@ -1,0 +1,14 @@
+{
+"Capture ajoutée": "New catch",
+": quand tu fermes sa fiche, la page descend jusqu’à sa carte, qui s’allume un instant.": ": when you close its page, the list scrolls down to its card, which lights up for a moment.",
+"Signaler un bug": "Report a bug",
+": si une erreur s’est produite, son journal est copié tout seul quand tu ouvres le formulaire. Colle-le dans ta description, il nous aide à trouver le bug.": ": if an error happened, its log is copied automatically when you open the form. Paste it into your description, it helps us find the bug.",
+"Page plus légère": "Lighter page",
+": la liste des attaques apprises n’est chargée que quand tu en as besoin, la page s’ouvre plus vite.": ": the list of learnable moves is only loaded when you need it, so the page opens faster.",
+"Retouches": "Touch-ups",
+": bandeau Google Drive en verre, halo de couleur des shiny dans « Créer mon image », chiffres des statistiques toujours sur une ligne.": ": glass Google Drive banner, shiny colour glow in “Create my picture”, statistics numbers always on one line.",
+"Un bug, quelque chose de pas clair, une idée ? La bulle en haut de la page (ou le lien « Signaler un bug / une idée » tout en bas) ouvre un petit formulaire, sans compte à créer. Le numéro de version de l’appli est ajouté tout seul, et si une erreur s’est produite, son journal est copié pour que tu le colles dans ta description.": "A bug, something unclear, an idea? The bubble at the top of the page (or the “Report a bug / an idea” link at the very bottom) opens a short form, no account needed. The app version number is added automatically, and if an error happened, its log is copied so you can paste it into your description.",
+"Journal d’erreurs copié ({}) : colle-le dans ta description (Ctrl+V), il nous aide à trouver le bug.": "Error log copied ({}): paste it into your description (Ctrl+V), it helps us find the bug.",
+"Chargement des attaques…": "Loading moves…",
+"Attaques indisponibles hors ligne pour le moment : coche « Toutes les attaques du jeu ».": "Moves unavailable offline for now: tick “All the game’s moves”."
+}

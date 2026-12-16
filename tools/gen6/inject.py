@@ -19,6 +19,13 @@ def span(n):
             if not d: break
         j += 1
     return i, j + 1
-for n, v in json.load(open(sys.argv[1], encoding='utf8')).items():
+V = json.load(open(sys.argv[1], encoding='utf8'))
+for n, v in V.items():
+    if n in ('LS', 'LSF') and "const ATF='" in s: continue  # dans docs/d/attaques-….json, voir plus bas
     i, j = span(n); s = s[:i] + json.dumps(v, ensure_ascii=False, separators=(',', ':')) + s[j:]
 open(F, 'w', encoding='utf8').write(s)
+if ('LS' in V or 'LSF' in V) and "const ATF='" in s:
+    import importlib.util
+    sp = importlib.util.spec_from_file_location('split_ls', __file__.rsplit('/', 1)[0] + '/../attaques/split_ls.py')
+    m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m)
+    o = m.load(); o.update({k: V[k] for k in ('LS', 'LSF') if k in V}); print('attaques :', m.save(o))
