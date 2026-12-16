@@ -2111,7 +2111,7 @@ const WEL=[
 const APPV='1.7.0';
 const NEWS=[
  ['1.7.0','16 décembre 2026',[
-  '<b>Capture ajoutée</b> : quand tu fermes sa fiche, la page descend jusqu’à sa carte, qui s’allume un instant.',
+  '<b>Capture ajoutée</b> : quand tu fermes sa fiche, la page descend jusqu’à sa carte, qui s’allume un instant. Fin de ta dernière shasse : PrismaDex t’emmène dans la Vitrine voir ton nouveau shiny (s’il reste des shasses, un bouton « Voir dans la Vitrine »).',
   '<b>Signaler un bug</b> : si une erreur s’est produite, son journal est copié tout seul quand tu ouvres le formulaire. Colle-le dans ta description, il nous aide à trouver le bug.',
   '<b>Page plus légère</b> : la liste des attaques apprises n’est chargée que quand tu en as besoin, la page s’ouvre plus vite.',
   '<b>Retouches</b> : bandeau Google Drive en verre, halo de couleur des shiny dans « Créer mon image », chiffres des statistiques toujours sur une ligne.']],
@@ -3332,6 +3332,7 @@ document.addEventListener('click',ev=>{
   if(a==='stback'){document.body.classList.remove('onstats');render();window.scrollTo(0,0);return}
   if(a==='tstx'){const x=$('#tst');if(x)x.remove();return}
   if(a==='bksnz'){lss(SNZ,Date.now()+7*864e5);return head()}
+  if(a==='javit'){const x=$('#tst');if(x)x.remove();if(JLAST)jaVit(JLAST);return}
   if(a==='drvask')return drvConnect();
   if(a==='dasksnz'){lss(DASK,nReal()+5);lss(SNZ,Date.now()+7*864e5);head();return toast('D’accord, je te le reproposerai dans quelques captures.')}
   if(a==='daskno'){lss(DASK,1e9);lss(SNZ,Date.now()+3*864e5);head();return toast('D’accord. Pense à exporter tes données de temps en temps (bouton Mes données).')}
@@ -3438,7 +3439,11 @@ document.addEventListener('submit',ev=>{
 /* Capture juste ajoutée : à la fermeture de sa fiche, la page défile jusqu’à sa carte, qui s’allume un instant */
 let JADD=null;const jaGo=j=>{const c=document.querySelector(`#g .card[data-eid="${j.id}"]`)||document.querySelector(`#g .card[data-id="${j.sp}"]`);if(!c)return;
   c.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});c.classList.remove('jadd');void c.offsetWidth;c.classList.add('jadd');setTimeout(()=>c.classList.remove('jadd'),2700)};
-$('#dlg').addEventListener('close',()=>{if(!JADD||$('#dlg').open)return;const j=JADD;JADD=null;setTimeout(()=>jaGo(j),80)});
+/* ajoutée depuis « En cours » (fin de shasse, phase) : plus aucune shasse → on passe à la Vitrine ; sinon on reste, message avec « Voir dans la Vitrine » */
+let JLAST=null;const jaVit=j=>{const b=document.querySelector('[data-v="vit"]');if(b)b.click();setTimeout(()=>jaGo(j),120)};
+$('#dlg').addEventListener('close',()=>{if(!JADD||$('#dlg').open)return;const j=JADD;JADD=null;
+  if(view==='hu'){let t=$('#tst');if(t)document.body.appendChild(t);/* le message (« Bravo ! »… + Annuler) était dans la fiche fermée */if(!HU.length)return setTimeout(()=>jaVit(j),80);JLAST=j;if(!t){toast(P[j.sp-1][1]+' est rangé dans ta Vitrine.');t=$('#tst')}const x=t&&t.querySelector('.tx');if(x)x.insertAdjacentHTML('beforebegin','<button type="button" class="ua" data-act="javit">Voir dans la Vitrine</button>');return}
+  setTimeout(()=>jaGo(j),80)});
 $('#dlg2').addEventListener('close',()=>{if($('#dlg2').open)return; /* rouverte aussitôt (ex. « Sur quel jeu ? » → fiche) : l’événement arrive après, ne rien effacer */editing=null;HUF=null;HUPH=0;$('#dlg').classList.remove('under')});
 document.addEventListener('change',ev=>{
   {const hf=ev.target.closest&&ev.target.closest('#hf');if(hf){if(ev.target.name==='sp')ev.target.setCustomValidity('');return hfSync(hf,ev.target.name)}}
