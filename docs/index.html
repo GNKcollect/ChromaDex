@@ -2887,7 +2887,7 @@ function colMeter(root){root.querySelectorAll('[data-dtd]').forEach(el=>{const d
    comparée aux rencontres d'avant (médiane) : 2 fois plus et au moins SKMIN = alerte (même fenêtre que pour les couleurs). */
 const SKK='shinydex-cspark',SKW=320,SKMIN=3,SKG=8;let SPK={};
 // réglages par famille de jeux (mesurés sur les vidéos) : lt = la tache doit être plus claire que les images d'avant / d'après d'au moins lt (-1 = pas exigé : étoiles des gens 2-3 pas plus claires que le décor), g = seuil de la jauge
-const SKP={c:{lt:-1,g:10},r:{lt:-1,g:10},e:{lt:-1,g:10},f:{lt:-1,g:10},d:{lt:-1,g:10},p:{lt:10,g:10},h:{lt:20,g:18},b:{lt:20,g:3},x:{lt:35,g:10}};
+const SKP={c:{lt:-1,g:12},r:{lt:-1,g:12},e:{lt:-1,g:12},f:{lt:-1,g:12},d:{lt:-1,g:12},p:{lt:10,g:10},h:{lt:20,g:18},b:{lt:20,g:3},x:{lt:35,g:10}};
 const skPar=(d,h)=>SKP[colFam(colGame(d,h))]||SKP.x;
 // seuil de la jauge d'une console : celui du jeu, relevé si l'image habituelle fait déjà monter la jauge (90 % des valeurs des 3 dernières minutes ×1,5) ou après « Non, pas d'étoiles »
 function skThr(d,h){const g=skPar(d,h).g,Q=d.kq||[];let p=0;if(Q.length>=240){const v=Q.map(x=>x[1]).sort((a,b)=>a-b);p=1.5*v[Math.floor(v.length*.9)]}return Math.max(g,p,d.kF||0)}
@@ -2915,6 +2915,15 @@ function skMask(A,B,C,W,lt){const w=B.w,h=B.h,n=w*h,m=W.m,a=W.a,st=W.c;const L=(
   let k=0;for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=y*w+x;if(!m[i])continue;let hx=0,vy=0;
     for(let d=-3;d<=3;d++){const X=x+d,Y=y+d;if(X>=0&&X<w)hx+=m[i+d];if(Y>=0&&Y<h)vy+=m[i+d*w]}if(Math.min(hx,vy)>=2&&Math.abs(hx-vy)<=3){k++;a[i]=2}}
   for(let i=0;i<n;i++)if(a[i]===2)m[i]=2;
+  // décor qui défile (herbe de l'entrée en combat…) : l'image du milieu n'est que celle d'avant décalée (et celle d'après décalée en sens inverse) ; une étoile qui apparaît ne se retrouve pas ainsi
+  const R=2,S=24,lim=45*2*(2*R+1)**2,Ad=A.D,Bd=B.D,Cd=C.D;
+  for(let y=R;y<h-R;y++)for(let x=R;x<w-R;x++){const i=y*w+x;if(m[i]!==2)continue;let hit=0;
+    for(let q=0;q<4*S&&!hit;q++){const s=(q%(2*S))-S+((q%(2*S))>=S?1:0),dx=q<2*S?s:0,dy=q<2*S?0:s,xa=x+dx,ya=y+dy,xc=x-dx,yc=y-dy;
+      if(xa<R||xc<R||ya<R||yc<R||xa>=w-R||xc>=w-R||ya>=h-R||yc>=h-R)continue;let v=0;
+      for(let u=-R;u<=R&&v<lim;u++)for(let t=-R;t<=R;t++){const jb=((y+u)*w+x+t)*4,ja=((ya+u)*w+xa+t)*4,jc=((yc+u)*w+xc+t)*4;
+        v+=Math.abs(Ad[ja]-Bd[jb])+Math.abs(Ad[ja+1]-Bd[jb+1])+Math.abs(Ad[ja+2]-Bd[jb+2])+Math.abs(Cd[jc]-Bd[jb])+Math.abs(Cd[jc+1]-Bd[jb+1])+Math.abs(Cd[jc+2]-Bd[jb+2])}
+      if(v<lim)hit=1}
+    if(hit){m[i]=1;k--}}
   return k/n}
 function skTick(now){const S=new Map();DS.forEach(d=>{const h=HU.find(x=>x.id===d.h),s=dtS(d.s);if(skOn(h)&&s&&!S.has(s))S.set(s,skPar(d,h).lt)});
   S.forEach((lt,s)=>{if(s.kt===DET.tid)return;s.kt=DET.tid;const F=skPrep(s);if(!F)return;const L=s.kf=s.kf||[];L.push(F);if(L.length>5)L.shift();
