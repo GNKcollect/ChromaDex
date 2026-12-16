@@ -785,9 +785,9 @@
 "Pas d’étoiles à l’écran.": "No stars on screen.",
 "étoiles repérées !": "stars spotted!",
 "Pour tester : envoie un de tes Pokémon shiny au combat, ses étoiles doivent faire monter la jauge.": "To test: send one of your shiny Pokémon into battle, its stars should make the gauge rise.",
-"Marche le mieux dans les jeux en 2D (Cristal à Noir 2 / Blanc 2) ; dans les jeux en 3D (X / Y et après), les étoiles sont plus discrètes.": "Works best in 2D games (Crystal to Black 2 / White 2); in 3D games (X / Y and later), the stars are more discreet.",
 "L’alerte marche à partir de la 4e rencontre.": "The alert works from the 4th encounter.",
 "PrismaDex a vu des étoiles comme celles d’un shiny.": "PrismaDex saw stars like a shiny’s.",
 "C’est un essai : la détection des étoiles peut se tromper (webcam, reflets, effets du jeu). Garde un œil sur ton jeu.": "This is a trial: star detection can be wrong (webcam, glare, game effects). Keep an eye on your game.",
-"Nouveau (essai) : PrismaDex peut aussi repérer le shiny à ses couleurs, ou n’importe quel shiny à ses étoiles, et t’alerter, chrono en pause et son de capture.": "New (trial): PrismaDex can also spot the shiny by its colours, or any shiny by its stars, and alert you, with the timer paused and the catch sound."
+"Nouveau (essai) : PrismaDex peut aussi repérer le shiny à ses couleurs, ou n’importe quel shiny à ses étoiles, et t’alerter, chrono en pause et son de capture.": "New (trial): PrismaDex can also spot the shiny by its colours, or any shiny by its stars, and alert you, with the timer paused and the catch sound.",
+"Marche bien de Cristal à Noir / Blanc, correct en X / Y et Rubis Oméga / Saphir Alpha, peu fiable dans les autres jeux (étoiles trop discrètes ou noyées dans les effets du combat).": "Works well from Crystal to Black / White, fair in X / Y and Omega Ruby / Alpha Sapphire, unreliable in the other games (stars too discreet or drowned in battle effects)."
 }
