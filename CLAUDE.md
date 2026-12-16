@@ -145,7 +145,7 @@ L'utilisateur parle **français** : réponds-lui en français, interface de l'ap
 - **Perf** : images fixes 3D (`img[data-xs]`) chargées à l’approche de l’écran (`xsIO`, IntersectionObserver, marge 900 px) au lieu de toutes au démarrage.
 - **Chrono arrêté tout seul** (> 1 h sans rencontre) : message au démarrage.
 - **Service worker** : erreur 5xx du serveur sur la page → dernière version gardée.
-- **Profil public** : mots interdits `BADW`/`badW()` (pseudo, adresse, Twitch) refusés à la publication ; lien « Signaler ce profil » (formulaire de bug pré-rempli « Signalement du profil /u/… ») sur la page publique ; contrainte SQL `profiles_slug_words` ajoutée à la fin de `tools/supabase/schema.sql` **à lancer par le propriétaire** (pas encore fait).
+- **Profil public** : mots interdits `BADW`/`badW()` (pseudo, adresse, Twitch) refusés à la publication ; lien « Signaler ce profil » (formulaire de bug pré-rempli « Signalement du profil /u/… ») sur la page publique ; contrainte SQL `profiles_slug_words` ajoutée à la fin de `tools/supabase/schema.sql` **lancée par le propriétaire le 16/12/2026** (avec `not valid` : les profils déjà là ne sont pas vérifiés).
 - Manifeste : « générations 1 à 9 ». Traductions : `tools/i18n/ui/p17.json`.
 - **Pas fait (idées de l’audit restantes)** : défiler jusqu’à une capture juste ajoutée, journal d’erreurs joint au formulaire de bug, déplacer les grosses tables (`LS`…) dans un fichier chargé à la demande, ajustements visuels mineurs (taille des chiffres des stats, bandeau Drive en verre, halo dans « Créer mon image »).
 
