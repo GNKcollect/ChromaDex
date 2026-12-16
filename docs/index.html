@@ -2859,11 +2859,12 @@ function colEnd(d,h,r){const B=d.cb=d.cb||[],test=DET.ui===h.id;let hit=0;
   if(B.length>=3){const m=B.slice().sort((a,b)=>a-b)[B.length>>1];hit=r>=Math.max(.002,3*Math.max(m,.0005))}
   d.cv={r,hit,n:B.length,t:Date.now()};if(!hit){B.push(r);if(B.length>20)B.shift()}
   if(hit&&!test&&CSH[h.id]===1)colAlert(h,d)}
-function colAlert(h,d,k){if(h.run)huToggle(h);try{const s=capFor(colGame(d,h));if(s)capPlay(s)}catch(e){}dtFlash(h.id);
+function colAlert(h,d,k,im){if(h.run)huToggle(h);try{const s=capFor(colGame(d,h));if(s)capPlay(s)}catch(e){}dtFlash(h.id);
   const dl=$('#dlg2');if(dl.open&&DET.ui!==h.id)dl.close();if(DET.ui===h.id)return;
-  dl.innerHTML=`<div class="dh"><h2>✨ Shiny détecté ?</h2></div><div class="db fnd csal"><p>${DS.filter(x=>x.h===h.id).length>1?esc(dtName(d))+' : ':''}${k==='k'?'PrismaDex a vu des étoiles comme celles d’un shiny.':`PrismaDex a vu les couleurs de ${esc(P[h.sp-1][1])} shiny.`} Le chrono et la détection sont en pause : vérifie sur ton jeu !</p>
+  dl.innerHTML=`<div class="dh"><h2>✨ Shiny détecté ?</h2></div><div class="db fnd csal"><p>${DS.filter(x=>x.h===h.id).length>1?esc(dtName(d))+' : ':''}${k==='k'?'PrismaDex a vu des étoiles comme celles d’un shiny.':`PrismaDex a vu les couleurs de ${esc(P[h.sp-1][1])} shiny.`} Le chrono et la détection sont en pause : vérifie sur ton jeu !</p>${k==='k'&&im?'<canvas class="skc"></canvas>':''}
   <div class="dts"><button class="btn pri" data-act="csyes" data-h="${h.id}">Oui, je l’ai trouvé !</button><button class="btn" data-act="csno" data-h="${h.id}" data-d="${d.id}" data-k="${k||'c'}">Fausse alerte, on continue</button></div>
   <p class="hint">${k==='k'?'C’est un essai : la détection des étoiles peut se tromper (webcam, reflets, effets du jeu). Garde un œil sur ton jeu.':'C’est un essai : la détection par couleur peut se tromper (lumière, webcam, décor de la même couleur). Garde un œil sur ton jeu.'}</p></div>`;
+  if(k==='k'&&im)skDraw(dl.querySelector('.skc'),im);
   if(!dl.open)dl.showModal();document.title='✨ Shiny ? – PrismaDex';setTimeout(()=>{document.title=document.title.replace('✨ Shiny ? – ','')},15000)}
 // partie « Détecter le shiny » de la fenêtre Détection auto
 function colUI(h,d){const on=CSH[h.id]===1,g=colGame(d,h),sg=COL?colSig(h.sp,g):null,nm=esc(P[h.sp-1][1]);
@@ -2890,7 +2891,7 @@ const SKK='shinydex-cspark',SKW=320,SKMIN=3,SKG=8;let SPK={};
 const SKP={c:{lt:-1,g:12},r:{lt:-1,g:12},e:{lt:-1,g:12},f:{lt:-1,g:12},d:{lt:-1,g:12},p:{lt:10,g:10},h:{lt:20,g:18},b:{lt:20,g:3},x:{lt:35,g:10}};
 const skPar=(d,h)=>SKP[colFam(colGame(d,h))]||SKP.x;
 // seuil de la jauge d'une console : celui du jeu, relevé si l'image habituelle fait déjà monter la jauge (90 % des valeurs des 3 dernières minutes ×1,5) ou après « Non, pas d'étoiles »
-function skThr(d,h){const g=skPar(d,h).g,Q=d.kq||[];let p=0;if(Q.length>=240){const v=Q.map(x=>x[1]).sort((a,b)=>a-b);p=1.5*v[Math.floor(v.length*.9)]}return Math.max(g,p,d.kF||0)}
+function skThr(d,h){const g=skPar(d,h).g,Q=d.kq||[];let p=0;if(Q.length>=240){const v=Q.map(x=>x[1]).sort((a,b)=>a-b);p=1.5*v[Math.floor(v.length*.9)]}return Math.max(g,p)}
 try{const o=JSON.parse(localStorage.getItem(SKK)||'{}');if(o&&typeof o==='object')Object.keys(o).forEach(k=>{if(/^[A-Za-z0-9_-]{1,40}$/.test(k)&&o[k]===1)SPK[k]=1})}catch(e){}
 const skSave=()=>{Object.keys(SPK).forEach(k=>{if(!HU.some(h=>h.id===k))delete SPK[k]});try{localStorage.setItem(SKK,JSON.stringify(SPK))}catch(e){}};
 const skOn=h=>!!h&&(SPK[h.id]===1||DET.ui===h.id);
@@ -2906,6 +2907,8 @@ function skPrep(s){const v=s.v;if(!v||v.readyState<2||!v.videoWidth)return null;
   let W=s.kW;if(!W)W=s.kW={a:new Float32Array(n),b:new Float32Array(n),c:new Float32Array(n),I:new Float64Array((w+1)*(h+1)),m:new Uint8Array(n)};
   const pk=new Float32Array(n);for(let ch=0;ch<3;ch++){for(let i=0;i<n;i++)W.a[i]=D[i*4+ch];skBox(W.a,w,h,4,W.b,W.I);for(let i=0;i<n;i++)pk[i]+=Math.abs(D[i*4+ch]-W.b[i])}
   return{D,pk,w,h}}
+// décalages essayés (du plus petit au plus grand) : horizontal, vertical, diagonales, jusqu'à 24 px sur l'image de 320 px
+const SKSH=(()=>{const L=[];for(let d=1;d<=24;d++)for(const[a,b]of[[d,0],[-d,0],[0,d],[0,-d],[d,d],[-d,-d],[d,-d],[-d,d]])L.push(a,b);return L})();
 const skD=(P,Q,i)=>{const j=i*4;return Math.abs(P[j]-Q[j])+Math.abs(P[j+1]-Q[j+1])+Math.abs(P[j+2]-Q[j+2])};
 // part de l'image couverte par des étincelles, entre les images A, B (milieu) et C
 function skMask(A,B,C,W,lt){const w=B.w,h=B.h,n=w*h,m=W.m,a=W.a,st=W.c;const L=(P,i)=>{const j=i*4;return P[j]*.3+P[j+1]*.59+P[j+2]*.11};
@@ -2915,36 +2918,37 @@ function skMask(A,B,C,W,lt){const w=B.w,h=B.h,n=w*h,m=W.m,a=W.a,st=W.c;const L=(
   let k=0;for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=y*w+x;if(!m[i])continue;let hx=0,vy=0;
     for(let d=-3;d<=3;d++){const X=x+d,Y=y+d;if(X>=0&&X<w)hx+=m[i+d];if(Y>=0&&Y<h)vy+=m[i+d*w]}if(Math.min(hx,vy)>=2&&Math.abs(hx-vy)<=3){k++;a[i]=2}}
   for(let i=0;i<n;i++)if(a[i]===2)m[i]=2;
-  // décor qui défile (herbe de l'entrée en combat…) : l'image du milieu n'est que celle d'avant décalée (et celle d'après décalée en sens inverse) ; une étoile qui apparaît ne se retrouve pas ainsi
-  const R=2,S=24,lim=45*2*(2*R+1)**2,Ad=A.D,Bd=B.D,Cd=C.D;
-  for(let y=R;y<h-R;y++)for(let x=R;x<w-R;x++){const i=y*w+x;if(m[i]!==2)continue;let hit=0;
-    for(let q=0;q<4*S&&!hit;q++){const s=(q%(2*S))-S+((q%(2*S))>=S?1:0),dx=q<2*S?s:0,dy=q<2*S?0:s,xa=x+dx,ya=y+dy,xc=x-dx,yc=y-dy;
-      if(xa<R||xc<R||ya<R||yc<R||xa>=w-R||xc>=w-R||ya>=h-R||yc>=h-R)continue;let v=0;
-      for(let u=-R;u<=R&&v<lim;u++)for(let t=-R;t<=R;t++){const jb=((y+u)*w+x+t)*4,ja=((ya+u)*w+xa+t)*4,jc=((yc+u)*w+xc+t)*4;
-        v+=Math.abs(Ad[ja]-Bd[jb])+Math.abs(Ad[ja+1]-Bd[jb+1])+Math.abs(Ad[ja+2]-Bd[jb+2])+Math.abs(Cd[jc]-Bd[jb])+Math.abs(Cd[jc+1]-Bd[jb+1])+Math.abs(Cd[jc+2]-Bd[jb+2])}
-      if(v<lim)hit=1}
-    if(hit){m[i]=1;k--}}
+  // décor qui défile (herbe de l'entrée en combat, carte quand on marche…) : le petit carré 5×5 de l'image du milieu se retrouve, un peu décalé, dans l'image d'avant ET dans celle d'après (décalages différents permis : la capture saute parfois des images) ; une étoile qui apparaît ne se retrouve pas ainsi
+  const R=2,lim=45*(2*R+1)**2,Bd=B.D,SH=SKSH;
+  const found=(Xd,x,y)=>{for(let q=0;q<SH.length;q+=2){const xa=x+SH[q],ya=y+SH[q+1];if(xa<R||ya<R||xa>=w-R||ya>=h-R)continue;let v=0;
+      for(let u=-R;u<=R&&v<lim;u++)for(let t=-R;t<=R;t++){const jb=((y+u)*w+x+t)*4,ja=((ya+u)*w+xa+t)*4;v+=Math.abs(Xd[ja]-Bd[jb])+Math.abs(Xd[ja+1]-Bd[jb+1])+Math.abs(Xd[ja+2]-Bd[jb+2])}
+      if(v<lim)return 1}return 0};
+  for(let y=R;y<h-R;y++)for(let x=R;x<w-R;x++){const i=y*w+x;if(m[i]!==2)continue;if(found(A.D,x,y)&&found(C.D,x,y)){m[i]=1;k--}}
   return k/n}
 function skTick(now){const S=new Map();DS.forEach(d=>{const h=HU.find(x=>x.id===d.h),s=dtS(d.s);if(skOn(h)&&s&&!S.has(s))S.set(s,skPar(d,h).lt)});
   S.forEach((lt,s)=>{if(s.kt===DET.tid)return;s.kt=DET.tid;const F=skPrep(s);if(!F)return;const L=s.kf=s.kf||[];L.push(F);if(L.length>5)L.shift();
-    // image où l'on a vu le plus d'étoiles pendant la dernière seconde (pour la fenêtre de test)
-    const keep=(v,F)=>{if(v>0&&(!s.kb||v>=s.kb.sc||now-s.kb.t>1000))s.kb={sc:v,t:now,D:F.D,w:F.w,h:F.h,m:Uint8Array.from(s.kW.m,x=>x===2?1:0)}};
+    // image où l'on a vu le plus d'étoiles pendant les 8 dernières secondes (montrée dans la fenêtre après une rencontre)
+    const keep=(v,F)=>{if(v>0&&(!s.kb||v>=s.kb.sc||now-s.kb.t>8000))s.kb={sc:v,t:now,D:F.D,w:F.w,h:F.h,m:Uint8Array.from(s.kW.m,x=>x===2?1:0)}};
     let sc=0;const n=L.length;if(n>=3){sc=skMask(L[n-3],L[n-2],L[n-1],s.kW,lt);keep(sc,L[n-2])}if(n>=5){const v=skMask(L[n-5],L[n-3],L[n-1],s.kW,lt);keep(v,L[n-3]);sc=Math.max(sc,v)}
     const H=s.kh=s.kh||[],dt=H.length?Math.min(200,now-H[H.length-1][0]):50;H.push([now,sc*1000*dt/50]);while(H.length&&now-H[0][0]>12000)H.shift()});
   DS.forEach(d=>{const h=HU.find(x=>x.id===d.h),s=dtS(d.s);if(!skOn(h)||!s||!s.kh)return;let v=0;s.kh.forEach(([t,x])=>{if(now-t<=1000)v+=x});d.kS=v;
     const Q=d.kq=d.kq||[];if(!Q.length||now-Q[Q.length-1][0]>=250){Q.push([now,v]);while(Q.length&&now-Q[0][0]>180000)Q.shift();d.kT=skThr(d,h)}
-    if(v>=(d.kT||SKG)&&!SKPOP&&now>(d.kpn||0)&&s.kb)skPop(h,d,s,v);
-    if(d.kw&&now-d.kw>=3000){let r=0;s.kh.forEach(([t,x])=>{if(t>=d.kw-4000&&t<=d.kw+3000)r+=x});d.kw=0;skEnd(d,h,r)}})}
+    if(d.kw&&now-d.kw>=3000){let r=0;s.kh.forEach(([t,x])=>{if(t>=d.kw-4000&&t<=d.kw+3000)r+=x});d.kw=0;skEnd(d,h,r,s)}})}
 function skStart(d){d.kw=Date.now()}
-function skEnd(d,h,r){const B=d.kb=d.kb||[],test=DET.ui===h.id;let hit=0;
-  if(B.length>=3){const m=B.slice().sort((a,b)=>a-b)[B.length>>1];hit=r>=Math.max(SKMIN,2*m)}
+function skEnd(d,h,r,s){const B=d.kb=d.kb||[],test=DET.ui===h.id;let hit=0,th=Math.max(SKMIN,skPar(d,h).g);
+  if(B.length>=3){const m=B.slice().sort((a,b)=>a-b)[B.length>>1];th=Math.max(SKMIN,2*m);hit=r>=th}
   d.kv={r,hit,n:B.length,t:Date.now()};if(!hit){B.push(r);if(B.length>20)B.shift()}
-  if(hit&&!test&&SPK[h.id]===1)colAlert(h,d,'k')}
+  // seulement juste après une rencontre (plus rien pendant qu'on marche) ; pendant l'essai, aussi tant que PrismaDex apprend (3 premières rencontres) si c'est déjà fort
+  const im=s&&s.kb&&Date.now()-s.kb.t<9000?s.kb:null;
+  if(test){if((hit||(B.length<=3&&r>=th))&&!SKPOP)skPop(h,d,im,r,th,hit)}else if(hit&&SPK[h.id]===1)colAlert(h,d,'k',im)}
+// dessine l'image où PrismaDex a vu des étoiles, étoiles entourées (cases de 16 px, un cercle par case)
+function skDraw(c,B){c.width=B.w;c.height=B.h;const x=c.getContext('2d'),im=x.createImageData(B.w,B.h);im.data.set(B.D);x.putImageData(im,0,0);
+  x.strokeStyle='#ff8a1f';x.lineWidth=1.5;const C=16,seen=new Set();for(let y=0;y<B.h;y++)for(let X=0;X<B.w;X++){if(!B.m[y*B.w+X])continue;const k=(y/C|0)*1000+(X/C|0);if(seen.has(k))continue;seen.add(k);x.beginPath();x.arc((X/C|0)*C+C/2,(y/C|0)*C+C/2,10,0,7);x.stroke()}}
 function skUI(h,d){const on=SPK[h.id]===1;
   return `<div class="dtcb" data-dtd="${d.id}"><label class="dtr dtl dtk"><input type="checkbox" id="dtsk"${on?' checked':''}> <span>Alerte quand des étoiles de shiny apparaissent <span class="hint">(n’importe quel shiny, pas seulement ${esc(P[h.sp-1][1])} : PrismaDex guette les étincelles de l’animation shiny au début de chaque rencontre)</span></span></label>
   <div class="dtr dtme"><span>Étoiles</span><div class="dtm dtcm" data-dtkm><i></i></div><b data-dtkp>–</b></div>
   <p class="hint dtsub" data-dtkv></p>
-  <p class="hint">Pour tester : envoie un de tes Pokémon shiny au combat, ses étoiles doivent faire monter la jauge. Marche bien de Cristal à Noir / Blanc, correct en X / Y et Rubis Oméga / Saphir Alpha, peu fiable dans les autres jeux (étoiles trop discrètes ou noyées dans les effets du combat). L’alerte marche à partir de la 4e rencontre. Pendant l’essai, dès que la jauge repère des étoiles, une fenêtre te montre ce que PrismaDex a vu : réponds Oui ou Non, il apprend de tes réponses.</p></div>`}
+  <p class="hint">Pour tester : envoie un de tes Pokémon shiny au combat, ses étoiles doivent faire monter la jauge. Marche bien de Cristal à Noir / Blanc, correct en X / Y et Rubis Oméga / Saphir Alpha, peu fiable dans les autres jeux (étoiles trop discrètes ou noyées dans les effets du combat). L’alerte marche à partir de la 4e rencontre. Pendant l’essai, après chaque rencontre où PrismaDex croit voir des étoiles, une fenêtre te montre ce qu’il a vu : réponds Oui ou Non, il apprend de tes réponses.</p></div>`}
 function skMeter(el,d){const ok=!!dtS(d.s)&&d.kS!==undefined,v=d.kS||0,G=d.kT||SKG,hi=ok&&v>=G;
   el.querySelectorAll('[data-dtkm]').forEach(m=>{m.querySelector('i').style.width=(ok?Math.min(100,Math.round(Math.log2(1+v)/Math.log2(1+4*G)*100)):0)+'%';m.classList.toggle('ok',hi)});
   el.querySelectorAll('[data-dtkp]').forEach(e=>e.textContent=ok?String(Math.round(v*10)/10).replace('.',','):'–');
@@ -2952,14 +2956,15 @@ function skMeter(el,d){const ok=!!dtS(d.s)&&d.kS!==undefined,v=d.kS||0,G=d.kT||S
     const w=k&&Date.now()-k.t<8000?` Dernière rencontre : ${k.hit?'étoiles repérées !':k.n<3?'normale (PrismaDex apprend encore)':'normale'}.`:'';if(e.textContent!==t+w)e.textContent=t+w})}
 // Fenêtre de test : s'ouvre dès que la jauge « Étoiles » dépasse son seuil (fenêtre Détection auto ouverte, ou alerte des étoiles cochée), avec l'image où PrismaDex a vu les étoiles, entourées
 let SKPOP=null;
-function skPop(h,d,s,v){const B=s.kb;if(!B)return;const dl=document.createElement('dialog');dl.className='skpop';SKPOP={dl,h:h.id,d:d.id,v};
-  dl.innerHTML=`<div class="dh"><h2>✨ Étoiles repérées ?</h2></div><div class="db"><p>${DS.filter(x=>x.h===h.id).length>1?esc(dtName(d))+' : ':''}PrismaDex pense avoir vu des étoiles de shiny (entourées en orange). C’est un essai : dis-lui s’il a raison, il apprend de tes réponses.</p>
-  <canvas class="skc" width="${B.w}" height="${B.h}"></canvas><p class="hint">Force : ${String(Math.round(v*10)/10).replace('.',',')} (seuil : ${String(Math.round((d.kT||SKG)*10)/10).replace('.',',')})</p>
+function skPop(h,d,B,r,th,hit){const dl=document.createElement('dialog');dl.className='skpop';SKPOP={dl,h:h.id,d:d.id};const f=v=>String(Math.round(v*10)/10).replace('.',',');
+  dl.innerHTML=`<div class="dh"><h2>✨ Étoiles repérées ?</h2></div><div class="db"><p>${DS.filter(x=>x.h===h.id).length>1?esc(dtName(d))+' : ':''}PrismaDex pense avoir vu des étoiles de shiny pendant cette rencontre (entourées en orange). C’est un essai : dis-lui s’il a raison, il apprend de tes réponses.</p>
+  ${B?'<canvas class="skc"></canvas>':''}<p class="hint">Force : ${f(r)} (seuil : ${f(th)})</p>
   <div class="dts"><button class="btn pri" data-sk="1">Oui, il y avait des étoiles</button><button class="btn" data-sk="0">Non, pas d’étoiles</button></div></div>`;
-  const c=dl.querySelector('canvas'),x=c.getContext('2d'),im=x.createImageData(B.w,B.h);im.data.set(B.D);x.putImageData(im,0,0);
-  // étoiles regroupées par cases de 16 px, un cercle par case
-  x.strokeStyle='#ff8a1f';x.lineWidth=1.5;const C=16,seen=new Set();for(let y=0;y<B.h;y++)for(let X=0;X<B.w;X++){if(!B.m[y*B.w+X])continue;const k=(y/C|0)*1000+(X/C|0);if(seen.has(k))continue;seen.add(k);x.beginPath();x.arc((X/C|0)*C+C/2,(y/C|0)*C+C/2,10,0,7);x.stroke()}
-  const end=ok=>{if(!SKPOP||SKPOP.dl!==dl)return;const D=DS.find(q=>q.id===SKPOP.d);if(D){D.kpn=Date.now()+4000;if(ok===0){D.kF=Math.max(D.kF||0,v*1.25);D.kT=skThr(D,HU.find(q=>q.id===D.h));toast('Compris : PrismaDex sera moins sensible pour cette console.')}}SKPOP=null;if(dl.open)dl.close();dl.remove()};
+  if(B)skDraw(dl.querySelector('canvas'),B);
+  const end=ok=>{if(!SKPOP||SKPOP.dl!==dl)return;const D=DS.find(q=>q.id===SKPOP.d);
+    // « Non » : cette rencontre compte comme une rencontre normale (PrismaDex devient moins sensible)
+    if(D&&ok===0){if(hit){(D.kb=D.kb||[]).push(r);if(D.kb.length>20)D.kb.shift()}toast('Compris : PrismaDex sera moins sensible pour cette console.')}
+    SKPOP=null;if(dl.open)dl.close();dl.remove()};
   dl.addEventListener('click',e=>{const b=e.target.closest('[data-sk]');if(b)end(+b.dataset.sk)});dl.addEventListener('close',()=>end(-1));
   document.body.appendChild(dl);dl.showModal()}
 function dtQual(d){const s=dtS(d.s),v=s&&s.v;if(!v||!v.videoWidth)return'';const m=[];if(v.videoHeight<360)m.push(`Image en basse définition (${v.videoWidth}×${v.videoHeight}) : choisis une zone assez grande.`);
