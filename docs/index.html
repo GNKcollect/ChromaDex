@@ -2817,7 +2817,7 @@ function dtTicker(){const on=STR.length>0;if(on===!!DET.tk)return;DET.tk=on?1:0;
   if(DET.wk){DET.wk.postMessage(0);DET.wk.terminate();DET.wk=null}clearInterval(DET.iv);if(!on)return;
   try{DET.wk=new Worker('det-tick.js');DET.wk.onmessage=dtTick;DET.wk.onerror=()=>{DET.wk=null;clearInterval(DET.iv);DET.iv=setInterval(dtTick,DTMS)};DET.wk.postMessage(DTMS)}catch(e){DET.iv=setInterval(dtTick,DTMS)}}
 const now0=()=>Date.now();
-function dtStatus(d){const h=HU.find(x=>x.id===d.h),ui=DET.ui===d.h;if(!dtS(d.s))return'Pas de vidéo : choisis sa source.';if(!d.z)return'Entoure une zone sur l’image.';if(!d.ref)return'Prends une référence.';if(!ui&&h&&!h.run)return'En pause : le chrono est arrêté, la détection aussi. Relance le chrono ▶ pour reprendre.';
+function dtStatus(d){const h=HU.find(x=>x.id===d.h),ui=DET.ui===d.h;if(!dtS(d.s))return'Pas de vidéo : choisis sa source.';if(!d.ref&&h&&SPK[h.id]===1)return!ui&&!h.run?'En pause : le chrono est arrêté, la détection aussi. Relance le chrono ▶ pour reprendre.':'Pas de +1 sans image de référence, mais PrismaDex guette les étoiles de shiny.';if(!d.z)return'Entoure une zone sur l’image.';if(!d.ref)return'Prends une référence.';if(!ui&&h&&!h.run)return'En pause : le chrono est arrêté, la détection aussi. Relance le chrono ▶ pour reprendre.';
   if(Date.now()-d.last<1600)return ui?'Détecté ! (test, rien n’est compté)':'Rencontre détectée : +1 !';if(!d.arm)return d.ref2?'Rencontre en cours… J’attends l’écran de fin'+(d.m2?` (vu au mieux à ${d.m2} %, il faut ${d.t-10} %)`:'')+'.':'Rencontre en cours… J’attends que l’écran change.';if(d.ref2&&now0()-(d.end||0)<1600)return'Écran de fin vu : prêt pour la prochaine rencontre.';return ui?'Je regarde… Fais apparaître l’écran de rencontre pour tester.':'Je surveille…'}
 function dtMeter(root){if(!root)return;root.querySelectorAll('[data-dtd]').forEach(el=>{const d=DS.find(x=>x.id===el.dataset.dtd);if(!d)return;const ok=d.ref&&d.sc>=d.t;
     el.querySelectorAll('[data-dtm]').forEach(m=>{m.classList.toggle('ok',!!ok);m.querySelector('i').style.width=d.sc+'%';m.querySelector('em').style.left=d.t+'%'});
@@ -2859,10 +2859,10 @@ function colEnd(d,h,r){const B=d.cb=d.cb||[],test=DET.ui===h.id;let hit=0;
   if(B.length>=3){const m=B.slice().sort((a,b)=>a-b)[B.length>>1];hit=r>=Math.max(.002,3*Math.max(m,.0005))}
   d.cv={r,hit,n:B.length,t:Date.now()};if(!hit){B.push(r);if(B.length>20)B.shift()}
   if(hit&&!test&&CSH[h.id]===1)colAlert(h,d)}
-function colAlert(h,d,k,im){if(h.run)huToggle(h);try{const s=capFor(colGame(d,h));if(s)capPlay(s)}catch(e){}dtFlash(h.id);
+function colAlert(h,d,k,im,lv){if(h.run)huToggle(h);try{const s=capFor(colGame(d,h));if(s)capPlay(s)}catch(e){}dtFlash(h.id);
   const dl=$('#dlg2');if(dl.open&&DET.ui!==h.id)dl.close();if(DET.ui===h.id)return;
   dl.innerHTML=`<div class="dh"><h2>✨ Shiny détecté ?</h2></div><div class="db fnd csal"><p>${DS.filter(x=>x.h===h.id).length>1?esc(dtName(d))+' : ':''}${k==='k'?'PrismaDex a vu des étoiles comme celles d’un shiny.':`PrismaDex a vu les couleurs de ${esc(P[h.sp-1][1])} shiny.`} Le chrono et la détection sont en pause : vérifie sur ton jeu !</p>${k==='k'&&im?'<canvas class="skc"></canvas>':''}
-  <div class="dts"><button class="btn pri" data-act="csyes" data-h="${h.id}">Oui, je l’ai trouvé !</button><button class="btn" data-act="csno" data-h="${h.id}" data-d="${d.id}" data-k="${k||'c'}">Fausse alerte, on continue</button></div>
+  <div class="dts"><button class="btn pri" data-act="csyes" data-h="${h.id}">Oui, je l’ai trouvé !</button><button class="btn" data-act="csno" data-h="${h.id}" data-d="${d.id}" data-k="${k||'c'}"${lv?` data-lv="${lv}"`:''}>Fausse alerte, on continue</button></div>
   <p class="hint">${k==='k'?'C’est un essai : la détection des étoiles peut se tromper (webcam, reflets, effets du jeu). Garde un œil sur ton jeu.':'C’est un essai : la détection par couleur peut se tromper (lumière, webcam, décor de la même couleur). Garde un œil sur ton jeu.'}</p></div>`;
   if(k==='k'&&im)skDraw(dl.querySelector('.skc'),im);
   if(!dl.open)dl.showModal();document.title='✨ Shiny ? – PrismaDex';setTimeout(()=>{document.title=document.title.replace('✨ Shiny ? – ','')},15000)}
@@ -2891,7 +2891,7 @@ const SKK='shinydex-cspark',SKW=320,SKMIN=3,SKG=8;let SPK={};
 const SKP={c:{lt:-1,g:12},r:{lt:-1,g:12},e:{lt:-1,g:12},f:{lt:-1,g:12},d:{lt:-1,g:12},p:{lt:10,g:10},h:{lt:20,g:18},b:{lt:20,g:3},x:{lt:35,g:10}};
 const skPar=(d,h)=>SKP[colFam(colGame(d,h))]||SKP.x;
 // seuil de la jauge d'une console : celui du jeu, relevé si l'image habituelle fait déjà monter la jauge (90 % des valeurs des 3 dernières minutes ×1,5) ou après « Non, pas d'étoiles »
-function skThr(d,h){const g=skPar(d,h).g,Q=d.kq||[];let p=0;if(Q.length>=240){const v=Q.map(x=>x[1]).sort((a,b)=>a-b);p=1.5*v[Math.floor(v.length*.9)]}return Math.max(g,p)}
+function skThr(d,h){const g=skPar(d,h).g,Q=d.kq||[];let p=0;if(Q.length>=240){const v=Q.map(x=>x[1]).sort((a,b)=>a-b);p=1.5*v[Math.floor(v.length*.9)]}return Math.max(g,p,d.kF||0)}
 try{const o=JSON.parse(localStorage.getItem(SKK)||'{}');if(o&&typeof o==='object')Object.keys(o).forEach(k=>{if(/^[A-Za-z0-9_-]{1,40}$/.test(k)&&o[k]===1)SPK[k]=1})}catch(e){}
 const skSave=()=>{Object.keys(SPK).forEach(k=>{if(!HU.some(h=>h.id===k))delete SPK[k]});try{localStorage.setItem(SKK,JSON.stringify(SPK))}catch(e){}};
 const skOn=h=>!!h&&(SPK[h.id]===1||DET.ui===h.id);
@@ -2933,6 +2933,8 @@ function skTick(now){const S=new Map();DS.forEach(d=>{const h=HU.find(x=>x.id===
     const H=s.kh=s.kh||[],dt=H.length?Math.min(200,now-H[H.length-1][0]):50;H.push([now,sc*1000*dt/50]);while(H.length&&now-H[0][0]>12000)H.shift()});
   DS.forEach(d=>{const h=HU.find(x=>x.id===d.h),s=dtS(d.s);if(!skOn(h)||!s||!s.kh)return;let v=0;s.kh.forEach(([t,x])=>{if(now-t<=1000)v+=x});d.kS=v;
     const Q=d.kq=d.kq||[];if(!Q.length||now-Q[Q.length-1][0]>=250){Q.push([now,v]);while(Q.length&&now-Q[0][0]>180000)Q.shift();d.kT=skThr(d,h)}
+    // console sans référence (pas de rencontre détectée) : étoiles guettées en continu
+    if(!d.ref&&v>=(d.kT||SKG)&&!SKPOP&&now>(d.kpn||0)&&s.kb){const test=DET.ui===h.id;d.kpn=now+15000;if(test)skPop(h,d,s.kb,v,d.kT||SKG,0,1);else if(d.on&&h.run&&SPK[h.id]===1)colAlert(h,d,'k',s.kb,v)}
     if(d.kw&&now-d.kw>=3000){let r=0;s.kh.forEach(([t,x])=>{if(t>=d.kw-4000&&t<=d.kw+3000)r+=x});d.kw=0;skEnd(d,h,r,s)}})}
 function skStart(d){d.kw=Date.now()}
 function skEnd(d,h,r,s){const B=d.kb=d.kb||[],test=DET.ui===h.id;let hit=0,th=Math.max(SKMIN,skPar(d,h).g);
@@ -2945,7 +2947,7 @@ function skEnd(d,h,r,s){const B=d.kb=d.kb||[],test=DET.ui===h.id;let hit=0,th=Ma
 function skDraw(c,B){c.width=B.w;c.height=B.h;const x=c.getContext('2d'),im=x.createImageData(B.w,B.h);im.data.set(B.D);x.putImageData(im,0,0);
   x.strokeStyle='#ff8a1f';x.lineWidth=1.5;const C=16,seen=new Set();for(let y=0;y<B.h;y++)for(let X=0;X<B.w;X++){if(!B.m[y*B.w+X])continue;const k=(y/C|0)*1000+(X/C|0);if(seen.has(k))continue;seen.add(k);x.beginPath();x.arc((X/C|0)*C+C/2,(y/C|0)*C+C/2,10,0,7);x.stroke()}}
 function skUI(h,d){const on=SPK[h.id]===1;
-  return `<div class="dtcb" data-dtd="${d.id}"><label class="dtr dtl dtk"><input type="checkbox" id="dtsk"${on?' checked':''}> <span>Alerte quand des étoiles de shiny apparaissent <span class="hint">(n’importe quel shiny, pas seulement ${esc(P[h.sp-1][1])} : PrismaDex guette les étincelles de l’animation shiny au début de chaque rencontre)</span></span></label>
+  return `<div class="dtcb" data-dtd="${d.id}"><label class="dtr dtl dtk"><input type="checkbox" id="dtsk"${on?' checked':''}> <span>Alerte quand des étoiles de shiny apparaissent <span class="hint">(n’importe quel shiny, pas seulement ${esc(P[h.sp-1][1])} : PrismaDex guette les étincelles de l’animation shiny au début de chaque rencontre ; sans image de référence, il les guette tout le temps)</span></span></label>
   <div class="dtr dtme"><span>Étoiles</span><div class="dtm dtcm" data-dtkm><i></i></div><b data-dtkp>–</b></div>
   <p class="hint dtsub" data-dtkv></p>
   <p class="hint">Pour tester : envoie un de tes Pokémon shiny au combat, ses étoiles doivent faire monter la jauge. Marche bien de Cristal à Noir / Blanc, correct en X / Y et Rubis Oméga / Saphir Alpha, peu fiable dans les autres jeux (étoiles trop discrètes ou noyées dans les effets du combat). L’alerte marche à partir de la 4e rencontre. Pendant l’essai, après chaque rencontre où PrismaDex croit voir des étoiles, une fenêtre te montre ce qu’il a vu : réponds Oui ou Non, il apprend de tes réponses.</p></div>`}
@@ -2956,14 +2958,15 @@ function skMeter(el,d){const ok=!!dtS(d.s)&&d.kS!==undefined,v=d.kS||0,G=d.kT||S
     const w=k&&Date.now()-k.t<8000?` Dernière rencontre : ${k.hit?'étoiles repérées !':k.n<3?'normale (PrismaDex apprend encore)':'normale'}.`:'';if(e.textContent!==t+w)e.textContent=t+w})}
 // Fenêtre de test : s'ouvre dès que la jauge « Étoiles » dépasse son seuil (fenêtre Détection auto ouverte, ou alerte des étoiles cochée), avec l'image où PrismaDex a vu les étoiles, entourées
 let SKPOP=null;
-function skPop(h,d,B,r,th,hit){const dl=document.createElement('dialog');dl.className='skpop';SKPOP={dl,h:h.id,d:d.id};const f=v=>String(Math.round(v*10)/10).replace('.',',');
-  dl.innerHTML=`<div class="dh"><h2>✨ Étoiles repérées ?</h2></div><div class="db"><p>${DS.filter(x=>x.h===h.id).length>1?esc(dtName(d))+' : ':''}PrismaDex pense avoir vu des étoiles de shiny pendant cette rencontre (entourées en orange). C’est un essai : dis-lui s’il a raison, il apprend de tes réponses.</p>
+function skPop(h,d,B,r,th,hit,live){const dl=document.createElement('dialog');dl.className='skpop';SKPOP={dl,h:h.id,d:d.id};const f=v=>String(Math.round(v*10)/10).replace('.',',');
+  dl.innerHTML=`<div class="dh"><h2>✨ Étoiles repérées ?</h2></div><div class="db"><p>${DS.filter(x=>x.h===h.id).length>1?esc(dtName(d))+' : ':''}${live?'PrismaDex pense avoir vu des étoiles de shiny (entourées en orange).':'PrismaDex pense avoir vu des étoiles de shiny pendant cette rencontre (entourées en orange).'} C’est un essai : dis-lui s’il a raison, il apprend de tes réponses.</p>
   ${B?'<canvas class="skc"></canvas>':''}<p class="hint">Force : ${f(r)} (seuil : ${f(th)})</p>
   <div class="dts"><button class="btn pri" data-sk="1">Oui, il y avait des étoiles</button><button class="btn" data-sk="0">Non, pas d’étoiles</button></div></div>`;
   if(B)skDraw(dl.querySelector('canvas'),B);
   const end=ok=>{if(!SKPOP||SKPOP.dl!==dl)return;const D=DS.find(q=>q.id===SKPOP.d);
     // « Non » : cette rencontre compte comme une rencontre normale (PrismaDex devient moins sensible)
-    if(D&&ok===0){if(hit){(D.kb=D.kb||[]).push(r);if(D.kb.length>20)D.kb.shift()}toast('Compris : PrismaDex sera moins sensible pour cette console.')}
+    if(D&&ok===0&&live){D.kF=Math.max(D.kF||0,r*1.25);D.kT=skThr(D,HU.find(q=>q.id===D.h));toast('Compris : PrismaDex sera moins sensible pour cette console.')}
+    else if(D&&ok===0){if(hit){(D.kb=D.kb||[]).push(r);if(D.kb.length>20)D.kb.shift()}toast('Compris : PrismaDex sera moins sensible pour cette console.')}
     SKPOP=null;if(dl.open)dl.close();dl.remove()};
   dl.addEventListener('click',e=>{const b=e.target.closest('[data-sk]');if(b)end(+b.dataset.sk)});dl.addEventListener('close',()=>end(-1));
   document.body.appendChild(dl);dl.showModal()}
@@ -3044,7 +3047,7 @@ function dtOpen(h){DET.ui=h.id;DET.zm=1;let L=dtOf(h.id);if(!L.length){const p=D
 const dtMiss=h=>{const L=dtOf(h.id).filter(d=>!d.s&&d.src==='cam'&&(d.did||d.dev));return L.filter((d,i)=>L.findIndex(x=>(x.did||x.dev)===(d.did||d.dev))===i)};
 async function dtReopen(h){if(DET.re)return;DET.re=1;const c0=DET.cur;try{for(let d;(d=dtMiss(h)[0])&&DET.ui===h.id;){DET.cur=d.id;await dtAdd('cam');if(!d.s)break}}finally{DET.re=0;if(dtOf(h.id).some(x=>x.id===c0))DET.cur=c0;dtDlg()}}
 function dtDlg(){if(!DET.ui)return;const dl=$('#dlg2'),h=HU.find(x=>x.id===DET.ui);if(!h)return;const scr=!!(navigator.mediaDevices&&navigator.mediaDevices.getDisplayMedia),L=dtOf(h.id),d=dtCur()||L[0],on=dtOn(h.id),cams=DET.devs.filter(x=>x.label);DET.cur=d.id;
-  const ready=L.filter(x=>dtS(x.s)&&x.ref).length,keepV=dl.querySelector('#dtvid');const sc0=[dl.scrollTop,(dl.querySelector('.db')||{}).scrollTop||0];
+  const ready=L.filter(x=>dtS(x.s)&&(x.ref||SPK[h.id]===1)).length,keepV=dl.querySelector('#dtvid');const sc0=[dl.scrollTop,(dl.querySelector('.db')||{}).scrollTop||0];
   dl.innerHTML=`<div class="dh"><h2>Détection auto</h2><button class="btn" style="margin-left:auto" data-act="closef">${on?'Fermer':'Annuler'}</button></div><div class="db dtb">
   <p class="hint dti">PrismaDex regarde ton jeu et ajoute <b>+1</b> tout seul à chaque rencontre de <b>${esc(P[h.sp-1][1])}</b>, sur une ou plusieurs consoles. L’image reste sur ton appareil : elle n’est jamais envoyée ni enregistrée.</p>
   <div class="dtadv"><b>Pour une détection au top</b><ul>
@@ -3090,7 +3093,7 @@ function dtDlg(){if(!DET.ui)return;const dl=$('#dlg2'),h=HU.find(x=>x.id===DET.u
   const nmI=dl.querySelector('#dtnm');nmI.oninput=()=>{d.nm=clStr(nmI.value.trim()).slice(0,24);const t=dl.querySelector(`[data-dtnm="${d.id}"]`);if(t)t.textContent=dtName(d);};nmI.onchange=()=>{if(dtOn(h.id)){dtSaveP(h);if(view==='hu')render();dtPipBuild()}};
   const gm=dl.querySelector('#dtgm');if(gm)gm.onchange=()=>{d.g=gm.value;if(dtOn(h.id)){dtSaveP(h);if(view==='hu')render();dtPipBuild()}};
   const ss=dl.querySelector('#dtss');ss.onchange=()=>{dtBind(d,dtS(ss.value));dtDlg()};
-  const ck=dl.querySelector('#dtsk');if(ck)ck.onchange=()=>{if(ck.checked)SPK[h.id]=1;else delete SPK[h.id];skSave()};const cs=dl.querySelector('#dtcs');if(cs)cs.onchange=()=>{if(cs.checked)CSH[h.id]=1;else delete CSH[h.id];csSave()};if(!COL)colLoad().then(()=>{if(DET.ui===h.id)dtDlg()});
+  const ck=dl.querySelector('#dtsk');if(ck)ck.onchange=()=>{if(ck.checked)SPK[h.id]=1;else delete SPK[h.id];skSave();dtDlg()};const cs=dl.querySelector('#dtcs');if(cs)cs.onchange=()=>{if(cs.checked)CSH[h.id]=1;else delete CSH[h.id];csSave()};if(!COL)colLoad().then(()=>{if(DET.ui===h.id)dtDlg()});
   const kk=dl.querySelector('#dtk');kk.onchange=()=>{d.k=kk.checked?1:0;if(dtOn(h.id))dtSaveP(h)};
   const r=dl.querySelector('#dtt');r.oninput=()=>{d.t=+r.value;dl.querySelector('#dttv').textContent=d.t+' %';dtShow()};
   dtRef(d);dtCanvas(d);dtShow()}
@@ -3160,10 +3163,11 @@ async function dtTake(w,id){const d=id?DS.find(x=>x.id===id):dtCur();if(!d||!DET
   if(w===2){if(d.ref&&(zz?d.sc>=d.t-10:dtNcc(g,d.ref)*100>=d.t-10))return toast('Cet écran ressemble trop à la référence de rencontre : attends le message de fin (ex. « Vous prenez la fuite ! »).');d.ref2=g;d.h2=0;dtDlg();return toast('Écran de fin pris ! Désormais, PrismaDex attend de le voir avant de recompter.')}
   const oth=DET.cur!==d.id;d.ref=g;d.arm=0;d.hit=0;d.low=0;d.last=0;dtDlg();toast('Référence prise'+(oth?' pour « '+dtName(d)+' »':'')+' ! Quitte puis refais une rencontre pour tester.')}
 function dtSaveP(h,R){R=R||dtOf(h.id).filter(d=>d.on);if(!R.length)return;const p={ds:R.map(d=>({z:d.z.map(v=>Math.round(v*1e4)/1e4),r:dtEnc(d.ref),t:d.t,src:d.src,dev:d.dev,did:d.did||'',r2:d.ref2?dtEnc(d.ref2):'',z2:d.z2?d.z2.map(v=>Math.round(v*1e4)/1e4):null,g:d.g||'',nm:d.nm||'',k:d.k?1:0}))};DP[h.id]=p;DP[dtGk(h)]=p;dtSave()}
-function dtGo(){const h=HU.find(x=>x.id===DET.ui);if(!h)return;const L=dtOf(h.id),R=L.filter(d=>dtS(d.s)&&d.ref&&d.z);if(!R.length)return;
-  dtSaveP(h,R);
+function dtGo(){const h=HU.find(x=>x.id===DET.ui);if(!h)return;const L=dtOf(h.id),R=L.filter(d=>dtS(d.s)&&(d.ref&&d.z||SPK[h.id]===1));if(!R.length)return;
+  // une console sans référence ne compte pas les rencontres mais guette quand même les étoiles de shiny (« étoiles seules »)
+  const RC=R.filter(d=>d.ref&&d.z);dtSaveP(h,RC);
   L.forEach(d=>{d.on=R.includes(d)?1:0;d.arm=d.sc<d.t;d.hit=0});if(!h.run){h.run=h.last=Date.now();saveHU()}
-  DET.ui='';$('#dlg2').close();dtGc();if(view==='hu')render();dtPipBuild();toast(R.length>1?`Détection lancée sur ${R.length} consoles : chaque rencontre ajoutera +1.`:'Détection lancée : chaque rencontre ajoutera +1.')}
+  DET.ui='';$('#dlg2').close();dtGc();if(view==='hu')render();dtPipBuild();toast(!RC.length?'Détection lancée : PrismaDex guette les étoiles de shiny (pas de +1 : aucune image de référence).':R.length>1?`Détection lancée sur ${R.length} consoles : chaque rencontre ajoutera +1.`:'Détection lancée : chaque rencontre ajoutera +1.')}
 // Mini-fenêtre (Document Picture-in-Picture, Chrome/Edge) : une seule par page, elle montre toutes les shasses détectées
 async function dtPip(){if(!window.documentPictureInPicture)return toast('Mini-fenêtre disponible seulement sur Chrome ou Edge, sur ordinateur.');if(DET.pip){try{DET.pip.focus()}catch(e){}return}
   let w;try{const nH=Math.max(1,HU.filter(h=>dtOn(h.id)).length);w=await documentPictureInPicture.requestWindow({width:Math.min(screen.availWidth-40,40+270*nH),height:210})}catch(e){return toast('Impossible d’ouvrir la mini-fenêtre.')}
@@ -3534,7 +3538,7 @@ document.addEventListener('click',ev=>{
   if(a==='addcap')openForm({},cur);
   if(a==='addsh')return openAdd();
   if(a==='csyes'){const h=HU.find(x=>x.id===t.dataset.h);$('#dlg2').close();if(h)return openFound(h);return}
-  if(a==='csno'){const h=HU.find(x=>x.id===t.dataset.h),d=DS.find(x=>x.id===t.dataset.d);if(d&&t.dataset.k==='k'&&d.kv){(d.kb=d.kb||[]).push(d.kv.r);if(d.kb.length>20)d.kb.shift()}else if(d&&d.cv){(d.cb=d.cb||[]).push(d.cv.r);if(d.cb.length>20)d.cb.shift()}$('#dlg2').close();if(h&&!h.run)huToggle(h);return}
+  if(a==='csno'){const h=HU.find(x=>x.id===t.dataset.h),d=DS.find(x=>x.id===t.dataset.d);if(d&&t.dataset.k==='k'&&t.dataset.lv){d.kF=Math.max(d.kF||0,+t.dataset.lv*1.25);d.kT=skThr(d,h)}else if(d&&t.dataset.k==='k'&&d.kv){(d.kb=d.kb||[]).push(d.kv.r);if(d.kb.length>20)d.kb.shift()}else if(d&&d.cv){(d.cb=d.cb||[]).push(d.cv.r);if(d.cb.length>20)d.cb.shift()}$('#dlg2').close();if(h&&!h.run)huToggle(h);return}
   if(a==='resetask')return openReset();
   if(a==='resetgo'){if(!$('#rsck').checked)return;snap('Tout réinitialiser');$('#rsgo').disabled=true;
     rpTake('Avant « Tout réinitialiser »').then(ok=>{if(!ok&&!confirm('La copie de secours de tes données a échoué. Tout supprimer quand même ?')){$('#rsgo').disabled=false;return}

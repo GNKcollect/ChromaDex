@@ -798,5 +798,9 @@
 "Compris : PrismaDex sera moins sensible pour cette console.": "Got it: PrismaDex will be less sensitive for this console.",
 "Pendant l’essai, après chaque rencontre où PrismaDex croit voir des étoiles, une fenêtre te montre ce qu’il a vu : réponds Oui ou Non, il apprend de tes réponses.": "During the trial, after each encounter where PrismaDex thinks it sees stars, a window shows you what it saw: answer Yes or No, it learns from your answers.",
 "PrismaDex pense avoir vu des étoiles de shiny pendant cette rencontre (entourées en orange).": "PrismaDex thinks it saw shiny stars during this encounter (circled in orange).",
-"{} : PrismaDex pense avoir vu des étoiles de shiny pendant cette rencontre (entourées en orange).": "{}: PrismaDex thinks it saw shiny stars during this encounter (circled in orange)."
+"{} : PrismaDex pense avoir vu des étoiles de shiny pendant cette rencontre (entourées en orange).": "{}: PrismaDex thinks it saw shiny stars during this encounter (circled in orange).",
+"Pas de +1 sans image de référence, mais PrismaDex guette les étoiles de shiny.": "No +1 without a reference image, but PrismaDex is watching for shiny sparkles.",
+"Détection lancée : PrismaDex guette les étoiles de shiny (pas de +1 : aucune image de référence).": "Detection started: PrismaDex is watching for shiny sparkles (no +1: no reference image).",
+"PrismaDex pense avoir vu des étoiles de shiny (entourées en orange).": "PrismaDex thinks it saw shiny sparkles (circled in orange).",
+"(n’importe quel shiny, pas seulement {} : PrismaDex guette les étincelles de l’animation shiny au début de chaque rencontre ; sans image de référence, il les guette tout le temps)": "(any shiny, not only {}: PrismaDex watches for the sparkles of the shiny animation at the start of each encounter; without a reference image, it watches for them all the time)"
 }
