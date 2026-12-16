@@ -209,7 +209,7 @@ img{image-rendering:pixelated}.hsp{position:relative;outline:0}.hsp img{image-re
 .dtzm .btn i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:7px;vertical-align:-1px}.dtzm i.zr{background:#ffd24a}.dtzm i.zf{background:#3b8bff}
 .dtzm .btn.zon[data-zm="1"]{border-color:#ffd24a;box-shadow:0 0 0 1px #ffd24a inset;font-weight:700}.dtzm .btn.zon[data-zm="2"]{border-color:#3b8bff;box-shadow:0 0 0 1px #3b8bff inset;font-weight:700}
 .dtlab{position:absolute;z-index:2;pointer-events:none;padding:4px 9px;border-radius:7px;font-size:12.5px;font-weight:700;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.45)}.dtlab.r{background:#ffd24a;color:#1b1b1b}.dtlab.f{background:#3b8bff;color:#fff}.dtl{margin-top:10px;flex-direction:row!important;align-items:center}
-.dtk{display:flex!important;flex-wrap:nowrap!important;align-items:flex-start!important;gap:10px!important;color:var(--ink);font-weight:600;cursor:pointer}#dlg2 .dtk>#dtk,#dlg2 .dtk>#dtcs,#dlg2 .dtk>#dtsk{width:18px!important;min-width:0!important;max-width:18px!important;height:18px;flex:0 0 18px;margin:2px 0 0!important}.dtk .hint{font-weight:400}.dtl input{flex:1;min-width:120px;accent-color:var(--glow)}
+.dtk{display:flex!important;flex-wrap:nowrap!important;align-items:flex-start!important;gap:10px!important;color:var(--ink);font-weight:600;cursor:pointer}#dlg2 .dtk>#dtk,#dlg2 .dtk>#dtcs,#dlg2 .dtk>#dtsk{width:18px!important;min-width:0!important;max-width:18px!important;height:18px;flex:0 0 18px;margin:2px 0 0!important}.dtk .hint{font-weight:400}dialog.skpop{width:min(680px,96vw)}.skc{display:block;width:100%;height:auto;margin:var(--s3) 0 var(--s2);border-radius:10px;border:1px solid var(--line);image-rendering:pixelated}.dtl input{flex:1;min-width:120px;accent-color:var(--glow)}
 body.dpip{margin:0;padding:12px 14px;background:var(--bg);color:var(--ink);font-family:var(--font,sans-serif);font-size:13px}.dpn{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-weight:700}.dpn b{font-size:34px;font-variant-numeric:tabular-nums}body.dpip p{margin:6px 0;color:var(--mut)}.dpb{display:flex;gap:8px}.dpb .btn{flex:1;font-size:18px;padding:6px}
 .hue{text-align:center;padding:40px 16px;border:1px dashed var(--line);border-radius:18px;color:var(--mut)}#hf .hpk{display:flex;align-items:center;gap:12px}#hf .hpk .sw{flex:none}.hpl{flex:1;position:relative}.hpa{position:absolute;left:0;right:0;top:100%;margin-top:4px;z-index:20;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 28px rgba(0,0,0,.16);max-height:330px;overflow:auto;padding:4px}.hpo{display:flex;align-items:center;gap:10px;padding:4px 10px;border-radius:9px;cursor:pointer;font-size:15px;color:var(--ink)}.hpo b{flex:1;font-weight:600}.hpo small{color:var(--mut);font-variant-numeric:tabular-nums}.hpo.on,.hpo:hover{background:color-mix(in srgb,var(--glow) 30%,transparent)}.hps{width:40px;height:40px;display:grid;place-items:center;flex:none;overflow:hidden}.hps img{max-width:40px;max-height:40px}@media (max-width:520px){.hug{grid-template-columns:minmax(0,1fr)}.hun b{font-size:46px}.huh .spw,.huh .spw:has(.z4){width:92px;height:92px}.huh .spw .sw{zoom:.9;transform:none}.huh .spw .z4{zoom:.56}.hug{grid-template-columns:minmax(0,1fr)}.hu{padding:18px}.huh{gap:10px}.hu .huh .cart{padding:8px 10px}.hu .huh .cart img{height:30px}}.ch>.cart,.huh .cart{flex:none;display:flex;align-items:center;padding:14px 20px;margin:-19px 0 -19px auto;border:1px solid var(--line);border-radius:14px;background:var(--bg);box-shadow:0 3px 10px rgba(0,0,0,.08)}.ch>.cart img,.huh .cart img{display:block;height:52px;width:auto;filter:drop-shadow(0 2px 2px rgba(0,0,0,.18));-webkit-user-drag:none}:root[data-theme="dark"] .ch>.cart img,:root[data-theme="dark"] .huh .cart img{filter:drop-shadow(0 0 4px rgba(255,255,255,.32)) drop-shadow(0 0 1px rgba(255,255,255,.4))}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ch>.cart img,:root:not([data-theme="light"]) .huh .cart img{filter:drop-shadow(0 0 4px rgba(255,255,255,.32)) drop-shadow(0 0 1px rgba(255,255,255,.4))}}.cred{max-width:760px;margin:48px auto 0;padding:0 20px;line-height:1.6;text-align:center;font-size:12px;color:var(--mut)}.cred a{color:inherit}.nn{font-size:24px;font-weight:800;letter-spacing:-.01em;line-height:1.15}.sx{font-size:20px;margin-left:6px}.sx.m{color:#4a8ff0}.sx.f{color:#e86aa7}
 .sub{color:var(--mut);margin:2px 0 10px}.tags{display:flex;flex-wrap:wrap;gap:6px}
@@ -2886,6 +2886,11 @@ function colMeter(root){root.querySelectorAll('[data-dtd]').forEach(el=>{const d
    plus vifs que leur voisinage, isolés, ronds (pas des traits), sur un fond qui ne bouge pas. Somme sur [rencontre − 4 s, rencontre + 3 s]
    comparée aux rencontres d'avant (médiane) : 2 fois plus et au moins SKMIN = alerte (même fenêtre que pour les couleurs). */
 const SKK='shinydex-cspark',SKW=320,SKMIN=3,SKG=8;let SPK={};
+// réglages par famille de jeux (mesurés sur les vidéos) : lt = la tache doit être plus claire que les images d'avant / d'après d'au moins lt (-1 = pas exigé : étoiles des gens 2-3 pas plus claires que le décor), g = seuil de la jauge
+const SKP={c:{lt:-1,g:10},r:{lt:-1,g:10},e:{lt:-1,g:10},f:{lt:-1,g:10},d:{lt:-1,g:10},p:{lt:10,g:10},h:{lt:20,g:18},b:{lt:20,g:3},x:{lt:35,g:10}};
+const skPar=(d,h)=>SKP[colFam(colGame(d,h))]||SKP.x;
+// seuil de la jauge d'une console : celui du jeu, relevé si l'image habituelle fait déjà monter la jauge (90 % des valeurs des 3 dernières minutes ×1,5) ou après « Non, pas d'étoiles »
+function skThr(d,h){const g=skPar(d,h).g,Q=d.kq||[];let p=0;if(Q.length>=240){const v=Q.map(x=>x[1]).sort((a,b)=>a-b);p=1.5*v[Math.floor(v.length*.9)]}return Math.max(g,p,d.kF||0)}
 try{const o=JSON.parse(localStorage.getItem(SKK)||'{}');if(o&&typeof o==='object')Object.keys(o).forEach(k=>{if(/^[A-Za-z0-9_-]{1,40}$/.test(k)&&o[k]===1)SPK[k]=1})}catch(e){}
 const skSave=()=>{Object.keys(SPK).forEach(k=>{if(!HU.some(h=>h.id===k))delete SPK[k]});try{localStorage.setItem(SKK,JSON.stringify(SPK))}catch(e){}};
 const skOn=h=>!!h&&(SPK[h.id]===1||DET.ui===h.id);
@@ -2903,18 +2908,23 @@ function skPrep(s){const v=s.v;if(!v||v.readyState<2||!v.videoWidth)return null;
   return{D,pk,w,h}}
 const skD=(P,Q,i)=>{const j=i*4;return Math.abs(P[j]-Q[j])+Math.abs(P[j+1]-Q[j+1])+Math.abs(P[j+2]-Q[j+2])};
 // part de l'image couverte par des étincelles, entre les images A, B (milieu) et C
-function skMask(A,B,C,W){const w=B.w,h=B.h,n=w*h,m=W.m,a=W.a,st=W.c;
+function skMask(A,B,C,W,lt){const w=B.w,h=B.h,n=w*h,m=W.m,a=W.a,st=W.c;const L=(P,i)=>{const j=i*4;return P[j]*.3+P[j+1]*.59+P[j+2]*.11};
   for(let i=0;i<n;i++)a[i]=skD(A.D,C.D,i)>30?1:0;skBox(a,w,h,7,st,W.I);
-  for(let i=0;i<n;i++){m[i]=0;if(B.pk[i]<=40||st[i]>=.15)continue;const ac=skD(A.D,C.D,i);if(Math.min(skD(B.D,A.D,i),skD(B.D,C.D,i))-ac>40)m[i]=1}
+  for(let i=0;i<n;i++){m[i]=0;if(B.pk[i]<=40||st[i]>=.15)continue;const ac=skD(A.D,C.D,i);if(Math.min(skD(B.D,A.D,i),skD(B.D,C.D,i))-ac>40&&(lt<0||L(B.D,i)-Math.max(L(A.D,i),L(C.D,i))>lt))m[i]=1}
   for(let i=0;i<n;i++)a[i]=m[i];skBox(a,w,h,7,W.b,W.I);for(let i=0;i<n;i++)if(W.b[i]>=.25)m[i]=0;
   let k=0;for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=y*w+x;if(!m[i])continue;let hx=0,vy=0;
-    for(let d=-3;d<=3;d++){const X=x+d,Y=y+d;if(X>=0&&X<w)hx+=m[i+d];if(Y>=0&&Y<h)vy+=m[i+d*w]}if(Math.min(hx,vy)>=2&&Math.abs(hx-vy)<=3)k++}
+    for(let d=-3;d<=3;d++){const X=x+d,Y=y+d;if(X>=0&&X<w)hx+=m[i+d];if(Y>=0&&Y<h)vy+=m[i+d*w]}if(Math.min(hx,vy)>=2&&Math.abs(hx-vy)<=3){k++;a[i]=2}}
+  for(let i=0;i<n;i++)if(a[i]===2)m[i]=2;
   return k/n}
-function skTick(now){const S=new Set();DS.forEach(d=>{const h=HU.find(x=>x.id===d.h);if(skOn(h)&&dtS(d.s))S.add(dtS(d.s))});
-  S.forEach(s=>{if(s.kt===DET.tid)return;s.kt=DET.tid;const F=skPrep(s);if(!F)return;const L=s.kf=s.kf||[];L.push(F);if(L.length>5)L.shift();
-    let sc=0;const n=L.length;if(n>=3)sc=skMask(L[n-3],L[n-2],L[n-1],s.kW);if(n>=5)sc=Math.max(sc,skMask(L[n-5],L[n-3],L[n-1],s.kW));
+function skTick(now){const S=new Map();DS.forEach(d=>{const h=HU.find(x=>x.id===d.h),s=dtS(d.s);if(skOn(h)&&s&&!S.has(s))S.set(s,skPar(d,h).lt)});
+  S.forEach((lt,s)=>{if(s.kt===DET.tid)return;s.kt=DET.tid;const F=skPrep(s);if(!F)return;const L=s.kf=s.kf||[];L.push(F);if(L.length>5)L.shift();
+    // image où l'on a vu le plus d'étoiles pendant la dernière seconde (pour la fenêtre de test)
+    const keep=(v,F)=>{if(v>0&&(!s.kb||v>=s.kb.sc||now-s.kb.t>1000))s.kb={sc:v,t:now,D:F.D,w:F.w,h:F.h,m:Uint8Array.from(s.kW.m,x=>x===2?1:0)}};
+    let sc=0;const n=L.length;if(n>=3){sc=skMask(L[n-3],L[n-2],L[n-1],s.kW,lt);keep(sc,L[n-2])}if(n>=5){const v=skMask(L[n-5],L[n-3],L[n-1],s.kW,lt);keep(v,L[n-3]);sc=Math.max(sc,v)}
     const H=s.kh=s.kh||[],dt=H.length?Math.min(200,now-H[H.length-1][0]):50;H.push([now,sc*1000*dt/50]);while(H.length&&now-H[0][0]>12000)H.shift()});
   DS.forEach(d=>{const h=HU.find(x=>x.id===d.h),s=dtS(d.s);if(!skOn(h)||!s||!s.kh)return;let v=0;s.kh.forEach(([t,x])=>{if(now-t<=1000)v+=x});d.kS=v;
+    const Q=d.kq=d.kq||[];if(!Q.length||now-Q[Q.length-1][0]>=250){Q.push([now,v]);while(Q.length&&now-Q[0][0]>180000)Q.shift();d.kT=skThr(d,h)}
+    if(v>=(d.kT||SKG)&&!SKPOP&&now>(d.kpn||0)&&s.kb)skPop(h,d,s,v);
     if(d.kw&&now-d.kw>=3000){let r=0;s.kh.forEach(([t,x])=>{if(t>=d.kw-4000&&t<=d.kw+3000)r+=x});d.kw=0;skEnd(d,h,r)}})}
 function skStart(d){d.kw=Date.now()}
 function skEnd(d,h,r){const B=d.kb=d.kb||[],test=DET.ui===h.id;let hit=0;
@@ -2925,12 +2935,24 @@ function skUI(h,d){const on=SPK[h.id]===1;
   return `<div class="dtcb" data-dtd="${d.id}"><label class="dtr dtl dtk"><input type="checkbox" id="dtsk"${on?' checked':''}> <span>Alerte quand des étoiles de shiny apparaissent <span class="hint">(n’importe quel shiny, pas seulement ${esc(P[h.sp-1][1])} : PrismaDex guette les étincelles de l’animation shiny au début de chaque rencontre)</span></span></label>
   <div class="dtr dtme"><span>Étoiles</span><div class="dtm dtcm" data-dtkm><i></i></div><b data-dtkp>–</b></div>
   <p class="hint dtsub" data-dtkv></p>
-  <p class="hint">Pour tester : envoie un de tes Pokémon shiny au combat, ses étoiles doivent faire monter la jauge. Marche bien de Cristal à Noir / Blanc, correct en X / Y et Rubis Oméga / Saphir Alpha, peu fiable dans les autres jeux (étoiles trop discrètes ou noyées dans les effets du combat). L’alerte marche à partir de la 4e rencontre.</p></div>`}
-function skMeter(el,d){const ok=!!dtS(d.s)&&d.kS!==undefined,v=d.kS||0,hi=ok&&v>=SKG;
-  el.querySelectorAll('[data-dtkm]').forEach(m=>{m.querySelector('i').style.width=(ok?Math.min(100,Math.round(Math.log2(1+v)/Math.log2(1+4*SKG)*100)):0)+'%';m.classList.toggle('ok',hi)});
+  <p class="hint">Pour tester : envoie un de tes Pokémon shiny au combat, ses étoiles doivent faire monter la jauge. Marche bien de Cristal à Noir / Blanc, correct en X / Y et Rubis Oméga / Saphir Alpha, peu fiable dans les autres jeux (étoiles trop discrètes ou noyées dans les effets du combat). L’alerte marche à partir de la 4e rencontre. Pendant l’essai, dès que la jauge repère des étoiles, une fenêtre te montre ce que PrismaDex a vu : réponds Oui ou Non, il apprend de tes réponses.</p></div>`}
+function skMeter(el,d){const ok=!!dtS(d.s)&&d.kS!==undefined,v=d.kS||0,G=d.kT||SKG,hi=ok&&v>=G;
+  el.querySelectorAll('[data-dtkm]').forEach(m=>{m.querySelector('i').style.width=(ok?Math.min(100,Math.round(Math.log2(1+v)/Math.log2(1+4*G)*100)):0)+'%';m.classList.toggle('ok',hi)});
   el.querySelectorAll('[data-dtkp]').forEach(e=>e.textContent=ok?String(Math.round(v*10)/10).replace('.',','):'–');
   el.querySelectorAll('[data-dtkv]').forEach(e=>{const k=d.kv,t=!ok?'':hi?'Étoiles repérées à l’écran !':'Pas d’étoiles à l’écran.';
     const w=k&&Date.now()-k.t<8000?` Dernière rencontre : ${k.hit?'étoiles repérées !':k.n<3?'normale (PrismaDex apprend encore)':'normale'}.`:'';if(e.textContent!==t+w)e.textContent=t+w})}
+// Fenêtre de test : s'ouvre dès que la jauge « Étoiles » dépasse son seuil (fenêtre Détection auto ouverte, ou alerte des étoiles cochée), avec l'image où PrismaDex a vu les étoiles, entourées
+let SKPOP=null;
+function skPop(h,d,s,v){const B=s.kb;if(!B)return;const dl=document.createElement('dialog');dl.className='skpop';SKPOP={dl,h:h.id,d:d.id,v};
+  dl.innerHTML=`<div class="dh"><h2>✨ Étoiles repérées ?</h2></div><div class="db"><p>${DS.filter(x=>x.h===h.id).length>1?esc(dtName(d))+' : ':''}PrismaDex pense avoir vu des étoiles de shiny (entourées en orange). C’est un essai : dis-lui s’il a raison, il apprend de tes réponses.</p>
+  <canvas class="skc" width="${B.w}" height="${B.h}"></canvas><p class="hint">Force : ${String(Math.round(v*10)/10).replace('.',',')} (seuil : ${String(Math.round((d.kT||SKG)*10)/10).replace('.',',')})</p>
+  <div class="dts"><button class="btn pri" data-sk="1">Oui, il y avait des étoiles</button><button class="btn" data-sk="0">Non, pas d’étoiles</button></div></div>`;
+  const c=dl.querySelector('canvas'),x=c.getContext('2d'),im=x.createImageData(B.w,B.h);im.data.set(B.D);x.putImageData(im,0,0);
+  // étoiles regroupées par cases de 16 px, un cercle par case
+  x.strokeStyle='#ff8a1f';x.lineWidth=1.5;const C=16,seen=new Set();for(let y=0;y<B.h;y++)for(let X=0;X<B.w;X++){if(!B.m[y*B.w+X])continue;const k=(y/C|0)*1000+(X/C|0);if(seen.has(k))continue;seen.add(k);x.beginPath();x.arc((X/C|0)*C+C/2,(y/C|0)*C+C/2,10,0,7);x.stroke()}
+  const end=ok=>{if(!SKPOP||SKPOP.dl!==dl)return;const D=DS.find(q=>q.id===SKPOP.d);if(D){D.kpn=Date.now()+4000;if(ok===0){D.kF=Math.max(D.kF||0,v*1.25);D.kT=skThr(D,HU.find(q=>q.id===D.h));toast('Compris : PrismaDex sera moins sensible pour cette console.')}}SKPOP=null;if(dl.open)dl.close();dl.remove()};
+  dl.addEventListener('click',e=>{const b=e.target.closest('[data-sk]');if(b)end(+b.dataset.sk)});dl.addEventListener('close',()=>end(-1));
+  document.body.appendChild(dl);dl.showModal()}
 function dtQual(d){const s=dtS(d.s),v=s&&s.v;if(!v||!v.videoWidth)return'';const m=[];if(v.videoHeight<360)m.push(`Image en basse définition (${v.videoWidth}×${v.videoHeight}) : choisis une zone assez grande.`);
   if(d.stw.length>=20&&Math.max(...d.stw)<.93)m.push(d.k?'Image instable (webcam qui bouge, reflets ou lumière qui change) : PrismaDex suit l’élément s’il se déplace, mais une webcam bien fixée face à l’écran reste plus fiable.':'Image instable (webcam qui bouge, reflets ou lumière qui change) : la détection risque de se tromper. Fixe bien la webcam face à l’écran, ou coche « Suivre l’élément s’il bouge ».');return m.join(' ')}
 function dtFlash(hid){const c=document.querySelector(`[data-hu="${hid}"]`);if(!c)return;c.classList.remove('hit');void c.offsetWidth;c.classList.add('hit');clearTimeout(c._dt);c._dt=setTimeout(()=>c.classList.remove('hit'),900)}

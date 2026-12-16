@@ -789,5 +789,14 @@
 "PrismaDex a vu des étoiles comme celles d’un shiny.": "PrismaDex saw stars like a shiny’s.",
 "C’est un essai : la détection des étoiles peut se tromper (webcam, reflets, effets du jeu). Garde un œil sur ton jeu.": "This is a trial: star detection can be wrong (webcam, glare, game effects). Keep an eye on your game.",
 "Nouveau (essai) : PrismaDex peut aussi repérer le shiny à ses couleurs, ou n’importe quel shiny à ses étoiles, et t’alerter, chrono en pause et son de capture.": "New (trial): PrismaDex can also spot the shiny by its colours, or any shiny by its stars, and alert you, with the timer paused and the catch sound.",
-"Marche bien de Cristal à Noir / Blanc, correct en X / Y et Rubis Oméga / Saphir Alpha, peu fiable dans les autres jeux (étoiles trop discrètes ou noyées dans les effets du combat).": "Works well from Crystal to Black / White, fair in X / Y and Omega Ruby / Alpha Sapphire, unreliable in the other games (stars too discreet or drowned in battle effects)."
+"Marche bien de Cristal à Noir / Blanc, correct en X / Y et Rubis Oméga / Saphir Alpha, peu fiable dans les autres jeux (étoiles trop discrètes ou noyées dans les effets du combat).": "Works well from Crystal to Black / White, fair in X / Y and Omega Ruby / Alpha Sapphire, unreliable in the other games (stars too discreet or drowned in battle effects).",
+"✨ Étoiles repérées ?": "✨ Stars spotted?",
+"PrismaDex pense avoir vu des étoiles de shiny (entourées en orange).": "PrismaDex thinks it saw shiny stars (circled in orange).",
+"{} : PrismaDex pense avoir vu des étoiles de shiny (entourées en orange).": "{}: PrismaDex thinks it saw shiny stars (circled in orange).",
+"C’est un essai : dis-lui s’il a raison, il apprend de tes réponses.": "This is a trial: tell it whether it’s right, it learns from your answers.",
+"Force : {} (seuil : {})": "Strength: {} (threshold: {})",
+"Oui, il y avait des étoiles": "Yes, there were stars",
+"Non, pas d’étoiles": "No, no stars",
+"Compris : PrismaDex sera moins sensible pour cette console.": "Got it: PrismaDex will be less sensitive for this console.",
+"Pendant l’essai, dès que la jauge repère des étoiles, une fenêtre te montre ce que PrismaDex a vu : réponds Oui ou Non, il apprend de tes réponses.": "During the trial, as soon as the gauge spots stars, a window shows you what PrismaDex saw: answer Yes or No, it learns from your answers."
 }
