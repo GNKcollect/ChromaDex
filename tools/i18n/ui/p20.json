@@ -125,5 +125,14 @@
 "Aperçu de ta source OBS de 800 × 400 (le damier = fond transparent).": "Preview of your 800 × 400 OBS source (the checkerboard = transparent background).",
 "Clique sur un élément, puis tire un coin": "Click an element, then drag a corner",
 "pour l’agrandir ou le rétrécir (les proportions sont gardées). Double-clic = taille d’origine.": "to make it bigger or smaller (proportions are kept). Double-click = original size.",
-"Plusieurs sources ? Choisis une autre shasse (ou d’autres réglages), copie le nouveau lien et ajoute une 2e source dans OBS. Tous tes liens restent actifs : ils partagent la même clé, seuls les réglages changent. « Supprimer le lien » les coupe tous.": "Several sources? Pick another hunt (or other settings), copy the new link and add a 2nd source in OBS. All your links stay active: they share the same key, only the settings change. “Delete the link” turns them all off."
+"Plusieurs sources ? Choisis une autre shasse (ou d’autres réglages), copie le nouveau lien et ajoute une 2e source dans OBS. Tous tes liens restent actifs : ils partagent la même clé, seuls les réglages changent. « Supprimer le lien » les coupe tous.": "Several sources? Pick another hunt (or other settings), copy the new link and add a 2nd source in OBS. All your links stay active: they share the same key, only the settings change. “Delete the link” turns them all off.",
+"Aperçu de ta source OBS de 800 × 400 (le damier = fond transparent). <b>Clique sur un élément.</b> « Taille » : tire un coin pour l’agrandir ou le rétrécir (proportions gardées). « Rogner » : tire un bord pour couper ce qui dépasse (ex. le vide autour du sprite). Double-clic = annuler.": "Preview of your 800 × 400 OBS source (the checkerboard = transparent background). <b>Click an element.</b> “Size”: drag a corner to make it bigger or smaller (proportions kept). “Crop”: drag an edge to cut what sticks out (e.g. the empty space around the sprite). Double-click = undo.",
+"Clique sur un élément.": "Click an element.",
+"« Taille » : tire un coin pour l’agrandir ou le rétrécir (proportions gardées). « Rogner » : tire un bord pour couper ce qui dépasse (ex. le vide autour du sprite). Double-clic = annuler.": "“Size”: drag a corner to make it bigger or smaller (proportions kept). “Crop”: drag an edge to cut what sticks out (e.g. the empty space around the sprite). Double-click = undo.",
+"⤡ Taille": "⤡ Size",
+"✂ Rogner": "✂ Crop",
+"rogné": "cropped",
+"Espace entre le sprite et le texte :": "Space between sprite and text:",
+"Espace entre les lignes :": "Space between lines:",
+"Marge autour (utile avec un fond) :": "Padding around (useful with a background):"
 }
