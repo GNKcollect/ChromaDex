@@ -2140,8 +2140,13 @@ const WEL=[
    À chaque publication : APPV = même numéro que VERSION dans sw.js (1.2.3 : 1er chiffre = grosse refonte, 2e = nouvelle
    fonctionnalité, 3e = correction / retouche), et une entrée en tête de NEWS : [version, date, [lignes HTML], discret].
    discret = 1 : pas de fenêtre automatique (petite correction invisible), visible seulement dans l'historique. */
-const APPV='1.7.1';
+const APPV='1.8.0';
 const NEWS=[
+ ['1.8.0','18 décembre 2026',[
+  '<b>Échanges et transferts</b> : indique le jeu où ton shiny se trouve maintenant (échange, Pal Park, Pokémon Bank, Pokémon HOME…). PrismaDex propose alors les évolutions et les attaques de ce jeu-là (ex. un Togepi de Rubis devenu Togekiss sur Platine). Pour un shiny importé, c’est deviné grâce à sa partie.',
+  '<b>Évolutions</b> : seules les évolutions qui existent dans le jeu sont proposées (plus d’Ixon pour un Zigzaton de Rubis), et la liste « Forme » disparaît quand le jeu n’en a qu’une.',
+  '<b>Lieux de capture</b> : Légendes Arceus, Écarlate et Violet (avec leurs DLC) montrent maintenant où chaque Pokémon est sauvage.',
+  '<b>Note</b> : une case pour raconter l’histoire de chaque shiny, et la méthode <b>Shiny hasard</b> pour un shiny tombé dessus par surprise.']],
  ['1.7.1','16 décembre 2026',[
   '<b>Ajouter un shiny</b> : nouveau bouton « ＋ Ajouter un shiny » en haut de la page, pour ajouter à la main un shiny déjà attrapé.',
   '<b>Sauvegardes Switch</b> : le lieu de capture est maintenant lu (Let’s Go, Épée, Bouclier, Diamant Étincelant, Perle Scintillante, Légendes Arceus, Écarlate, Violet, Légendes Z-A). Réimporte ta sauvegarde : tes shiny déjà importés reçoivent leur lieu.',
