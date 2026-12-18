@@ -1962,7 +1962,7 @@ function obsUpd(w,h,c){if(!w)return;if(!h){w.innerHTML=w.dataset.wait?`<div clas
   if(w.dataset.k!==k){w.innerHTML=obsHTML(h,c);w.dataset.k=k;hydrate();return}
   const s=(a,v)=>{const e=w.querySelector(a);if(e&&e.textContent!==v)e.textContent=v};s('[data-oc]',fnum(h.n||0));s('[data-ot]',obsT(hTime(h)));s('[data-or]','1/'+fnum(1/hOdds(h)));s('[data-ok]',pctTxt(hPct(h)))}
 /* --- côté appli : envoi --- */
-const obsPay=()=>({v:1,t:Date.now(),hu:HU.slice(0,30)});
+const obsPay=()=>({v:1,t:Date.now(),hu:HU.slice(0,30).map(h=>Object.assign({},h,{ph:(h.ph||[]).slice(-50).map(x=>({sp:x.sp}))}))});/* phases : seulement leur nombre compte (données légères) */
 let obsT1=0,obsT2=0,obsAt=0,OBSST='';
 setInterval(()=>{const w=$('#obspv'),h=w&&w.isConnected&&obsHunt(HU,OBSC);if(h&&h.run)obsUpd(w,h,OBSC)},1000);
 function obsSoon(){if(RO||!OBSK)return;if($('#obspv'))obsPrev();clearTimeout(obsT1);obsT1=setTimeout(obsCast,60);if(!obsT2)obsT2=setTimeout(obsSave,Math.max(150,1500-(Date.now()-obsAt)))}

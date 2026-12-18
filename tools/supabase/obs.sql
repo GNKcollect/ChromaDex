@@ -18,22 +18,25 @@ create table if not exists public.obs (
   updated_at timestamptz not null default now()
 );
 alter table public.obs drop constraint if exists obs_data_size;
-alter table public.obs add constraint obs_data_size check (pg_column_size(data) < 32000);
+alter table public.obs add constraint obs_data_size check (pg_column_size(data) < 16000);
 create index if not exists obs_updated on public.obs (updated_at);
 
 alter table public.obs enable row level security;   -- aucune règle : accès direct refusé à tous
 revoke all on public.obs from anon, authenticated;
 
 -- Nouveau lien. Fait aussi le ménage : liens inutilisés depuis 90 jours effacés.
--- Garde-fou : au plus 60 nouveaux liens par minute pour tout le site.
+-- Garde-fous : au plus 60 nouveaux liens par minute pour tout le site, 10 000 liens en tout, 16 Ko par lien.
 create or replace function public.obs_new() returns json
 language plpgsql security definer set search_path = '' as $$
 declare r public.obs;
 begin
+  delete from public.obs where updated_at < now() - interval '90 days';
   if (select count(*) from public.obs where created_at > now() - interval '1 minute') >= 60 then
     raise exception 'trop de liens créés, réessaie dans une minute';
   end if;
-  delete from public.obs where updated_at < now() - interval '90 days';
+  if (select count(*) from public.obs) >= 10000 then   -- au plus 10 000 liens (place prise dans la base : 160 Mo au pire)
+    raise exception 'trop de liens OBS sur le serveur';
+  end if;
   insert into public.obs default values returning * into r;
   return json_build_object('id', r.id, 'wk', r.wk);
 end $$;
