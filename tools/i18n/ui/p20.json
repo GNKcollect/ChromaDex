@@ -6,5 +6,15 @@
 "＋ Ajouter un shiny": "＋ Add a shiny",
 "en haut, ou clic sur un Pokémon. Clique sur un Pokémon pour ajouter une capture : jeu, Poké Ball, date, rencontres, méthode, lieu, nature, talent, IV/EV, capacités… Une case": "button at the top, or click a Pokémon. Click a Pokémon to add a catch: game, Poké Ball, date, encounters, method, place, nature, ability, IVs/EVs, moves… A",
 "garde l’histoire de chaque shiny (le contexte, une anecdote). Talent et attaques se choisissent dans un menu (sans souci d’accents, type de chaque attaque en couleur) qui propose les attaques que ce Pokémon peut apprendre dans le jeu choisi (niveau, CT, CS, œuf, donneur de capacités). Moins de 4 attaques ? La fiche montre la prochaine qu’il apprendra, et à quel niveau. Pour le": "box keeps the story of each shiny (the context, an anecdote). Ability and moves are picked from a menu (no need for exact spelling, each move’s type in color) that suggests the moves this Pokémon can learn in the chosen game (level-up, TMs, HMs, egg moves, move tutors). Fewer than 4 moves? The page shows the next one it will learn, and at what level. For the",
-"Shiny hasard": "Random shiny"
+"Shiny hasard": "Random shiny",
+"Échangé ou transféré vers un autre jeu ? (facultatif)": "Traded or transferred to another game? (optional)",
+"Non, il est toujours dans ce jeu": "No, it’s still in this game",
+"Le jeu où il se trouve maintenant (échange, Pal Park, Pokémon Bank, Pokémon HOME…). Les évolutions et les attaques de ce jeu-là sont alors proposées.": "The game it’s in now (trade, Pal Park, Pokémon Bank, Pokémon HOME…). That game’s evolutions and moves are then suggested.",
+"Maintenant dans": "Now in",
+"{} (échangé ou transféré)": "{} (traded or transferred)",
+"{} (sa partie importée)": "{} (its imported save)",
+"Shiny": "Shiny",
+"échangé ou transféré": "traded or transferred",
+"vers un autre jeu ? Indique où il est maintenant : PrismaDex te propose les évolutions et les attaques de ce jeu-là.": "to another game? Say where it is now: PrismaDex suggests that game’s evolutions and moves.",
+"Sauvegarde": "Save"
 }
