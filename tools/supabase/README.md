@@ -39,3 +39,12 @@ alter table public.profiles drop constraint if exists profiles_avatar_check;
 alter table public.profiles add constraint profiles_avatar_check check (avatar is null);
 ```
 Sans danger : l’appli envoie déjà toujours `avatar = null`, et on peut relancer ces lignes.
+
+## Compteur pour OBS (à faire une fois, avant de publier la fonctionnalité sur `main`)
+
+L’appli peut afficher une shasse en direct dans OBS (page `prismadex.app/obs/<clé>`, à coller dans une source « Navigateur »). Il faut pour ça une petite table en plus.
+
+1. Supabase → **SQL Editor** → **New query** → coller tout le fichier `tools/supabase/obs.sql` → **Run** (sans danger si on le relance).
+2. Supabase → **Project Settings** → **Realtime** : vérifier que **« Allow public access »** (accès public aux canaux) est **activé**. C’est ce qui permet l’affichage instantané (moins d’une seconde). Si c’est coupé, le compteur marche quand même, mais avec 2 à 4 secondes de retard (la page OBS relit la base toutes les 2,5 s).
+
+Ce qui est envoyé : seulement les shasses en cours (Pokémon, jeu, méthode, rencontres, chrono, phases), à chaque changement, sans compte. Chaque lien a une clé d’écriture gardée dans le navigateur de la personne : personne d’autre ne peut changer son compteur. Personne ne peut lire la table directement (tout passe par les fonctions `obs_new`, `obs_set`, `obs_get`, `obs_del`). Les liens inutilisés depuis 90 jours sont effacés tout seuls ; au plus 60 nouveaux liens par minute pour tout le site.

@@ -1,7 +1,7 @@
 /* Service worker de PrismaDex : fonctionnement hors ligne.
    Réseau : toujours « no-cache » (le navigateur revérifie auprès du serveur) pour ne jamais figer une ancienne version dans le cache.
    Pour forcer une mise à jour chez tout le monde, change VERSION à CHAQUE publication : APPV d'index.html + « -n » (compteur caché, ex. 1.1.0-2). APPV (numéro visible) ne change que pour une vraie nouveauté (voir NEWS). */
-const VERSION = '1.8.0-1'; // = APPV d'index.html (+ « -n » pour les petites retouches, invisible)
+const VERSION = '1.8.0-2'; // = APPV d'index.html (+ « -n » pour les petites retouches, invisible)
 const CACHE = 'shinydex-' + VERSION;
 // Sprites, sons, polices, cartouches : presque jamais modifiés, gardés d'une version à l'autre (sinon tout était retéléchargé à chaque publication).
 // Si on change un fichier de ces dossiers SANS changer son nom, monter ce numéro.
@@ -28,9 +28,9 @@ self.addEventListener('fetch', e => {
   if (req.mode === 'navigate') {
     e.respondWith(fetch(req.url, { cache: 'no-cache', credentials: 'same-origin' }).then(r => {
       // seulement la page de l'appli (pas confidentialite.html : sinon, hors ligne, l'appli s'ouvrait sur cette page)
-      if (r.ok && /^\/(index\.html|u\/.*)?$/.test(url.pathname)) { const cp = r.clone(); caches.open(CACHE).then(c => c.put('index.html', cp)); }
+      if (r.ok && /^\/(index\.html|u\/.*|obs\/.*)?$/.test(url.pathname)) { const cp = r.clone(); caches.open(CACHE).then(c => c.put('index.html', cp)); }
       // erreur du serveur (5xx) : on montre la dernière version gardée plutôt qu'une page d'erreur
-      if (r.status >= 500 && /^\/(index\.html|u\/.*)?$/.test(url.pathname)) return caches.match('index.html').then(h => h || r);
+      if (r.status >= 500 && /^\/(index\.html|u\/.*|obs\/.*)?$/.test(url.pathname)) return caches.match('index.html').then(h => h || r);
       return r; })
       .catch(() => caches.match('index.html')));
     return;
