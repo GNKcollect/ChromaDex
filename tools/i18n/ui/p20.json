@@ -45,5 +45,15 @@
 "et s’effacent doucement en arrivant sous la recherche.": ", fading out gently as they reach the search bar.",
 ", avec le Pokédex d’Alola, leurs lieux de capture, l’": ", with the Alola Pokédex, their catch locations, the",
 "et les méthodes": "and the",
-".": "methods."
+".": "methods.",
+"IV lus dans ta sauvegarde": "IVs read from your save",
+": ce sont les vrais IV de ton Pokémon, fixes et définitifs. La dernière colonne vérifie seulement qu’ils collent avec les stats.": ": these are your Pokémon’s real IVs, fixed and final. The last column only checks that they match the stats.",
+"Vérif.": "Check",
+"IV lu dans ta sauvegarde : il ne change jamais": "IV read from your save: it never changes",
+"IV vérifié : il colle avec la stat": "IV checked: it matches the stat",
+"Cet IV ne colle pas avec la stat : vérifie le niveau, la nature et les EV (le Pokémon a peut-être monté de niveau depuis l’import).": "This IV doesn’t match the stat: check the level, nature and EVs (the Pokémon may have levelled up since the import).",
+"L’IV que tu as entré n’est pas dans cette fourchette : vérifie la stat, le niveau, la nature et les EV.": "The IV you entered isn’t in this range: check the stat, level, nature and EVs.",
+"IV certain": "Certain IV",
+"IV possibles : calculés avec le niveau, les stats, la nature et les EV. Les stats sont arrondies dans le jeu, donc c’est souvent une fourchette : elle se resserre si tu refais le calcul plus tard, à un niveau plus haut. Un seul nombre = IV certain.": "Possible IVs: calculated from the level, stats, nature and EVs. Stats are rounded in the game, so it’s often a range: it narrows if you redo the calculation later, at a higher level. A single number = certain IV.",
+"Nature non renseignée : le calcul suppose une nature neutre, les stats autres que les PV peuvent être faussées.": "Nature not filled in: the calculation assumes a neutral nature, stats other than HP may be off."
 }
