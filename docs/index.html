@@ -751,10 +751,10 @@ html.ns .spw.nsp>*{filter:none!important}
 .obw{font:14px/1.4 var(--font);color:#ccc;background:#000a;padding:8px 12px;border-radius:8px;display:inline-block}
 html.obs,html.obs body{background:transparent!important;margin:0!important;padding:0!important;min-height:0!important;overflow:hidden;scrollbar-gutter:auto}
 html.obs body::before,html.obs body::after{display:none!important}html.obs body>*:not(#obsw){display:none!important}#obsw{display:none}html.obs #obsw{display:block;padding:8px}
-.obd{display:flex;flex-direction:column;gap:var(--s5)}.obd>p{margin:0}.obg{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:var(--s5);align-items:start}
+.obd{display:flex;flex-direction:column;gap:var(--s5)}.obd>p{margin:0}.obg{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:var(--s5);align-items:start}
 .obf{display:flex;flex-direction:column;gap:var(--s4)}.obf .sf{display:flex;flex-direction:column;gap:6px;margin:0}.obe{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px}.obcl{display:flex;flex-wrap:wrap;gap:8px 18px}
 .obd input[type=color]{width:34px;height:26px;padding:0;border:1px solid var(--line);border-radius:6px;background:none;cursor:pointer}.obd input[type=range]{accent-color:var(--glow)}
-.obr{position:sticky;top:0}.obpv{min-height:200px;display:grid;place-items:center;padding:16px;border:1px solid var(--line);border-radius:12px;overflow:auto;background:repeating-conic-gradient(#8882 0 25%,#0000 0 50%) 0 0/20px 20px}.obr .hint{margin:6px 0 0}
+#dlg2:has(.obd){width:min(1280px,96vw)}.obr{position:sticky;top:0}.obfr{position:relative;width:100%;aspect-ratio:2/1;overflow:hidden;border:1px solid var(--line);border-radius:12px;background:repeating-conic-gradient(#8882 0 25%,#0000 0 50%) 0 0/20px 20px;user-select:none;touch-action:none}.obfz{width:800px;height:400px;zoom:var(--pf,1)}#obspv{padding:8px}#obfr [data-oe]{cursor:pointer}#obfr .obsp{pointer-events:auto}#obfr .obsp *{pointer-events:none}#obfr [data-oe]:hover{outline:1px dashed #fff9;outline-offset:2px}.obsel{position:absolute;border:2px solid var(--glow);border-radius:4px;pointer-events:none;z-index:2}.obh{position:absolute;width:14px;height:14px;background:#fff;border:2px solid var(--glow);border-radius:3px;pointer-events:auto;touch-action:none}.obh[data-c=nw]{left:-8px;top:-8px;cursor:nwse-resize}.obh[data-c=se]{right:-8px;bottom:-8px;cursor:nwse-resize}.obh[data-c=ne]{right:-8px;top:-8px;cursor:nesw-resize}.obh[data-c=sw]{left:-8px;bottom:-8px;cursor:nesw-resize}.obsz{position:absolute;left:0;top:calc(100% + 8px);font:600 12px/1 var(--font);background:var(--glow);color:#1b1b1b;padding:4px 7px;border-radius:6px;white-space:nowrap}.obr .hint{margin:6px 0 0}
 .obl{display:flex;flex-direction:column;gap:var(--s3);border-top:1px solid var(--line);padding-top:var(--s5)}.obl .sf{display:flex;flex-direction:column;gap:6px;margin:0}.obl .sbu input{font-size:13px}.obho{margin:0;padding-left:20px;line-height:1.6;font-size:14px}.obwa{color:var(--acc)!important}.obss{margin:0}.obss.ok{color:var(--ok)!important}.obss.ko,.obss.gone{color:var(--bad)!important}.obss:empty{display:none}
 @media (max-width:720px){.obg{grid-template-columns:1fr}.obr{position:static;order:-1}}
 </style>
@@ -1942,21 +1942,23 @@ const OBSE=[['s','Sprite'],['n','Nom du Pokémon'],['c','Compteur'],['p','Phase'
 const OBSF=[['px','Pixel (titres de PrismaDex)'],['br','Bricolage (texte de PrismaDex)'],['im','Impact'],['mo','Chiffres de même largeur'],['x','Autre police installée sur ton PC']];
 const OBSL=[['h','Sprite à gauche'],['r','Sprite à droite'],['v','Sprite au-dessus']];
 const OBSFF={px:'var(--font-titre)',br:'var(--font)',im:'Impact,"Arial Black",sans-serif',mo:'ui-monospace,Consolas,"Courier New",monospace'};
-const OBS0={h:'auto',e:'snct',l:'h',z:100,f:'px',fx:'',c:'f2f2f2',a:'ff9a3d',o:'000000',b:'',x:''};
+const OBS0={h:'auto',e:'snct',l:'h',z:100,f:'px',fx:'',c:'f2f2f2',a:'ff9a3d',o:'000000',b:'',x:'',s:''};
+/* s = taille propre à chaque élément, réglée à la souris dans l’aperçu : « s150c200 » = sprite 150 %, compteur 200 % (30 à 500 %, 100 % non écrit) */
+const obsSz=v=>{const r={};String(v||'').replace(/([a-z])(\d{2,3})/g,(_,k,n)=>{if(OBSE.some(x=>x[0]===k)){n=Math.min(500,Math.max(30,+n));if(n!==100)r[k]=n}});return r},obsSzS=r=>OBSE.map(x=>x[0]).filter(k=>r[k]&&r[k]!==100).map(k=>k+r[k]).join('');
 function obsCl(o){const c=Object.assign({},OBS0),hx=v=>typeof v==='string'&&/^[0-9a-f]{6}$/i.test(v)?v.toLowerCase():null;o=o&&typeof o==='object'?o:{};
   if(typeof o.h==='string'&&(o.h==='auto'||/^[\w-]{1,40}$/.test(o.h)))c.h=o.h;
   if(typeof o.e==='string')c.e=OBSE.map(x=>x[0]).filter(k=>o.e.includes(k)).join('');
   if(OBSL.some(x=>x[0]===o.l))c.l=o.l;if(o.z!=null&&o.z!==''&&isFinite(+o.z))c.z=Math.min(400,Math.max(40,Math.round(+o.z)));
   if(OBSF.some(x=>x[0]===o.f))c.f=o.f;if(typeof o.fx==='string')c.fx=o.fx.replace(/[^\p{L}\p{N} _-]/gu,'').slice(0,40);
   ['c','a'].forEach(k=>{const v=hx(o[k]);if(v)c[k]=v});['o','b'].forEach(k=>{if(o[k]==='')c[k]='';else{const v=hx(o[k]);if(v)c[k]=v}});
-  if(typeof o.x==='string')c.x=o.x.replace(/[<>"`\\]/g,'').slice(0,30);return c}
+  if(typeof o.x==='string')c.x=o.x.replace(/[<>"`\\]/g,'').slice(0,30);c.s=obsSzS(obsSz(o.s));return c}
 let OBSC=(()=>{try{return obsCl(JSON.parse(lss0('shinydex-obscfg')||'{}'))}catch(e){return obsCl()}})();
 const obsUrl=()=>{if(!OBSK)return'';const c=OBSC,q=new URLSearchParams();Object.keys(OBS0).forEach(k=>{if(String(c[k])!==String(OBS0[k]))q.set(k,c[k])});q.set('lg',LG);/* langue de l’appli (OBS est souvent en anglais) */const s=q.toString();return 'https://prismadex.app/obs/'+OBSK.k+(s?'?'+s:'')};
 const obsHunt=(L,c)=>L.find(h=>h.id===c.h)||L.slice().sort((a,b)=>(b.last||b.t0||0)-(a.last||a.t0||0))[0];
 const obsT=ms=>{const t=Math.floor(ms/1e3);return Math.floor(t/3600)+':'+String(Math.floor(t/60)%60).padStart(2,'0')+':'+String(t%60).padStart(2,'0')};
 const obsKey=(h,c)=>[h.id,h.sp,h.game,h.fm,(h.ph||[]).length,JSON.stringify(c)].join('|');
-function obsHTML(h,c){if(!h)return '';const has=k=>c.e.includes(k),ph=(h.ph||[]).length,ff=c.f==='x'?(c.fx?`'${c.fx}',`:'')+'sans-serif':OBSFF[c.f];
-  return `<div class="obx ol-${c.l}${c.o?' oo':''}${c.b?' ob':''}" style="--oz:${c.z/100};--ofn:${ff};--oc:#${c.c};--oa:#${c.a};--oo:#${c.o||'000000'};--ob:#${c.b||'000000'}c8">${has('s')?`<div class="obsp">${hsp(h.sp,h.game,h.fm||undefined).replace(/ title="[^"]*"/,'').replace(' tabindex="0"','')}</div>`:''}<div class="obt">${has('n')?`<div class="obn">${esc(P[h.sp-1][1])}</div>`:''}${has('c')?`<div class="obc">${c.x?`<span>${esc(c.x)}</span>`:''}<b data-oc>${fnum(h.n||0)}</b></div>`:''}${has('p')&&ph?`<div class="obi" data-op>Phase ${ph+1}</div>`:''}${has('t')?`<div class="obi" data-ot>${obsT(hTime(h))}</div>`:''}${has('r')?`<div class="obi" data-or>1/${fnum(1/hOdds(h))}</div>`:''}${has('k')?`<div class="obi" data-ok>${pctTxt(hPct(h))}</div>`:''}${has('g')?`<div class="obi">${esc(hG(h).join(' · '))}</div>`:''}</div></div>`}
+function obsHTML(h,c){if(!h)return '';const has=k=>c.e.includes(k),ph=(h.ph||[]).length,ff=c.f==='x'?(c.fx?`'${c.fx}',`:'')+'sans-serif':OBSFF[c.f],S=obsSz(c.s),E=k=>` data-oe="${k}"${S[k]?` style="zoom:${S[k]/100}"`:''}`;
+  return `<div class="obx ol-${c.l}${c.o?' oo':''}${c.b?' ob':''}" style="--oz:${c.z/100};--ofn:${ff};--oc:#${c.c};--oa:#${c.a};--oo:#${c.o||'000000'};--ob:#${c.b||'000000'}c8">${has('s')?`<div class="obsp"${E('s')}>${hsp(h.sp,h.game,h.fm||undefined).replace(/ title="[^"]*"/,'').replace(' tabindex="0"','')}</div>`:''}<div class="obt">${has('n')?`<div class="obn"${E('n')}>${esc(P[h.sp-1][1])}</div>`:''}${has('c')?`<div class="obc"${E('c')}>${c.x?`<span>${esc(c.x)}</span>`:''}<b data-oc>${fnum(h.n||0)}</b></div>`:''}${has('p')&&ph?`<div class="obi"${E('p')} data-op>Phase ${ph+1}</div>`:''}${has('t')?`<div class="obi"${E('t')} data-ot>${obsT(hTime(h))}</div>`:''}${has('r')?`<div class="obi"${E('r')} data-or>1/${fnum(1/hOdds(h))}</div>`:''}${has('k')?`<div class="obi"${E('k')} data-ok>${pctTxt(hPct(h))}</div>`:''}${has('g')?`<div class="obi"${E('g')}>${esc(hG(h).join(' · '))}</div>`:''}</div></div>`}
 /* redessine le compteur : seulement les nombres si c’est la même shasse (le sprite animé n’est pas recréé à chaque +1) */
 function obsUpd(w,h,c){if(!w)return;if(!h){w.innerHTML=w.dataset.wait?`<div class="obw">${esc(w.dataset.wait)}</div>`:'';delete w.dataset.k;return}const k=obsKey(h,c);
   if(w.dataset.k!==k){w.innerHTML=obsHTML(h,c);w.dataset.k=k;hydrate();return}
@@ -1970,7 +1972,21 @@ function obsCast(){if(!OBSK)return;fetch(SBU+'/realtime/v1/api/broadcast',{metho
 function obsSave(){obsT2=0;if(!OBSK)return;obsAt=Date.now();const k=OBSK.k;sbReq('/rest/v1/rpc/obs_set',{method:'POST',anon:1,body:{k,w:OBSK.w,d:obsPay()}}).then(ok=>{if(!OBSK||OBSK.k!==k)return;OBSST=ok===false?'gone':'ok';obsSt()}).catch(()=>{OBSST='ko';obsSt()})}
 function obsSt(){const e=$('#obss');if(!e)return;e.className='hint obss '+OBSST;e.textContent=OBSST==='ok'?'✓ Compteur envoyé à OBS à l’instant.':OBSST==='ko'?'⚠ Envoi impossible pour le moment (connexion ?). Nouvel essai au prochain changement.':OBSST==='gone'?'⚠ Ce lien n’existe plus sur le serveur : crée un nouveau lien.':''}
 /* --- côté appli : fenêtre de réglages --- */
-function obsPrev(){const w=$('#obspv');if(!w)return;w.dataset.wait='Aucune shasse en cours : lance une shasse pour voir l’aperçu.';obsUpd(w,obsHunt(HU,OBSC),OBSC);const u=$('#obsu');if(u)u.value=obsUrl();const a=$('#obsgo');if(a)a.href=obsUrl()}
+function obsPrev(){const w=$('#obspv');if(!w)return;const fr=$('#obfr');if(fr){fr.style.setProperty('--pf',fr.clientWidth/800);if(window.ResizeObserver&&!fr._ro){fr._ro=new ResizeObserver(()=>{fr.style.setProperty('--pf',fr.clientWidth/800);obsSel()});fr._ro.observe(fr)}}w.dataset.wait='Aucune shasse en cours : lance une shasse pour voir l’aperçu.';obsUpd(w,obsHunt(HU,OBSC),OBSC);requestAnimationFrame(obsSel);const u=$('#obsu');if(u)u.value=obsUrl();const a=$('#obsgo');if(a)a.href=obsUrl()}
+/* sélection d’un élément de l’aperçu + poignées aux 4 coins (OBSEL) ; tirer un coin = taille de l’élément, proportions gardées */
+let OBSEL='';
+function obsSel(){const fr=$('#obfr');if(!fr)return;fr.querySelectorAll('.obsel').forEach(x=>x.remove());const el=OBSEL&&fr.querySelector(`[data-oe="${OBSEL}"]`);if(!el)return;
+  const R=fr.getBoundingClientRect(),r=el.getBoundingClientRect(),b=document.createElement('div');b.className='obsel';
+  Object.assign(b.style,{left:r.left-R.left-3+'px',top:r.top-R.top-3+'px',width:r.width+6+'px',height:r.height+6+'px'});
+  b.innerHTML=['nw','ne','sw','se'].map(k=>`<i class="obh" data-c="${k}"></i>`).join('')+`<span class="obsz"><b>${esc((OBSE.find(x=>x[0]===OBSEL)||['',''])[1])}</b> ${obsSz(OBSC.s)[OBSEL]||100} %</span>`;fr.appendChild(b)}
+document.addEventListener('pointerdown',e=>{const fr=e.target.closest&&e.target.closest('#obfr');if(!fr||e.button>0)return;const h=e.target.closest('.obh');
+  if(!h){const el=e.target.closest('[data-oe]');OBSEL=el?el.dataset.oe:'';return obsSel()}
+  e.preventDefault();const k=OBSEL,el=fr.querySelector(`[data-oe="${k}"]`);if(!el)return;const r=el.getBoundingClientRect(),c=h.dataset.c,
+    ax=c.includes('w')?r.right:r.left,ay=c.includes('n')?r.bottom:r.top,vx=(c.includes('w')?r.left:r.right)-ax,vy=(c.includes('n')?r.top:r.bottom)-ay,d2=vx*vx+vy*vy||1,s0=obsSz(OBSC.s)[k]||100;let n=s0;
+  const mv=ev=>{const f=((ev.clientX-ax)*vx+(ev.clientY-ay)*vy)/d2;n=Math.min(500,Math.max(30,Math.round(s0*f/5)*5));el.style.zoom=n/100;const S=obsSz(OBSC.s);S[k]=n;OBSC=Object.assign({},OBSC,{s:obsSzS(S)});obsSel()};
+  const up=()=>{document.removeEventListener('pointermove',mv);document.removeEventListener('pointerup',up);document.removeEventListener('pointercancel',up);obsCfg()};
+  document.addEventListener('pointermove',mv);document.addEventListener('pointerup',up);document.addEventListener('pointercancel',up)});
+document.addEventListener('dblclick',e=>{const el=e.target.closest&&e.target.closest('#obfr [data-oe]');if(!el)return;const S=obsSz(OBSC.s);delete S[el.dataset.oe];OBSC=obsCl(Object.assign({},OBSC,{s:obsSzS(S)}));OBSEL=el.dataset.oe;obsCfg()});
 function obsOpen(){const d=$('#dlg2'),c=OBSC,o=(v,l,on)=>`<option value="${esc(v)}"${on?' selected':''}>${esc(l)}</option>`;
   const top=`<div class="dh"><h2>Compteur pour OBS</h2><button class="btn" style="margin-left:auto" data-act="closef">Fermer</button></div>`;
   if(!OBSK){d.innerHTML=top+`<div class="db obd"><p>Affiche ta shasse en direct sur ton stream : sprite, compteur, chrono… Chaque +1 apparaît dans OBS en moins d’une seconde.</p>
@@ -1988,10 +2004,11 @@ function obsOpen(){const d=$('#dlg2'),c=OBSC,o=(v,l,on)=>`<option value="${esc(v
   <label class="sbc"><input type="checkbox" data-obso="o"${c.o?' checked':''}> Contour <input type="color" data-obs="o" value="#${c.o||'000000'}"></label>
   <label class="sbc"><input type="checkbox" data-obso="b"${c.b?' checked':''}> Fond <input type="color" data-obs="b" value="#${c.b||'1b1b1b'}"></label></div>
   <div class="row"><button class="btn" data-act="obsrz">Réglages d’origine</button></div></div>
-  <div class="obr"><div class="obpv"><div id="obspv"></div></div><p class="hint">Aperçu (le damier = fond transparent dans OBS).</p></div></div>
+  <div class="obr"><div class="obfr" id="obfr"><div class="obfz"><div id="obspv"></div></div></div><p class="hint">Aperçu de ta source OBS de 800 × 400 (le damier = fond transparent). <b>Clique sur un élément, puis tire un coin</b> pour l’agrandir ou le rétrécir (les proportions sont gardées). Double-clic = taille d’origine.</p></div></div>
   <div class="obl"><label class="sf">Ton lien à coller dans OBS<span class="sbu"><input id="obsu" readonly value="${esc(obsUrl())}" spellcheck="false" aria-label="Lien du compteur pour OBS"><button type="button" class="sbcp" data-act="obscopy" title="Copier le lien" aria-label="Copier le lien"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg></button></span></label>
   <p class="hint obss" id="obss"></p>
   <ol class="obho"><li>Dans OBS : <b>Sources</b> → <b>+</b> → <b>Navigateur</b>.</li><li>Colle le lien dans « URL », largeur <b>800</b>, hauteur <b>400</b>, puis OK.</li><li>Garde cette page PrismaDex ouverte pendant ton live : chaque +1 apparaît dans OBS en moins d’une seconde.</li><li>Tu changes un réglage ici ? Recopie le lien dans OBS (la shasse, elle, se met à jour toute seule).</li></ol>
+  <p class="hint">Plusieurs sources ? Choisis une autre shasse (ou d’autres réglages), copie le nouveau lien et ajoute une 2e source dans OBS. Tous tes liens restent actifs : ils partagent la même clé, seuls les réglages changent. « Supprimer le lien » les coupe tous.</p>
   <p class="hint obwa">Ne montre pas ce lien en live : quelqu’un pourrait afficher ton compteur chez lui (il ne peut rien modifier). Le lien est propre à ce navigateur.</p>
   <div class="row"><a class="btn" id="obsgo" href="${esc(obsUrl())}" target="_blank" rel="noopener">Ouvrir le lien</a><button class="btn del" data-act="obsdel">Supprimer le lien</button></div></div></div>`;
   if(!d.open)d.showModal();obsPrev();obsSt();obsSoon()}
