@@ -134,5 +134,18 @@
 "rogné": "cropped",
 "Espace entre le sprite et le texte :": "Space between sprite and text:",
 "Espace entre les lignes :": "Space between lines:",
-"Marge autour (utile avec un fond) :": "Padding around (useful with a background):"
+"Marge autour (utile avec un fond) :": "Padding around (useful with a background):",
+"Clique sur un élément de l’aperçu pour régler ses marges : place-le où tu veux, sans bouger les autres réglages.": "Click an element in the preview to set its margins: place it where you want, without touching the other settings.",
+"Marges :": "Margins:",
+"Marges : {}": "Margins: {}",
+"Remettre à 0": "Reset to 0",
+"↑ Haut : {} px": "↑ Top: {} px",
+"→ Droite : {} px": "→ Right: {} px",
+"↓ Bas : {} px": "↓ Bottom: {} px",
+"← Gauche : {} px": "← Left: {} px",
+"↑ Haut :": "↑ Top:",
+"→ Droite :": "→ Right:",
+"↓ Bas :": "↓ Bottom:",
+"← Gauche :": "← Left:",
+"Négatif = l’élément se rapproche des autres (il peut passer dessus).": "Negative = the element moves closer to the others (it can go over them)."
 }
