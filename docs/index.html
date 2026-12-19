@@ -746,7 +746,7 @@ html.ns .spw.nsp>*{filter:none!important}
 .obx.ob{background:var(--ob)}.obx.ol-r{flex-direction:row-reverse;text-align:right}.obx.ol-v{flex-direction:column;text-align:center}
 .obx.oo .obt{text-shadow:-2px -2px 0 var(--oo),2px -2px 0 var(--oo),-2px 2px 0 var(--oo),2px 2px 0 var(--oo),0 -2px 0 var(--oo),0 2px 0 var(--oo),-2px 0 0 var(--oo),2px 0 0 var(--oo)}
 .obx.oo .obsp img{filter:drop-shadow(2px 0 0 var(--oo)) drop-shadow(-2px 0 0 var(--oo)) drop-shadow(0 2px 0 var(--oo)) drop-shadow(0 -2px 0 var(--oo))}
-.obt{display:flex;flex-direction:column;gap:var(--gl)}.obn{font-size:20px}.obc{display:flex;align-items:baseline;gap:10px}.ol-r .obc{justify-content:flex-end}.ol-v .obc{justify-content:center}.obc span{font-size:20px}.obc b{font-size:60px;color:var(--oa);line-height:1}.obi{font-size:20px;opacity:.92}
+.obt{display:flex;flex-direction:column;align-items:flex-start;gap:var(--gl)}.ol-r .obt{align-items:flex-end}.ol-v .obt{align-items:center}.obn{font-size:20px}.obc{display:flex;align-items:baseline;gap:10px}.ol-r .obc{justify-content:flex-end}.ol-v .obc{justify-content:center}.obc span{font-size:20px}.obc b{font-size:60px;color:var(--oa);line-height:1}.obi{font-size:20px;opacity:.92}
 .obsp{flex:none;pointer-events:none}.obsp img{image-rendering:pixelated}.obsp .bk{display:none!important}.obsp .fr{opacity:1!important}
 .obw{font:14px/1.4 var(--font);color:#ccc;background:#000a;padding:8px 12px;border-radius:8px;display:inline-block}
 html.obs,html.obs body{background:transparent!important;margin:0!important;padding:0!important;min-height:0!important;overflow:hidden;scrollbar-gutter:auto}
@@ -1959,7 +1959,7 @@ const obsUrl=()=>{if(!OBSK)return'';const c=OBSC,q=new URLSearchParams();Object.
 const obsHunt=(L,c)=>L.find(h=>h.id===c.h)||L.slice().sort((a,b)=>(b.last||b.t0||0)-(a.last||a.t0||0))[0];
 const obsT=ms=>{const t=Math.floor(ms/1e3);return Math.floor(t/3600)+':'+String(Math.floor(t/60)%60).padStart(2,'0')+':'+String(t%60).padStart(2,'0')};
 const obsKey=(h,c)=>[h.id,h.sp,h.game,h.fm,(h.ph||[]).length,c.e,c.l,c.f,c.fx,c.x].join('|'),obsSK=c=>[c.z,c.s,c.cr,c.gs,c.gl,c.pd,c.c,c.a,c.o,c.b].join('|');/* obsKey : ce qui oblige à tout redessiner ; obsSK : styles seulement (recopiés sur place, le sprite animé n’est pas recréé) */
-const obsES=(z,r)=>(z?`zoom:${z/100};`:'')+(r?`clip-path:inset(${r.map(x=>x+'px').join(' ')});margin:${r.map(x=>-x+'px').join(' ')};`:'');/* style d’un élément : taille + rognage (marges négatives = la place rognée disparaît) */
+const obsES=(z,r,m=r)=>(z?`zoom:${z/100};`:'')+(r?`clip-path:inset(${r.map(x=>x+'px').join(' ')});`:'')+(m&&m.some(x=>x)?`margin:${m.map(x=>-x+'px').join(' ')};`:'');/* m = marges (pendant le glisser : celles du début, pour que le bord suive la souris) *//* style d’un élément : taille + rognage (marges négatives = la place rognée disparaît) */
 function obsHTML(h,c){if(!h)return '';const has=k=>c.e.includes(k),ph=(h.ph||[]).length,ff=c.f==='x'?(c.fx?`'${c.fx}',`:'')+'sans-serif':OBSFF[c.f],S=obsSz(c.s),C=obsCr(c.cr),E=k=>` data-oe="${k}" style="${obsES(S[k],C[k])}"`;
   return `<div class="obx ol-${c.l}${c.o?' oo':''}${c.b?' ob':''}" style="--oz:${c.z/100};--gs:${c.gs}px;--gl:${c.gl}px;--pd:${c.pd}px;--ofn:${ff};--oc:#${c.c};--oa:#${c.a};--oo:#${c.o||'000000'};--ob:#${c.b||'000000'}c8">${has('s')?`<div class="obsp"${E('s')}>${hsp(h.sp,h.game,h.fm||undefined).replace(/ title="[^"]*"/,'').replace(' tabindex="0"','')}</div>`:''}<div class="obt">${has('n')?`<div class="obn"${E('n')}>${esc(P[h.sp-1][1])}</div>`:''}${has('c')?`<div class="obc"${E('c')}>${c.x?`<span>${esc(c.x)}</span>`:''}<b data-oc>${fnum(h.n||0)}</b></div>`:''}${has('p')&&ph?`<div class="obi"${E('p')} data-op>Phase ${ph+1}</div>`:''}${has('t')?`<div class="obi"${E('t')} data-ot>${obsT(hTime(h))}</div>`:''}${has('r')?`<div class="obi"${E('r')} data-or>1/${fnum(1/hOdds(h))}</div>`:''}${has('k')?`<div class="obi"${E('k')} data-ok>${pctTxt(hPct(h))}</div>`:''}${has('g')?`<div class="obi"${E('g')}>${esc(hG(h).join(' · '))}</div>`:''}</div></div>`}
 /* redessine le compteur : seulement les nombres si c’est la même shasse (le sprite animé n’est pas recréé à chaque +1) */
@@ -1984,18 +1984,19 @@ function obsSel(){const fr=$('#obfr');if(!fr)return;const el=OBSEL&&fr.querySele
   if(!el){if(b)b.remove();return}const m=OBSM+OBSEL;if(!b||b.dataset.m!==m){if(b)b.remove();b=document.createElement('div');b.className='obsel'+(OBSM==='c'?' crop':'');b.dataset.m=m;
     b.innerHTML=(OBSM==='c'?['n','e','s','w']:['nw','ne','sw','se']).map(k=>`<i class="obh" data-c="${k}"></i>`).join('')+'<span class="obsz"><b></b> <em></em></span>';fr.appendChild(b);
     b.querySelector('.obsz b').textContent=(OBSE.find(x=>x[0]===OBSEL)||['',''])[1]}
-  const R=fr.getBoundingClientRect(),r=el.getBoundingClientRect();b.style.transform=`translate(${r.left-R.left-3}px,${r.top-R.top-3}px)`;b.style.width=r.width+6+'px';b.style.height=r.height+6+'px';
-  const cr=obsCr(OBSC.cr)[OBSEL];b.querySelector('.obsz em').textContent=OBSM==='c'?(cr?'rogné':''):(obsSz(OBSC.s)[OBSEL]||100)+' %'}
+  const R=fr.getBoundingClientRect(),r=el.getBoundingClientRect(),cr=obsCr(OBSC.cr)[OBSEL],q=cr||[0,0,0,0],u=(parseFloat(fr.style.getPropertyValue('--pf'))||1)*OBSC.z/100*(obsSz(OBSC.s)[OBSEL]||100)/100;/* cadre = partie visible (sans le rognage) */
+  b.style.transform=`translate(${r.left-R.left+q[3]*u-3}px,${r.top-R.top+q[0]*u-3}px)`;b.style.width=Math.max(0,r.width-(q[1]+q[3])*u)+6+'px';b.style.height=Math.max(0,r.height-(q[0]+q[2])*u)+6+'px';
+  b.querySelector('.obsz em').textContent=OBSM==='c'?(cr?'rogné':''):(obsSz(OBSC.s)[OBSEL]||100)+' %'}
 document.addEventListener('pointerdown',e=>{const fr=e.target.closest&&e.target.closest('#obfr');if(!fr||e.button>0)return;const h=e.target.closest('.obh');
   if(!h){const el=e.target.closest('[data-oe]');OBSEL=el?el.dataset.oe:'';return obsSel()}
   e.preventDefault();const k=OBSEL,el=fr.querySelector(`[data-oe="${k}"]`);if(!el)return;const c=h.dataset.c,x0=e.clientX,y0=e.clientY,r=el.getBoundingClientRect(),S=obsSz(OBSC.s),C=obsCr(OBSC.cr),
     s0=S[k]||100,c0=(C[k]||[0,0,0,0]).slice(),pf=parseFloat(fr.style.getPropertyValue('--pf'))||1,u=pf*OBSC.z/100*s0/100;/* écran px par px de l’élément */
-  const W=r.width/u+c0[1]+c0[3],H=r.height/u+c0[0]+c0[2];let n=s0,cr=c0,raf=0,lx=x0,ly=y0;
+  const W=r.width/u,H=r.height/u;/* taille entière de l’élément (le rognage ne change pas sa boîte) */let n=s0,cr=c0,raf=0,lx=x0,ly=y0;
   const vx=(c.includes('w')?-1:1)*r.width,vy=(c.includes('n')?-1:1)*r.height,v2=vx*vx+vy*vy||1;
   const step=()=>{raf=0;const dx=lx-x0,dy=ly-y0;
     if(OBSM==='z'){n=Math.min(500,Math.max(30,Math.round(s0*(1+(dx*vx+dy*vy)/v2))));S[k]=n;OBSC=Object.assign({},OBSC,{s:obsSzS(S)})}
     else{cr=c0.slice();const ix={n:0,e:1,s:2,w:3}[c],d=(c==='n'?dy:c==='s'?-dy:c==='w'?dx:-dx)/u;cr[ix]=Math.max(0,c0[ix]+d);const lim=(ix%2?W:H)-8-cr[(ix+2)%4];cr[ix]=Math.round(Math.min(cr[ix],Math.max(0,lim)));C[k]=cr;OBSC=Object.assign({},OBSC,{cr:obsCrS(C)})}
-    el.setAttribute('style',obsES(OBSM==='z'?(n===100?0:n):(S[k]||0),OBSM==='c'?(cr.some(x=>x)?cr:null):C[k]));obsSel()};
+    el.setAttribute('style',obsES(OBSM==='z'?(n===100?0:n):(S[k]||0),OBSM==='c'?(cr.some(x=>x)?cr:null):C[k],OBSM==='c'?c0:C[k]));obsSel()};
   const mv=ev=>{lx=ev.clientX;ly=ev.clientY;if(!raf)raf=requestAnimationFrame(step)};
   const up=()=>{document.removeEventListener('pointermove',mv);document.removeEventListener('pointerup',up);document.removeEventListener('pointercancel',up);if(raf){cancelAnimationFrame(raf);step()}obsCfg()};
   document.addEventListener('pointermove',mv);document.addEventListener('pointerup',up);document.addEventListener('pointercancel',up)});
