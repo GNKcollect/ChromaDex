@@ -147,5 +147,19 @@
 "→ Droite :": "→ Right:",
 "↓ Bas :": "↓ Bottom:",
 "← Gauche :": "← Left:",
-"Négatif = l’élément se rapproche des autres (il peut passer dessus).": "Negative = the element moves closer to the others (it can go over them)."
+"Négatif = l’élément se rapproche des autres (il peut passer dessus).": "Negative = the element moves closer to the others (it can go over them).",
+"Remettre à zéro": "Reset",
+"Taille, rognage et marges de cet élément": "Size, crop and margins of this element",
+"Haut (px)": "Top (px)",
+"Droite (px)": "Right (px)",
+"Bas (px)": "Bottom (px)",
+"Gauche (px)": "Left (px)",
+"Haut": "Top",
+"Droite": "Right",
+"Bas": "Bottom",
+"Gauche": "Left",
+"↑ Haut": "↑ Top",
+"→ Droite": "→ Right",
+"↓ Bas": "↓ Bottom",
+"← Gauche": "← Left"
 }
